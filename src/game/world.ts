@@ -1,7 +1,22 @@
-import { garrisonCapOf, incomeOf, weightOf } from "./balance.ts";
+import { garrisonCapOf, weightOf } from "./balance.ts";
 
 export const CONTINENTS = ["Africa", "Asia", "Europe", "North America", "South America", "Oceania"] as const;
 export type Continent = (typeof CONTINENTS)[number];
+
+export interface City {
+  name: string;
+  /** [longitude, latitude]. */
+  lonLat: readonly [number, number];
+  isCapital: boolean;
+}
+
+/** One city as stored in `src/data/territories.json`. */
+export interface CityData {
+  name: string;
+  lon: number;
+  lat: number;
+  isCapital: boolean;
+}
 
 /** One entry of `src/data/territories.json`. */
 export interface TerritoryData {
@@ -17,6 +32,8 @@ export interface TerritoryData {
   label: number[];
   land: string[];
   sea: string[];
+  /** Capital first, then by population. Every playable territory has at least its capital. */
+  cities: CityData[];
 }
 
 export interface TerritoriesFile {
@@ -36,8 +53,8 @@ export interface Territory {
   label: readonly [number, number];
   /** Strength score derived from area and population. */
   weight: number;
-  /** Troops per second this territory adds to its owner. */
-  income: number;
+  /** Each one earns its owner money; capital first. */
+  cities: readonly City[];
   /** Maximum local garrison. */
   garrisonCap: number;
   /** Indices of territories reachable from here (land borders and short sea hops). */
@@ -49,6 +66,8 @@ export interface World {
   territories: readonly Territory[];
   byId: ReadonlyMap<string, number>;
   totalAreaKm2: number;
+  /** Countries you must rule to win (unclaimed land is optional). */
+  playableCount: number;
 }
 
 function isContinent(value: string): value is Continent {
@@ -79,11 +98,16 @@ export function createWorld(data: readonly TerritoryData[]): World {
       population: t.population,
       label: [lon, lat],
       weight,
-      income: incomeOf(weight),
-      garrisonCap: garrisonCapOf(weight),
+      cities: t.cities.map((c) => ({ name: c.name, lonLat: [c.lon, c.lat], isCapital: c.isCapital })),
+      garrisonCap: garrisonCapOf(weight, t.areaKm2),
       landLinks,
       links: [...landLinks, ...t.sea.map(indexOf)],
     };
   });
-  return { territories, byId, totalAreaKm2: territories.reduce((sum, t) => sum + t.areaKm2, 0) };
+  return {
+    territories,
+    byId,
+    totalAreaKm2: territories.reduce((sum, t) => sum + t.areaKm2, 0),
+    playableCount: territories.filter((t) => t.playable).length,
+  };
 }

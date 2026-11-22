@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <path fill="#b3122a" d="M0 0h640v480H0z"/>
+  <g transform="translate(320 240)" fill="#f6c343">
+    <g id="in-ray"><path d="M-12 -100L0 -170 12 -100z"/></g>
+    <use href="#in-ray" transform="rotate(22.5)"/><use href="#in-ray" transform="rotate(45)"/><use href="#in-ray" transform="rotate(67.5)"/>
+    <use href="#in-ray" transform="rotate(90)"/><use href="#in-ray" transform="rotate(112.5)"/><use href="#in-ray" transform="rotate(135)"/>
+    <use href="#in-ray" transform="rotate(157.5)"/><use href="#in-ray" transform="rotate(180)"/><use href="#in-ray" transform="rotate(202.5)"/>
+    <use href="#in-ray" transform="rotate(225)"/><use href="#in-ray" transform="rotate(247.5)"/><use href="#in-ray" transform="rotate(270)"/>
+    <use href="#in-ray" transform="rotate(292.5)"/><use href="#in-ray" transform="rotate(315)"/><use href="#in-ray" transform="rotate(337.5)"/>
+    <circle r="92"/>
+  </g>
+  <g fill="#b3122a">
+    <ellipse cx="290" cy="222" rx="12" ry="9"/>
+    <ellipse cx="350" cy="222" rx="12" ry="9"/>
+    <path d="M314 232h12l-6 26z"/>
+    <path d="M290 276c20 12 40 12 60 0-4 14-16 22-30 22s-26-8-30-22z"/>
+  </g>
+</svg>

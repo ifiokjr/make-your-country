@@ -53,6 +53,13 @@ export class Picker {
     if (matchMedia("(pointer: fine)").matches) this.search.focus({ preventScroll: true });
   }
 
+  /** Controller LB/RB: switch to the previous or next continent filter. */
+  cycleContinent(step: 1 | -1): void {
+    const chips = [...this.chips.querySelectorAll<HTMLButtonElement>("button")];
+    const current = chips.findIndex((c) => c.getAttribute("aria-selected") === "true");
+    chips[(current + step + chips.length) % chips.length]?.click();
+  }
+
   private buildChips(): void {
     for (const continent of ["All", ...CONTINENTS] as const) {
       const chip = document.createElement("button");

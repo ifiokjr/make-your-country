@@ -6,6 +6,12 @@
     <meta name="theme-color" content="#08111a" />
     <meta name="description" content="Pick your country, then paint the world with your flag." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="My Country" />
     <title>Make Your Country</title>
   </head>
   <body>
@@ -27,6 +33,15 @@
           <span class="title__country">Country</span>
         </h1>
         <p class="tagline">Pick a flag. Then stretch it across the planet, one border at a time.</p>
+        <button id="continue" class="continue" type="button" hidden>
+          <img id="continue-flag" class="flag flag--continue" alt="" />
+          <span class="continue__text">
+            <span class="continue__kicker">Continue</span>
+            <strong id="continue-name"></strong>
+            <span id="continue-meta"></span>
+          </span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+        </button>
         <button id="play" class="btn btn--primary btn--huge" type="button">
           <span>Play</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
@@ -75,14 +90,26 @@
           </div>
         </div>
       </div>
-      <div class="hud__troops" aria-live="off">
+      <div class="hud__troops" aria-live="off" title="Troops ready to march">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h1.5M6.5 4h11l-2.5 4 2.5 4h-11" /></svg>
         <div>
           <strong id="hud-troops">0</strong>
-          <span id="hud-income">+0/s</span>
+          <span id="hud-troop-cap">of 0</span>
         </div>
       </div>
+      <div class="hud__troops hud__money" aria-live="off" title="Treasury: every city earns 1 a second">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M14.7 9.3c-.5-1-1.5-1.5-2.7-1.5-1.6 0-2.7.8-2.7 2 0 2.8 5.6 1.3 5.6 4.2 0 1.2-1.2 2-2.8 2-1.3 0-2.4-.6-2.9-1.6M12 6v1.8M12 16v1.9" /></svg>
+        <div>
+          <strong id="hud-money">0</strong>
+          <span id="hud-money-rate">+0/s</span>
+        </div>
+      </div>
+      <button id="mute-btn" class="icon-btn hud__mute" type="button" aria-label="Sound" aria-pressed="false">
+        <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>
+        <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
+      </button>
       <button id="pause-btn" class="icon-btn hud__pause" type="button" aria-label="Pause">
+        <span class="glyph glyph--shoulder glyph--corner" aria-hidden="true">≡</span>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
       </button>
       <ol id="ticker" class="ticker" aria-live="polite"></ol>
@@ -94,6 +121,7 @@
         <button class="ctl dpad__up" data-pan="0,1" type="button" aria-label="Pan up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" /></svg></button>
         <button class="ctl dpad__left" data-pan="1,0" type="button" aria-label="Pan left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></button>
         <button id="find-me" class="ctl ctl--accent dpad__center" type="button" aria-label="Find my empire">
+          <span class="glyph glyph--shoulder glyph--corner" aria-hidden="true">R3</span>
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg>
         </button>
         <button class="ctl dpad__right" data-pan="-1,0" type="button" aria-label="Pan right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></button>
@@ -101,9 +129,16 @@
       </div>
 
       <div class="action" aria-live="polite">
+        <button id="form" class="btn btn--form" type="button" hidden>
+          <span class="glyph glyph--shoulder" aria-hidden="true">L3</span>
+          <img id="form-flag" class="flag flag--form" alt="" />
+          <span class="form__text"><span class="form__kicker">Your crown awaits</span><span id="form-label" class="form__label">Form the empire</span></span>
+          <kbd class="form__key" aria-hidden="true">E</kbd>
+        </button>
         <div id="target-empty" class="action__hint">
           <span class="pulse-dot" aria-hidden="true"></span>
-          Tap a land outlined in gold to target it
+          <span class="hint--pointer">Tap a land outlined in gold to target it</span>
+          <span class="hint--pad">Aim at a gold-outlined land with the D-pad or right stick</span>
         </div>
         <div id="target" class="target" hidden>
           <img id="target-flag" class="flag flag--target" alt="" />
@@ -112,20 +147,32 @@
             <span id="target-owner"></span>
           </div>
           <div class="target__odds">
+            <span class="target__label">Cities</span>
+            <strong id="target-cities">0</strong>
+          </div>
+          <div class="target__odds">
             <span class="target__label">Defence</span>
             <strong id="target-defense">0</strong>
           </div>
           <button id="target-close" class="icon-btn icon-btn--small" type="button" aria-label="Clear target">
+            <span class="glyph glyph--b" aria-hidden="true">B</span>
             <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
           </button>
         </div>
         <div class="action__row">
           <div id="strength" class="strength" role="radiogroup" aria-label="Troops to send">
+            <span class="glyph glyph--x" aria-hidden="true">X</span>
             <button type="button" role="radio" data-strength="0.25" aria-checked="false">25%</button>
             <button type="button" role="radio" data-strength="0.5" aria-checked="true">50%</button>
             <button type="button" role="radio" data-strength="1" aria-checked="false">100%</button>
           </div>
+          <button id="recruit" class="btn btn--recruit" type="button">
+            <span class="glyph glyph--y" aria-hidden="true">Y</span>
+            <span id="recruit-label" class="recruit__label">+10</span>
+            <span id="recruit-price" class="recruit__price"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /></svg><span id="recruit-cost">35</span></span>
+          </button>
           <button id="attack" class="btn btn--attack" type="button" disabled>
+            <span class="glyph glyph--a" aria-hidden="true">A</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L14 10M14 4l6 6-3 3-6-6zM4 16l4 4" /></svg>
             <span id="attack-label">Attack</span>
           </button>
@@ -133,9 +180,10 @@
       </div>
 
       <div class="zoom" role="group" aria-label="Zoom">
-        <button id="zoom-in" class="ctl" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
-        <button id="zoom-out" class="ctl" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg></button>
+        <button id="zoom-in" class="ctl" type="button" aria-label="Zoom in"><span class="glyph glyph--shoulder glyph--corner" aria-hidden="true">RT</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+        <button id="zoom-out" class="ctl" type="button" aria-label="Zoom out"><span class="glyph glyph--shoulder glyph--corner" aria-hidden="true">LT</span><svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg></button>
         <button id="fit" class="ctl" type="button" aria-label="Show the whole world">
+          <span class="glyph glyph--shoulder glyph--corner" aria-hidden="true">⧉</span>
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" /></svg>
         </button>
       </div>
@@ -145,13 +193,18 @@
     <section id="pause" class="screen modal" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
       <div class="card">
         <h2 id="pause-title">Paused</h2>
-        <p class="card__goal">Rule <strong id="goal-share"></strong> of the world's land to win. If a rival gets there first, you fall.</p>
+        <p class="card__goal">Conquer <strong>every country on Earth</strong> to win. Lose your last land and you fall.</p>
         <div class="card__actions">
           <button id="resume" class="btn btn--primary" type="button">Resume</button>
+          <button id="pause-mute" class="btn" type="button" aria-pressed="false">Sound: on</button>
           <button id="restart" class="btn" type="button">Restart</button>
           <button id="new-country" class="btn" type="button">New country</button>
           <button id="quit" class="btn btn--ghost" type="button">Title screen</button>
         </div>
+        <section class="empires" aria-labelledby="empires-title">
+          <h3 id="empires-title" class="empires__title">Empires you can form</h3>
+          <ol id="empire-list" class="empires__list"></ol>
+        </section>
       </div>
     </section>
 
@@ -162,13 +215,35 @@
         <p id="end-kicker" class="eyebrow"></p>
         <h2 id="end-title"></h2>
         <p id="end-text" class="card__text"></p>
+        <p id="end-empire" class="card__empire"></p>
         <dl id="end-stats" class="stats"></dl>
         <div class="card__actions">
           <button id="again" class="btn btn--primary" type="button">Play again</button>
           <button id="end-new" class="btn" type="button">Choose another country</button>
+          <button id="end-home" class="btn btn--ghost" type="button">Title screen</button>
         </div>
       </div>
     </section>
+
+    <!-- First-game coach marks -->
+    <div id="coach" class="coach" hidden role="status" aria-live="polite">
+      <p id="coach-step" class="coach__step"></p>
+      <p id="coach-text" class="coach__text"></p>
+      <div class="coach__actions">
+        <button id="coach-skip" class="coach__skip" type="button">Skip tips</button>
+        <button id="coach-next" class="btn btn--small" type="button">Got it</button>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" hidden role="status" aria-live="polite"></div>
+
+    <!-- A historical empire is proclaimed -->
+    <div id="proclaim" class="proclaim" hidden role="status" aria-live="assertive">
+      <img id="proclaim-flag" class="flag flag--proclaim" alt="" />
+      <p id="proclaim-kicker" class="proclaim__kicker">Proclaimed</p>
+      <p id="proclaim-name" class="proclaim__name"></p>
+      <p id="proclaim-bonus" class="proclaim__bonus"></p>
+    </div>
 
     <script type="module" src="/src/main.ts"></script>
   </body>

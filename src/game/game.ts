@@ -1,10 +1,17 @@
 import {
   AI_GRACE_SECONDS,
   CAPTURE_GARRISON_SHARE,
+  FORMED_INCOME_BONUS,
   GARRISON_REFILL_SECONDS,
-  PLAYER_INCOME_BONUS,
+  MORALE_DECAY_PER_SECOND,
+  MORALE_GARRISON_FLOOR,
+  MORALE_LEADER_SHARE,
+  PLAYER_START_MONEY,
   POOL_DEFENSE_SHARE,
-  WIN_LAND_SHARE,
+  RECRUIT_COST,
+  RECRUIT_TROOPS,
+  incomeOf,
+  moneyCapOf,
   poolCapOf,
 } from "./balance.ts";
 import { resolveBattle } from "./combat.ts";
@@ -52,10 +59,23 @@ export interface Empire {
   alive: boolean;
   /** Empire that took the last territory, once eliminated. */
   eliminatedBy: number | null;
+  /** Troops ready to march or defend. They only grow by recruiting (and battle refunds). */
   troops: number;
+  /** Coins in the treasury. */
+  money: number;
   territories: number[];
+  /** How many of `territories` are playable countries (the win condition counts these). */
+  countries: number;
+  /** Cities across all owned territories. */
+  cities: number;
+  /** Ids of historical empires this empire has formed, oldest first; the last one names it. */
+  formed: string[];
+  /** Coins per second: `MONEY_PER_CITY` × cities, plus `FORMED_INCOME_BONUS` per formed empire. */
   income: number;
+  /** Recruit stops at this many troops. */
   troopCap: number;
+  /** The treasury stops filling at this many coins. */
+  moneyCap: number;
   /** Sum of (weight + 1) over owned territories, used to split pool reinforcements. */
   defenseWeight: number;
   areaKm2: number;
@@ -76,9 +96,11 @@ export type GameEvent =
   | { type: "launch"; army: Army }
   | { type: "capture"; territory: number; from: number; to: number; at: Point }
   | { type: "repelled"; territory: number; attacker: number; defender: number; at: Point }
-  | { type: "eliminated"; empire: number; by: number };
+  | { type: "eliminated"; empire: number; by: number }
+  | { type: "formed"; empire: number; historic: string };
 
-export type GameStatus = { kind: "playing" } | { kind: "won" } | { kind: "lost"; reason: "conquered" | "outpaced"; by: number };
+/** You win by ruling every playable country; you lose only when your last land falls. */
+export type GameStatus = { kind: "playing" } | { kind: "won" } | { kind: "lost"; by: number };
 
 export interface GameState {
   world: World;
@@ -129,9 +151,14 @@ export function createGame({ world, routing, player, seed }: GameOptions): GameS
       alive: true,
       eliminatedBy: null,
       troops: isPlayer ? 25 : rng.range(0, 20),
+      money: isPlayer ? PLAYER_START_MONEY : 0,
       territories: [t.index],
+      countries: 0,
+      cities: 0,
+      formed: [],
       income: 0,
       troopCap: 0,
+      moneyCap: 0,
       defenseWeight: 0,
       areaKm2: 0,
       ai: isPlayer ? null : { aggression, cooldown: rng.range(2, 9) },
@@ -158,20 +185,56 @@ export function createGame({ world, routing, player, seed }: GameOptions): GameS
 
 /** Recompute derived empire numbers after its territory list changes. */
 export function refreshEmpire(state: GameState, empire: Empire): void {
-  let income = empire.isPlayer ? PLAYER_INCOME_BONUS : 0;
+  let cities = 0;
+  let countries = 0;
   let defenseWeight = 0;
   let area = 0;
   for (const index of empire.territories) {
     const t = state.world.territories[index]!;
-    income += t.income;
+    cities += t.cities.length;
+    if (t.playable) countries += 1;
     defenseWeight += t.weight + 1;
     area += t.areaKm2;
   }
-  empire.income = income;
+  empire.cities = cities;
+  empire.countries = countries;
+  empire.income = incomeOf(cities) * incomeMultiplier(empire);
   empire.defenseWeight = defenseWeight;
   empire.areaKm2 = area;
-  empire.troopCap = poolCapOf(income);
+  empire.troopCap = poolCapOf(empire.income, empire.isPlayer);
+  empire.moneyCap = moneyCapOf(empire.troopCap);
   empire.stats.peakShare = Math.max(empire.stats.peakShare, area / state.world.totalAreaKm2);
+}
+
+/** Bonus from historical empires formed: ×1.25 for one, ×1.5 for two… */
+export function incomeMultiplier(empire: Empire): number {
+  return 1 + FORMED_INCOME_BONUS * empire.formed.length;
+}
+
+export type RecruitBlock = "dead" | "broke" | "full";
+
+/** Why `empire` can't recruit right now, or `null` if it can. */
+export function recruitBlock(state: GameState, empire: Empire): RecruitBlock | null {
+  if (!empire.alive || state.status.kind !== "playing") return "dead";
+  if (empire.troops + RECRUIT_TROOPS > empire.troopCap) return "full";
+  if (empire.money < RECRUIT_COST) return "broke";
+  return null;
+}
+
+/** Buy one batch of `RECRUIT_TROOPS` for `RECRUIT_COST` coins. Returns whether it was bought. */
+export function recruit(state: GameState, empire: number): boolean {
+  const e = state.empires[empire];
+  if (!e || recruitBlock(state, e) !== null) return false;
+  e.money -= RECRUIT_COST;
+  e.troops += RECRUIT_TROOPS;
+  return true;
+}
+
+/** Recruit as many batches as money and the army cap allow. Returns how many were bought. */
+export function recruitAll(state: GameState, empire: number): number {
+  let bought = 0;
+  while (recruit(state, empire)) bought += 1;
+  return bought;
 }
 
 export function landShare(state: GameState, empire: number): number {
@@ -233,7 +296,8 @@ export function sendArmy(state: GameState, empire: number, target: number, fract
   return army;
 }
 
-function transferTerritory(state: GameState, territory: number, to: number): void {
+/** Hand `territory` to empire `to` (captures use this; tests and dev tools grant land with it). */
+export function transferTerritory(state: GameState, territory: number, to: number): void {
   const fromIndex = state.owner[territory]!;
   const from = fromIndex === NEUTRAL ? null : state.empires[fromIndex];
   const gainer = state.empires[to]!;
@@ -248,6 +312,7 @@ function transferTerritory(state: GameState, territory: number, to: number): voi
   if (from.territories.length === 0) {
     from.alive = false;
     from.troops = 0;
+    from.money = 0;
     from.eliminatedBy = to;
     state.events.push({ type: "eliminated", empire: from.index, by: to });
   }
@@ -289,15 +354,22 @@ export function tick(state: GameState, dt: number, think: AiThink): void {
 
   for (const empire of state.empires) {
     if (!empire?.alive) continue;
-    if (empire.troops < empire.troopCap) empire.troops = Math.min(empire.troopCap, empire.troops + empire.income * dt);
-    else empire.troops = Math.max(empire.troopCap, empire.troops - empire.troops * 0.02 * dt);
+    if (empire.money < empire.moneyCap) empire.money = Math.min(empire.moneyCap, empire.money + empire.income * dt);
+    // Battle refunds can overfill an army; the excess drifts home.
+    if (empire.troops > empire.troopCap) empire.troops = Math.max(empire.troopCap, empire.troops - empire.troops * 0.02 * dt);
   }
 
   const territories = state.world.territories;
+  const leader = moraleLeader(state);
   for (let i = 0; i < territories.length; i++) {
     const cap = territories[i]!.garrisonCap;
     const g = state.garrison[i]!;
-    if (g < cap) state.garrison[i] = Math.min(cap, g + (cap / GARRISON_REFILL_SECONDS) * dt);
+    const owner = state.owner[i]!;
+    if (leader !== null && owner !== leader && owner !== state.player) {
+      // Demoralised: the garrison drains towards its floor and stops refilling.
+      const floor = cap * MORALE_GARRISON_FLOOR;
+      if (g > floor) state.garrison[i] = Math.max(floor, g - cap * MORALE_DECAY_PER_SECOND * dt);
+    } else if (g < cap) state.garrison[i] = Math.min(cap, g + (cap / GARRISON_REFILL_SECONDS) * dt);
   }
 
   const arrived: Army[] = [];
@@ -318,23 +390,30 @@ export function tick(state: GameState, dt: number, think: AiThink): void {
   updateStatus(state);
 }
 
+/**
+ * The empire that has broken the world's will to resist, if any: once it holds
+ * `MORALE_LEADER_SHARE` of the land or of the playable countries, every other AI's
+ * (and unclaimed land's) garrisons erode. Counting countries too matters because five
+ * giants hold almost half the land: an empire of 130 countries is dominant even
+ * while Russia and the Americas still stand. The player never loses heart.
+ */
+export function moraleLeader(state: GameState): number | null {
+  const { totalAreaKm2, playableCount } = state.world;
+  for (const empire of state.empires) {
+    if (!empire?.alive) continue;
+    if (empire.areaKm2 >= totalAreaKm2 * MORALE_LEADER_SHARE || empire.countries >= playableCount * MORALE_LEADER_SHARE) return empire.index;
+  }
+  return null;
+}
+
 function updateStatus(state: GameState): void {
   if (state.player === null) return;
   const player = state.empires[state.player]!;
   if (!player.alive) {
-    state.status = { kind: "lost", reason: "conquered", by: player.eliminatedBy ?? NEUTRAL };
+    state.status = { kind: "lost", by: player.eliminatedBy ?? NEUTRAL };
     return;
   }
-  if (landShare(state, state.player) >= WIN_LAND_SHARE) {
-    state.status = { kind: "won" };
-    return;
-  }
-  for (const empire of state.empires) {
-    if (empire?.alive && !empire.isPlayer && landShare(state, empire.index) >= WIN_LAND_SHARE) {
-      state.status = { kind: "lost", reason: "outpaced", by: empire.index };
-      return;
-    }
-  }
+  if (player.countries === state.world.playableCount) state.status = { kind: "won" };
 }
 
 export function isInGracePeriod(state: GameState): boolean {

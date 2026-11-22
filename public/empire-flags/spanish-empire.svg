@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <path fill="#fff" d="M0 0h640v480H0z"/>
+  <g stroke="#c60b1e" stroke-linecap="round" fill="none">
+    <path stroke-width="44" d="M110 60l420 360M530 60L110 420"/>
+    <path stroke-width="22" d="M175 116l-34 12M226 160l30-34M290 214l-38 10M380 292l34-12M436 340l-30 34M500 394l36-8M465 116l34 12M414 160l-30-34M350 214l38 10M260 292l-34-12M204 340l30 34M140 394l-36-8"/>
+  </g>
+</svg>

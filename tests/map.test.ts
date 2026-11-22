@@ -1,23 +1,9 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import data from "../src/data/territories.json" with { type: "json" };
 import { createGame } from "../src/game/game.ts";
-import { createWorld, type TerritoriesFile } from "../src/game/world.ts";
-import { createMapModel, createRouting, isTopology, shapeContains } from "../src/map/model.ts";
+import { shapeContains } from "../src/map/model.ts";
+import { loadRealWorld } from "./support/real-world.ts";
 
-const file: TerritoriesFile = data;
-const world = createWorld(file.territories);
-const raw: unknown = JSON.parse(readFileSync(join(import.meta.dirname, "../src/data/world.topo.json"), "utf8"));
-if (!isTopology(raw)) throw new Error("world.topo.json is not a territories topology");
-const model = createMapModel(raw, world);
-const routing = createRouting(model);
-
-function indexOf(id: string): number {
-  const index = world.byId.get(id);
-  if (index === undefined) throw new Error(`missing ${id}`);
-  return index;
-}
+const { world, model, routing, indexOf } = loadRealWorld();
 
 describe("map model", () => {
   it("builds a non-empty shape for every territory", () => {

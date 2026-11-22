@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <path fill="#7d0b12" d="M0 0h640v480H0z"/>
+  <path fill="none" stroke="#e8b440" stroke-width="14" d="M30 30h580v420H30z"/>
+  <path fill="none" stroke="#e8b440" stroke-width="3" d="M52 52h536v376H52z"/>
+  <g fill="#e8b440">
+    <text x="320" y="292" font-family="Georgia, 'Times New Roman', serif" font-size="150" font-weight="700" text-anchor="middle" letter-spacing="10">SPQR</text>
+    <g id="ro-laurel">
+      <path d="M150 360c40-6 90 0 130 20-40 6-92 2-130-20z"/>
+      <ellipse cx="180" cy="350" rx="16" ry="7" transform="rotate(-25 180 350)"/>
+      <ellipse cx="210" cy="345" rx="16" ry="7" transform="rotate(-25 210 345)"/>
+      <ellipse cx="240" cy="347" rx="16" ry="7" transform="rotate(-20 240 347)"/>
+      <ellipse cx="195" cy="378" rx="16" ry="7" transform="rotate(25 195 378)"/>
+      <ellipse cx="228" cy="382" rx="16" ry="7" transform="rotate(25 228 382)"/>
+    </g>
+    <use href="#ro-laurel" transform="matrix(-1 0 0 1 640 0)"/>
+    <path d="M300 128l20-34 20 34-20-10z"/>
+  </g>
+</svg>

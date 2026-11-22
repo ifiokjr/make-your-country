@@ -8,6 +8,8 @@ const BUTTON_ZOOM = 1.7;
 export interface MapInputHandlers {
   tap(x: number, y: number): void;
   attack(): void;
+  recruit(): void;
+  form(): void;
   strength(index: number): void;
   fit(): void;
   findMe(): void;
@@ -214,6 +216,13 @@ export class MapInput {
       case "c":
       case "m":
         this.handlers.findMe();
+        break;
+      case "e":
+        if (!e.repeat) this.handlers.form();
+        break;
+      case "r":
+        // Holding R repeats through the keyboard's own auto-repeat.
+        this.handlers.recruit();
         break;
       case "1":
       case "2":

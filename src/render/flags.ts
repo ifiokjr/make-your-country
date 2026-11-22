@@ -9,8 +9,10 @@ export interface FlagArt {
 const RASTER_WIDTH = 640;
 const RASTER_HEIGHT = 480;
 
-export function flagUrl(code: string): string {
-  return `${import.meta.env.BASE_URL}flags/${code}.svg`;
+/** URL for a flag key: a flag-icons code ("gb-wls") or a historical flag ("empire/roman-empire"). */
+export function flagUrl(key: string): string {
+  const historic = /^empire\/([a-z-]+)$/.exec(key);
+  return historic ? `${import.meta.env.BASE_URL}empire-flags/${historic[1]}.svg` : `${import.meta.env.BASE_URL}flags/${key}.svg`;
 }
 
 /**

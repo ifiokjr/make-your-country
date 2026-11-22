@@ -4,6 +4,8 @@ export interface Rng {
   next(): number;
   /** Uniform float in [min, max). */
   range(min: number, max: number): number;
+  /** Internal state; `createRng(rng.state())` continues the exact same sequence. */
+  state(): number;
 }
 
 export function createRng(seed: number): Rng {
@@ -15,5 +17,5 @@ export function createRng(seed: number): Rng {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
-  return { next, range: (min, max) => min + (max - min) * next() };
+  return { next, range: (min, max) => min + (max - min) * next(), state: () => state };
 }

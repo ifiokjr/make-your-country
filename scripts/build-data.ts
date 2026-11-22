@@ -7,16 +7,21 @@
  * - `src/data/world.topo.json`  – compact, simplified, quantized TopoJSON with
  *   one dissolved geometry per territory (playable countries + unclaimed land).
  * - `src/data/territories.json` – metadata: names, flags, continents, area,
- *   population, label anchors and land/sea adjacency.
- * - `public/flags/*.svg`        – the flag-icons SVGs the game actually uses.
+ *   population, label anchors, land/sea adjacency and cities.
  *
- * Run with: `pnpm data` (node --experimental-strip-types scripts/build-data.ts)
+ * Cities come from Natural Earth's 1:50m populated places, assigned to the
+ * territory whose land contains them (so Cardiff is Welsh, not "GBR"). Each
+ * territory keeps its capital plus its largest cities, at most `MAX_CITIES`.
+ *
+ * Missing raw files are downloaded into `data/raw/` on first run.
+ *
+ * Run with: `pnpm data`, which also runs scripts/copy-flags.ts afterwards.
  */
-import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import type { Feature, FeatureCollection, MultiPolygon, Polygon, Position } from "geojson";
-import { geoArea } from "d3-geo";
+import type { Feature, FeatureCollection, Geometry, MultiPolygon, Point, Polygon, Position } from "geojson";
+import { geoArea, geoBounds, geoContains, geoDistance } from "d3-geo";
 import { feature, merge, meshArcs, neighbors } from "topojson-client";
 import { topology } from "topojson-server";
 import { presimplify, quantile, simplify } from "topojson-simplify";
@@ -25,9 +30,10 @@ import type { GeometryCollection, MultiPolygon as TopoMultiPolygon, Objects, Pol
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const RAW_PATH = join(ROOT, "data/raw/ne_50m_admin_0_map_subunits.geojson");
 const RAW_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_admin_0_map_subunits.geojson";
+const PLACES_PATH = join(ROOT, "data/raw/ne_50m_populated_places_simple.geojson");
+const PLACES_URL = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_populated_places_simple.geojson";
 const OUT_TOPO = join(ROOT, "src/data/world.topo.json");
 const OUT_META = join(ROOT, "src/data/territories.json");
-const OUT_FLAGS = join(ROOT, "public/flags");
 const FLAG_SOURCE = join(ROOT, "node_modules/flag-icons/flags/4x3");
 
 const EARTH_RADIUS_KM = 6371;
@@ -42,6 +48,38 @@ const SIMPLIFY_QUANTILE = 0.3;
 /** Territories smaller than this keep every vertex, so micro-states still have a shape to fill with their flag. */
 const PROTECT_BELOW_KM2 = 2500;
 const QUANTIZATION = 1e5;
+/**
+ * Cities kept per territory: the capital plus the most populous, up to this many.
+ * Income is per city, so the cap stops China or the United States (60+ places in
+ * Natural Earth) from out-earning a whole continent while still letting giants lead.
+ */
+const MAX_CITIES = 12;
+/** A coastal city just outside the simplified-away shoreline still belongs to the nearest land within this range. */
+const CITY_SNAP_KM = 40;
+/** Places closer than this to a city already kept are the same city on the map (Delhi and New Delhi). */
+const CITY_MERGE_KM = 15;
+
+/**
+ * Hand-checked capitals Natural Earth's 1:50m places lack, as [name, longitude, latitude].
+ * Checked against each government's own seat; added only where no place exists.
+ */
+const MISSING_CAPITALS: Readonly<Record<string, readonly [string, number, number]>> = {
+  FRO: ["Tórshavn", -6.772, 62.009],
+  NRU: ["Yaren", 166.920, -0.547],
+};
+
+/** Where Natural Earth lists several capitals, the one the country names as its capital. */
+const CAPITAL_CHOICE: Readonly<Record<string, string>> = {
+  ZAF: "Pretoria",
+  CIV: "Yamoussoukro",
+  BOL: "Sucre",
+  MMR: "Naypyidaw",
+  // Gaza City is larger, but Ramallah is the seat of government.
+  PSE: "Ramallah",
+};
+
+/** Natural Earth place classes, strongest claim to "capital" first. */
+const CAPITAL_CLASSES = ["Admin-0 capital", "Admin-0 capital alt", "Admin-0 region capital"] as const;
 
 /** The 193 UN member states (ISO 3166-1 alpha-3). */
 const UN_MEMBERS = `
@@ -102,6 +140,22 @@ interface RawProperties {
 
 type RawFeature = Feature<Polygon | MultiPolygon, RawProperties>;
 
+interface PlaceProperties {
+  name: string;
+  featurecla: string;
+  adm0_a3: string;
+  pop_max: number;
+  longitude: number;
+  latitude: number;
+}
+
+interface CityRecord {
+  name: string;
+  lon: number;
+  lat: number;
+  isCapital: boolean;
+}
+
 interface TerritoryRecord {
   id: string;
   name: string;
@@ -113,13 +167,19 @@ interface TerritoryRecord {
   label: [number, number];
   land: string[];
   sea: string[];
+  cities: CityRecord[];
 }
 
-function loadRaw(): FeatureCollection<Polygon | MultiPolygon, RawProperties> {
-  if (!existsSync(RAW_PATH)) {
-    throw new Error(`Missing ${RAW_PATH}.\nDownload it first:\n  mkdir -p data/raw && curl -L -o ${RAW_PATH} ${RAW_URL}`);
+/** Read a raw Natural Earth file, downloading it into `data/raw/` the first time. */
+async function loadGeoJson<G extends Geometry, P>(path: string, url: string): Promise<FeatureCollection<G, P>> {
+  if (!existsSync(path)) {
+    console.log(`downloading ${url}`);
+    const response = await fetch(url);
+    if (!response.ok) throw new Error(`Download failed (${response.status}) for ${url}`);
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, await response.text());
   }
-  return JSON.parse(readFileSync(RAW_PATH, "utf8")) as FeatureCollection<Polygon | MultiPolygon, RawProperties>;
+  return JSON.parse(readFileSync(path, "utf8")) as FeatureCollection<G, P>;
 }
 
 function neCode(iso3: string): string {
@@ -142,8 +202,9 @@ function polygonsOf(geometry: Polygon | MultiPolygon): Position[][][] {
   return geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
 }
 
-function main(): void {
-  const raw = loadRaw();
+async function main(): Promise<void> {
+  const raw = await loadGeoJson<Polygon | MultiPolygon, RawProperties>(RAW_PATH, RAW_URL);
+  const places = await loadGeoJson<Point, PlaceProperties>(PLACES_PATH, PLACES_URL);
   const unMembers = new Set(UN_MEMBERS);
   if (unMembers.size !== 193) throw new Error(`Expected 193 UN members, got ${unMembers.size}`);
 
@@ -231,8 +292,10 @@ function main(): void {
       label: [round(main.properties.LABEL_X, 3), round(main.properties.LABEL_Y, 3)],
       land: [],
       sea: [],
+      cities: [],
     });
   }
+  assignCities(records, mergedFeatures, places);
 
   // Compact topology for the client.
   const territories: FeatureCollection = { type: "FeatureCollection", features: mergedFeatures };
@@ -258,14 +321,9 @@ function main(): void {
   linkSeaNeighbors(order, coastPoints, byId);
   assertConnected(records);
 
-  // Flags.
-  rmSync(OUT_FLAGS, { recursive: true, force: true });
-  mkdirSync(OUT_FLAGS, { recursive: true });
+  // Flags are copied separately (scripts/copy-flags.ts); just make sure each one exists.
   for (const record of records) {
-    if (!record.flag) continue;
-    const source = join(FLAG_SOURCE, `${record.flag}.svg`);
-    if (!existsSync(source)) throw new Error(`Missing flag ${record.flag} for ${record.id}`);
-    copyFileSync(source, join(OUT_FLAGS, `${record.flag}.svg`));
+    if (record.flag && !existsSync(join(FLAG_SOURCE, `${record.flag}.svg`))) throw new Error(`Missing flag ${record.flag} for ${record.id}`);
   }
 
   mkdirSync(dirname(OUT_TOPO), { recursive: true });
@@ -277,6 +335,7 @@ function main(): void {
   console.log(`arcs: ${world.arcs.length}, points: ${world.arcs.reduce((s, a) => s + a.length, 0)}`);
   console.log(`world.topo.json: ${(statSync(OUT_TOPO).size / 1024).toFixed(1)} KB`);
   console.log(`territories.json: ${(statSync(OUT_META).size / 1024).toFixed(1)} KB`);
+  console.log(`cities: ${records.reduce((sum, r) => sum + r.cities.length, 0)} (max ${MAX_CITIES} per territory)`);
   const isolated = records.filter((r) => r.land.length === 0 && r.sea.length < MIN_LINKS);
   if (isolated.length) throw new Error(`Under-linked: ${isolated.map((r) => r.id).join(", ")}`);
 }
@@ -422,7 +481,7 @@ function assertConnected(records: TerritoryRecord[]): void {
   }
 }
 
-main();
+await main();
 
 /** Pins every vertex of the given territories' arcs so simplification cannot collapse them. */
 function protectSmallTerritories(weighted: Topology<Objects>, ids: ReadonlySet<string>): void {
@@ -435,4 +494,97 @@ function protectSmallTerritories(weighted: Topology<Objects>, ids: ReadonlySet<s
     if (geometry.type === "Polygon") geometry.arcs.flat().forEach(pin);
     if (geometry.type === "MultiPolygon") geometry.arcs.flat(2).forEach(pin);
   }
+}
+
+/**
+ * Give every territory its cities: each place goes to the territory whose land
+ * contains it (point in polygon on the full-precision dissolved shapes), or to the
+ * nearest land within `CITY_SNAP_KM` for points on a dropped islet or the shoreline.
+ * Then keep the capital plus the most populous, up to `MAX_CITIES`.
+ */
+function assignCities(
+  records: TerritoryRecord[],
+  shapes: ReadonlyArray<Feature<MultiPolygon, { id: string }>>,
+  places: FeatureCollection<Point, PlaceProperties>,
+): void {
+  const regions = shapes.map((shape) => {
+    // d3-geo wants clockwise exteriors; topojson's merge may hand back the reverse, which reads as "everything but".
+    const polygons = shape.geometry.coordinates.map((rings) => (geoArea({ type: "Polygon", coordinates: rings }) > 2 * Math.PI ? rings.map((ring) => [...ring].reverse()) : rings));
+    const geometry: MultiPolygon = { type: "MultiPolygon", coordinates: polygons };
+    return { id: shape.properties.id, geometry, bounds: geoBounds(geometry) };
+  });
+  const inBounds = ([lon, lat]: [number, number], [[west, south], [east, north]]: [[number, number], [number, number]]): boolean =>
+    lat >= south && lat <= north && (west <= east ? lon >= west && lon <= east : lon >= west || lon <= east);
+  const nearestRegion = (point: [number, number], only?: string): { id: string; km: number } | null => {
+    let best: { id: string; km: number } | null = null;
+    for (const region of regions) {
+      if (only && region.id !== only) continue;
+      for (const polygon of region.geometry.coordinates) {
+        for (const [lon, lat] of polygon[0]!) {
+          const km = geoDistance(point, [lon!, lat!]) * EARTH_RADIUS_KM;
+          if (!best || km < best.km) best = { id: region.id, km };
+        }
+      }
+    }
+    return best;
+  };
+
+  const candidates = new Map<string, Array<{ city: CityRecord; rank: number; population: number }>>(records.map((r) => [r.id, []]));
+  let snapped = 0;
+  let dropped = 0;
+  for (const place of places.features) {
+    const p = place.properties;
+    if (p.featurecla === "Scientific station" || p.featurecla === "Historic place") continue;
+    const point: [number, number] = [p.longitude, p.latitude];
+    // A country's own capital stays with it: Vatican City and Monaco are smaller than
+    // the 1:50m point precision, so their capitals' points land in Italy and France.
+    const home = idFor(p.adm0_a3);
+    const ownCapital = p.featurecla === "Admin-0 capital" && candidates.has(home) && (nearestRegion(point, home)?.km ?? Infinity) <= CITY_SNAP_KM;
+    let id = ownCapital ? home : (regions.find((r) => inBounds(point, r.bounds) && geoContains(r.geometry, point))?.id ?? null);
+    if (!id) {
+      const nearest = nearestRegion(point);
+      if (nearest && nearest.km <= CITY_SNAP_KM) {
+        id = nearest.id;
+        snapped += 1;
+      } else {
+        dropped += 1;
+        continue;
+      }
+    }
+    const rank = CAPITAL_CLASSES.indexOf(p.featurecla as (typeof CAPITAL_CLASSES)[number]);
+    candidates.get(id)!.push({
+      city: { name: p.name.replace(/\s+/g, " "), lon: round(p.longitude, 3), lat: round(p.latitude, 3), isCapital: false },
+      rank: rank === -1 ? CAPITAL_CLASSES.length : rank,
+      population: p.pop_max,
+    });
+  }
+
+  const problems: string[] = [];
+  for (const record of records) {
+    const list = candidates.get(record.id)!;
+    const missing = MISSING_CAPITALS[record.id];
+    if (missing) {
+      if (list.some((c) => c.city.name === missing[0])) throw new Error(`${missing[0]} is in Natural Earth now: drop it from MISSING_CAPITALS`);
+      list.push({ city: { name: missing[0], lon: missing[1], lat: missing[2], isCapital: false }, rank: -1, population: 0 });
+    }
+    const chosen = CAPITAL_CHOICE[record.id];
+    const capital = chosen
+      ? list.find((c) => c.city.name === chosen)
+      : [...list].sort((a, b) => a.rank - b.rank || b.population - a.population).find((c) => c.rank < CAPITAL_CLASSES.length);
+    if (chosen && !capital) problems.push(`${record.id}: capital ${chosen} is not inside it`);
+    else if (record.playable && !capital) problems.push(`${record.id}: no capital, add it to MISSING_CAPITALS`);
+    // Unclaimed land without a capital still gets its largest place as its main city.
+    const main = capital ?? [...list].sort((a, b) => b.population - a.population)[0];
+    if (capital) capital.city.isCapital = true;
+    const rest = list.filter((c) => c !== main).sort((a, b) => b.population - a.population);
+    const kept: CityRecord[] = [];
+    for (const { city } of [...(main ? [main] : []), ...rest]) {
+      if (kept.length === MAX_CITIES) break;
+      const near = (other: CityRecord): boolean => geoDistance([city.lon, city.lat], [other.lon, other.lat]) * EARTH_RADIUS_KM < CITY_MERGE_KM;
+      if (!kept.some(near)) kept.push(city);
+    }
+    record.cities = kept;
+  }
+  if (problems.length) throw new Error(`City assignment:\n  ${problems.join("\n  ")}`);
+  console.log(`places: ${places.features.length}, snapped to nearby land ${snapped}, outside any territory ${dropped}`);
 }

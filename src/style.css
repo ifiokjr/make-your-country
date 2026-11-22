@@ -163,6 +163,12 @@ body[data-screen="home"] .vignette {
   background: transparent;
 }
 
+.btn--small {
+  min-height: 40px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
 .btn--huge {
   min-height: 64px;
   padding: 0 40px;
@@ -185,9 +191,9 @@ body[data-screen="home"] .vignette {
 }
 
 .icon-btn--small {
-  width: 36px;
-  height: 36px;
-  margin: -4px -4px -4px 0;
+  width: 44px;
+  height: 44px;
+  margin: -6px -6px -6px -2px;
   background: transparent;
   border: 0;
   backdrop-filter: none;
@@ -738,6 +744,14 @@ body[data-screen="picker"] .vignette {
   font-variant-numeric: tabular-nums;
 }
 
+.hud__money span {
+  color: var(--gold);
+}
+
+.hud__money.is-full strong {
+  color: var(--gold);
+}
+
 .hud__pause {
   margin-left: auto;
   flex: none;
@@ -999,6 +1013,78 @@ body[data-screen="picker"] .vignette {
   color: #22170a;
 }
 
+/* Recruit: a compact coin-coloured button — troops on top, price below. */
+.btn--recruit {
+  flex: none;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  justify-content: center;
+  column-gap: 6px;
+  min-width: 64px;
+  min-height: 50px;
+  padding: 0 10px;
+  border-radius: 14px;
+  color: var(--text);
+  background: rgba(244, 193, 93, 0.12);
+  border: 1px solid rgba(244, 193, 93, 0.45);
+  line-height: 1.05;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.btn--recruit .glyph {
+  grid-row: span 2;
+}
+
+.recruit__label {
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.recruit__price {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+
+.recruit__price svg {
+  width: 11px;
+  height: 11px;
+  fill: var(--gold);
+  stroke: none;
+}
+
+.btn--recruit:active:not(:disabled) {
+  transform: scale(0.95);
+  background: rgba(244, 193, 93, 0.24);
+}
+
+.btn--recruit:disabled {
+  cursor: not-allowed;
+  color: rgba(247, 239, 221, 0.4);
+  background: rgba(247, 239, 221, 0.05);
+  border-color: var(--line-soft);
+}
+
+.btn--recruit:disabled .recruit__price {
+  color: rgba(247, 239, 221, 0.4);
+}
+
+.btn--recruit:disabled .recruit__price svg {
+  fill: rgba(247, 239, 221, 0.4);
+}
+
+.btn--recruit.is-fired {
+  animation: fire 0.25s ease;
+}
+
 .btn--attack {
   flex: 1;
   min-width: 0;
@@ -1125,6 +1211,12 @@ body[data-screen="picker"] .vignette {
     font-size: 15px;
   }
 
+  .btn--recruit {
+    min-height: 44px;
+    min-width: 56px;
+    padding: 0 8px;
+  }
+
   .hud__emblem,
   .hud__troops {
     padding-block: 5px;
@@ -1188,6 +1280,11 @@ body[data-screen="picker"] .vignette {
   .strength button {
     min-width: 40px;
     font-size: 13px;
+  }
+
+  .btn--recruit {
+    min-width: 54px;
+    padding: 0 6px;
   }
 }
 
@@ -1299,5 +1396,610 @@ body[data-screen="picker"] .vignette {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* ---------- Continue (title screen) ---------- */
+
+.continue {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: min(420px, 100%);
+  margin: 0 0 14px;
+  padding: 10px 16px 10px 10px;
+  border-radius: 20px;
+  text-align: left;
+  background: linear-gradient(120deg, rgba(244, 193, 93, 0.16), rgba(10, 20, 30, 0.82) 60%);
+  border: 1px solid var(--line);
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.15s ease, border-color 0.2s ease;
+  animation: rise 0.7s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.continue:hover {
+  transform: translateY(-1px);
+  border-color: rgba(244, 193, 93, 0.5);
+}
+
+.flag--continue {
+  width: 64px;
+  flex: none;
+  border-radius: 6px;
+  outline: 2px solid rgba(244, 193, 93, 0.6);
+  outline-offset: 2px;
+}
+
+.continue__text {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.continue__kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.continue__text strong {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.continue__text span:last-child {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.continue > svg {
+  flex: none;
+  color: var(--gold);
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .continue {
+    margin-bottom: 8px;
+    padding-block: 6px;
+  }
+
+  .flag--continue {
+    width: 46px;
+  }
+}
+
+/* ---------- Mute toggle ---------- */
+
+.hud__mute {
+  margin-left: auto;
+  flex: none;
+}
+
+.hud__mute + .hud__pause {
+  margin-left: 0;
+}
+
+.icon-sound-off,
+.is-muted .icon-sound-on {
+  display: none;
+}
+
+.is-muted .icon-sound-off {
+  display: block;
+  color: var(--muted);
+}
+
+/* ---------- End screen ---------- */
+
+.card__empire {
+  margin: -8px 0 18px;
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 16px;
+  color: var(--gold);
+}
+
+/* ---------- Coach marks ---------- */
+
+.coach {
+  position: fixed;
+  z-index: 5;
+  left: 50%;
+  top: calc(var(--safe-top) + var(--gutter) + 84px);
+  transform: translateX(-50%);
+  width: min(380px, calc(100% - 2 * var(--gutter)));
+  padding: 14px 16px 12px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, rgba(42, 33, 14, 0.96), rgba(12, 20, 29, 0.96));
+  border: 1px solid rgba(244, 193, 93, 0.55);
+  box-shadow:
+    0 0 0 4px rgba(244, 193, 93, 0.1),
+    0 18px 44px rgba(0, 0, 0, 0.5);
+  animation: coach-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* Step 3 points at the action panel instead of the map. */
+.coach[data-step="attack"] {
+  top: auto;
+  bottom: calc(var(--safe-bottom) + var(--gutter) + 150px);
+}
+
+.coach::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border: inherit;
+  border-top: 0;
+  border-left: 0;
+  transform: translateX(-50%) rotate(45deg);
+  bottom: -8px;
+}
+
+.coach[data-step="you"]::after,
+.coach[data-step="target"]::after {
+  display: none;
+}
+
+@keyframes coach-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+}
+
+.coach__step {
+  margin: 0 0 4px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.coach__text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.coach__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.coach__skip {
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 13px;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 720px) and (orientation: portrait) {
+  .coach[data-step="attack"] {
+    bottom: calc(var(--safe-bottom) + var(--gutter) + 300px);
+  }
+}
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .coach {
+    top: calc(var(--safe-top) + var(--gutter) + 56px);
+    padding: 10px 14px 8px;
+  }
+
+  .coach[data-step="attack"] {
+    bottom: calc(var(--safe-bottom) + var(--gutter) + 82px);
+  }
+
+  .coach__text {
+    font-size: 14px;
+  }
+}
+
+/* ---------- Toast ---------- */
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: calc(var(--safe-bottom) + 24px);
+  transform: translateX(-50%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  background: rgba(8, 14, 20, 0.92);
+  border: 1px solid var(--line);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  animation: toast 2.6s ease forwards;
+}
+
+@keyframes toast {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 12px);
+  }
+  12%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ---------- Controller ---------- */
+
+.glyph,
+.hint--pad {
+  display: none;
+}
+
+body[data-input="gamepad"] .glyph {
+  display: inline-grid;
+}
+
+body[data-input="gamepad"] .hint--pad {
+  display: inline;
+}
+
+body[data-input="gamepad"] .hint--pointer {
+  display: none;
+}
+
+/* Face buttons: round, in the classic colours; shoulders and system buttons: pills. */
+.glyph {
+  place-items: center;
+  flex: none;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  font: 800 11px/1 var(--ui);
+  letter-spacing: 0;
+  color: #0d1116;
+  background: rgba(247, 239, 221, 0.9);
+  box-shadow:
+    inset 0 -2px 0 rgba(0, 0, 0, 0.25),
+    0 1px 4px rgba(0, 0, 0, 0.4);
+  pointer-events: none;
+}
+
+.glyph--a {
+  background: #6fd27a;
+}
+
+.glyph--b {
+  background: #ff7666;
+}
+
+.glyph--x {
+  background: #6cb2ff;
+}
+
+.glyph--y {
+  background: #ffd25e;
+}
+
+.glyph--shoulder {
+  border-radius: 6px;
+}
+
+.glyph--corner {
+  position: absolute;
+  top: -7px;
+  right: -7px;
+}
+
+.ctl,
+.icon-btn {
+  position: relative;
+}
+
+.strength .glyph {
+  align-self: center;
+  margin: 0 4px 0 3px;
+}
+
+body[data-input="gamepad"] #target-close svg {
+  display: none;
+}
+
+/* A focus ring that reads from the sofa. */
+body[data-input="gamepad"] button:is(:focus, [data-pad-focus]) {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 7px rgba(244, 193, 93, 0.18),
+    0 0 26px rgba(244, 193, 93, 0.45);
+}
+
+body[data-input="gamepad"] .card-country:is(:focus, [data-pad-focus]) {
+  transform: translateY(-3px) scale(1.03);
+}
+
+/* ---------- Historical empires ---------- */
+
+/* "Form the Roman Empire": a gold banner that bursts into the action panel. */
+.btn--form {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 6px 14px 6px 8px;
+  border-radius: 14px;
+  color: #1d1305;
+  text-align: left;
+  background: linear-gradient(100deg, #ffe3a1, var(--gold) 45%, var(--gold-deep));
+  border: 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 0 0 1px rgba(255, 226, 160, 0.5),
+    0 10px 34px rgba(244, 193, 93, 0.45);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--form::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shimmer 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn--form.is-new {
+  animation: crown 0.9s cubic-bezier(0.2, 1.4, 0.3, 1) both;
+}
+
+@keyframes crown {
+  0% {
+    transform: scale(0.6) translateY(16px);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  35% {
+    transform: translateX(-100%);
+  }
+  75%,
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.flag--form {
+  width: 52px;
+  flex: none;
+  border-radius: 4px;
+  outline: 2px solid rgba(29, 19, 5, 0.35);
+}
+
+.form__text {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.1;
+}
+
+.form__kicker {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+
+.form__label {
+  font-family: var(--display);
+  font-size: 18px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.form__key {
+  display: none;
+  place-items: center;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  font: 700 13px var(--ui, inherit);
+  background: rgba(29, 19, 5, 0.14);
+  border: 1px solid rgba(29, 19, 5, 0.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body:not([data-input="gamepad"]) .form__key {
+    display: inline-grid;
+  }
+}
+
+/* The proclamation: the new flag and name rise centre-stage, then bow out. */
+.proclaim {
+  position: fixed;
+  z-index: 25;
+  left: 50%;
+  top: 38%;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 22px 34px 20px;
+  border-radius: 24px;
+  text-align: center;
+  background: radial-gradient(120% 140% at 50% 0%, rgba(60, 44, 14, 0.96), rgba(10, 16, 24, 0.95) 70%);
+  border: 1px solid rgba(244, 193, 93, 0.6);
+  box-shadow:
+    0 0 0 6px rgba(244, 193, 93, 0.08),
+    0 30px 90px rgba(0, 0, 0, 0.6),
+    0 0 80px rgba(244, 193, 93, 0.25);
+  pointer-events: none;
+  animation: proclaim 3.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes proclaim {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.7);
+  }
+  12% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+  20%,
+  82% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -56%) scale(0.98);
+  }
+}
+
+.flag--proclaim {
+  width: 120px;
+  border-radius: 6px;
+  outline: 2px solid rgba(244, 193, 93, 0.8);
+  outline-offset: 3px;
+  margin-bottom: 10px;
+}
+
+.proclaim__kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.proclaim__name {
+  margin: 0;
+  font-family: var(--display);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(28px, 7vw, 46px);
+  line-height: 1.05;
+}
+
+.proclaim__bonus {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--teal);
+}
+
+/* Pause menu: goals to chase. */
+.empires {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line-soft);
+  text-align: left;
+}
+
+.empires__title {
+  margin: 0 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.empires__list {
+  display: grid;
+  gap: 8px;
+  max-height: min(38vh, 320px);
+  margin: 0;
+  padding: 0 4px 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.empire-row {
+  display: grid;
+  grid-template-columns: 34px 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 4px;
+}
+
+.empire-row img {
+  grid-row: span 2;
+  width: 34px;
+  border-radius: 3px;
+}
+
+.empire-row__name {
+  font-weight: 700;
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.empire-row__count {
+  font-size: 12px;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.empire-row__bar {
+  grid-column: 2 / -1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(247, 239, 221, 0.1);
+  overflow: hidden;
+}
+
+.empire-row__bar span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--gold-deep), var(--gold));
+}
+
+.empire-row.is-ready .empire-row__count,
+.empire-row.is-mine .empire-row__count {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.empire-row.is-taken {
+  opacity: 0.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn--form::after {
+    animation: none;
   }
 }

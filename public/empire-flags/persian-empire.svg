@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480">
+  <path fill="#4b1f5e" d="M0 0h640v480H0z"/>
+  <path fill="none" stroke="#e5b54a" stroke-width="10" d="M24 24h592v432H24z"/>
+  <g fill="#e5b54a">
+    <!-- wings displayed: feathers stepping up and out -->
+    <path id="fa-wing" d="M296 214L250 196 252 176 214 168 220 146 180 142 190 118 146 120 160 94 112 100 134 72 300 186z"/>
+    <use href="#fa-wing" transform="matrix(-1 0 0 1 640 0)"/>
+    <!-- body, head and beak -->
+    <ellipse cx="320" cy="232" rx="30" ry="62"/>
+    <circle cx="320" cy="156" r="24"/>
+    <path d="M338 150l26 10-24 8z"/>
+    <!-- fanned tail and talons -->
+    <path d="M296 284l-22 76 24-12 10 22 12-24 12 24 10-22 24 12-22-76z"/>
+    <path d="M300 286l-26 22 8 4zM340 286l26 22-8 4z"/>
+  </g>
+  <circle cx="326" cy="152" r="5" fill="#4b1f5e"/>
+</svg>

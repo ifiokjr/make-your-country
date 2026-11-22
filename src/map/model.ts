@@ -31,6 +31,8 @@ export interface TerritoryShape {
   coreBounds: Bounds;
   label: Point;
   area: number;
+  /** Projected cities, in the territory's city order (capital first). */
+  cities: Point[];
   /** Down-sampled outline vertices with the polygon each belongs to, for routing and hit slop. */
   samples: Float32Array;
   samplePolygon: Uint16Array;
@@ -229,6 +231,10 @@ export function createMapModel(topology: Topology, world: World): MapModel {
       coreBounds: coreBoundsOf(polygons),
       label: [label[0], label[1]],
       area: polygons.reduce((s, p) => s + p.area, 0),
+      cities: territory.cities.map((city): Point => {
+        const [x, y] = projection([city.lonLat[0], city.lonLat[1]]) ?? label;
+        return [x, y];
+      }),
       samples,
       samplePolygon: owners,
     };

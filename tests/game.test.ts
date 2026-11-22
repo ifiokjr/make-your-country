@@ -1,14 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { thinkAi } from "../src/game/ai.ts";
-import { AI_GRACE_SECONDS, WIN_LAND_SHARE } from "../src/game/balance.ts";
+import { AI_GRACE_SECONDS, MORALE_GARRISON_FLOOR, MORALE_LEADER_SHARE, MONEY_PER_CITY, RECRUIT_COST, RECRUIT_TROOPS } from "../src/game/balance.ts";
 import {
   NEUTRAL,
   canReach,
   createGame,
   defenseOf,
+  moraleLeader,
   reachableTargets,
+  recruit,
+  recruitAll,
+  recruitBlock,
   sendArmy,
   tick,
+  transferTerritory,
   type AiThink,
   type GameState,
   type Routing,
@@ -16,15 +21,16 @@ import {
 import { empireTitle } from "../src/game/titles.ts";
 import { createWorld, type TerritoryData } from "../src/game/world.ts";
 
-function territory(id: string, areaKm2: number, links: string[], playable = true): TerritoryData {
-  return { id, name: id, flag: playable ? id.toLowerCase() : null, continent: "Europe", playable, areaKm2, population: 1e6, label: [0, 0], land: links, sea: [] };
+function territory(id: string, areaKm2: number, links: string[], playable = true, cityCount = 1): TerritoryData {
+  const cities = Array.from({ length: cityCount }, (_, i) => ({ name: `${id} city ${i + 1}`, lon: 0, lat: 0, isCapital: i === 0 }));
+  return { id, name: id, flag: playable ? id.toLowerCase() : null, continent: "Europe", playable, areaKm2, population: 1e6, label: [0, 0], land: links, sea: [], cities };
 }
 
-/** A — B — C in a line, plus unclaimed U next to A. */
+/** A — B — C in a line, plus unclaimed U next to A. B is a three-city land, C a twelve-city one. */
 const world = createWorld([
   territory("A", 10_000, ["B", "U"]),
-  territory("B", 10_000, ["A", "C"]),
-  territory("C", 10_000, ["B"]),
+  territory("B", 10_000, ["A", "C"], true, 3),
+  territory("C", 10_000, ["B"], true, 12),
   territory("U", 5_000, ["A"], false),
 ]);
 /** The same, plus a giant G next to C that alone exceeds the winning share. */
@@ -131,32 +137,112 @@ describe("game status", () => {
     state.empires[A]!.troops = 0;
     sendArmy(state, B, A, 1);
     tick(state, 1.01, passiveAi);
-    expect(state.status).toEqual({ kind: "lost", reason: "conquered", by: B });
+    expect(state.status).toEqual({ kind: "lost", by: B });
   });
 
-  it("is won once the player rules the target share of the world's land", () => {
-    const state = createGame({ world: giantWorld, routing, player: G, seed: 1 });
-    expect(state.empires[G]!.areaKm2 / giantWorld.totalAreaKm2).toBeGreaterThan(WIN_LAND_SHARE);
-    tick(state, 0.1, passiveAi);
+  it("is won by ruling every playable country; unclaimed land is optional", () => {
+    const state = newGame();
+    const player = state.empires[A]!;
+    player.troops = 2000;
+    for (const target of [B, C]) {
+      state.empires[target]!.troops = 0;
+      sendArmy(state, A, target, 1);
+      tick(state, 1.01, passiveAi);
+      if (target === B) expect(state.status).toEqual({ kind: "playing" });
+    }
+    expect(state.owner[U]).toBe(NEUTRAL);
+    expect(player.countries).toBe(world.playableCount);
     expect(state.status).toEqual({ kind: "won" });
   });
 
-  it("is lost if an AI empire reaches the target share first", () => {
+  it("does not end just because an AI rules most of the world: only falling loses", () => {
     const state = createGame({ world: giantWorld, routing, player: A, seed: 1 });
-    tick(state, 0.1, passiveAi);
-    expect(state.status).toEqual({ kind: "lost", reason: "outpaced", by: G });
+    expect(state.empires[G]!.areaKm2 / giantWorld.totalAreaKm2).toBeGreaterThan(MORALE_LEADER_SHARE);
+    for (let i = 0; i < 20; i++) tick(state, 0.5, passiveAi);
+    expect(state.status).toEqual({ kind: "playing" });
+  });
+
+  it("demoralises everyone but the leader and the player once one empire holds most of the land", () => {
+    const state = createGame({ world: giantWorld, routing, player: A, seed: 1 });
+    expect(moraleLeader(state)).toBe(G);
+    for (let i = 0; i < 600; i++) tick(state, 0.5, passiveAi);
+    const capOf = (t: number): number => giantWorld.territories[t]!.garrisonCap;
+    expect(state.garrison[B]).toBeCloseTo(capOf(B) * MORALE_GARRISON_FLOOR, 5);
+    expect(state.garrison[U]).toBeCloseTo(capOf(U) * MORALE_GARRISON_FLOOR, 5);
+    expect(state.garrison[A]).toBeCloseTo(capOf(A), 5);
+    expect(state.garrison[G]).toBeCloseTo(capOf(G), 5);
+  });
+
+  it("also demoralises the world when one empire rules most of its countries, whatever their size", () => {
+    const state = newGame();
+    expect(moraleLeader(state)).toBeNull();
+    transferTerritory(state, B, C);
+    // Two of three countries but only 20,000 of 35,000 km²: dominant by count, not by land.
+    expect(state.empires[C]!.areaKm2 / world.totalAreaKm2).toBeLessThan(MORALE_LEADER_SHARE);
+    expect(moraleLeader(state)).toBe(C);
   });
 });
 
-describe("regeneration", () => {
-  it("grows troops with income and caps them", () => {
+describe("economy", () => {
+  it("earns money in proportion to cities: 12 cities earn 12× what 1 city does", () => {
+    const state = newGame();
+    const one = state.empires[A]!;
+    const twelve = state.empires[C]!;
+    expect([one.cities, twelve.cities]).toEqual([1, 12]);
+    expect(twelve.income).toBe(12 * one.income);
+    one.money = 0;
+    twelve.money = 0;
+    tick(state, 10, passiveAi);
+    expect(one.money).toBeCloseTo(10 * MONEY_PER_CITY, 5);
+    expect(twelve.money).toBeCloseTo(12 * one.money, 5);
+  });
+
+  it("never grows troops on its own: only Recruit does", () => {
     const state = newGame();
     const player = state.empires[A]!;
     player.troops = 0;
-    tick(state, 1, passiveAi);
-    expect(player.troops).toBeCloseTo(player.income, 5);
-    for (let i = 0; i < 2000; i++) tick(state, 1, passiveAi);
-    expect(player.troops).toBeLessThanOrEqual(player.troopCap + 1e-6);
+    for (let i = 0; i < 100; i++) tick(state, 1, passiveAi);
+    expect(player.troops).toBe(0);
+    expect(player.money).toBeGreaterThan(0);
+  });
+
+  it("recruits a batch for a fixed price, only when it can afford it and has room", () => {
+    const state = newGame();
+    const player = state.empires[A]!;
+    player.troops = 0;
+    player.money = RECRUIT_COST - 0.01;
+    expect(recruitBlock(state, player)).toBe("broke");
+    expect(recruit(state, A)).toBe(false);
+    expect(player.troops).toBe(0);
+
+    player.money = RECRUIT_COST * 2.5;
+    expect(recruitBlock(state, player)).toBeNull();
+    expect(recruit(state, A)).toBe(true);
+    expect(player.troops).toBe(RECRUIT_TROOPS);
+    expect(player.money).toBeCloseTo(RECRUIT_COST * 1.5, 5);
+    expect(recruitAll(state, A)).toBe(1);
+    expect(player.troops).toBe(2 * RECRUIT_TROOPS);
+
+    player.money = 1e6;
+    recruitAll(state, A);
+    expect(player.troops).toBeLessThanOrEqual(player.troopCap);
+    expect(recruitBlock(state, player)).toBe("full");
+  });
+
+  it("hands a captured land's cities, and their income, to the capturer", () => {
+    const state = newGame();
+    const player = state.empires[A]!;
+    const defender = state.empires[B]!;
+    expect([player.cities, defender.cities]).toEqual([1, 3]);
+    player.troops = 500;
+    defender.troops = 0;
+    sendArmy(state, A, B, 1);
+    tick(state, 1.01, passiveAi);
+    expect(state.owner[B]).toBe(A);
+    expect(player.cities).toBe(4);
+    expect(player.income).toBe(4 * MONEY_PER_CITY);
+    expect(defender.cities).toBe(0);
+    expect(defender.income).toBe(0);
   });
 });
 

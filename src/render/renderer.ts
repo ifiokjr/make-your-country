@@ -1,5 +1,5 @@
 import { NEUTRAL, type Army, type GameState, type Point } from "../game/game.ts";
-import { empireTitle } from "../game/titles.ts";
+import { empireName, flagKeyOf } from "../game/empires.ts";
 import type { World } from "../game/world.ts";
 import { distanceToShape, meshLines, shapeContains, unionBounds, type Bounds, type MapModel } from "../map/model.ts";
 import type { Camera } from "./camera.ts";
@@ -16,6 +16,10 @@ const MARKER_RADIUS = 3.6;
 /** Quiet micro-state markers fade in between these zooms, relative to the whole-world view. */
 const MARKER_FADE_START = 1.6;
 const MARKER_FADE_END = 3.2;
+/** Cities fade in as you zoom, relative to the whole-world view: capitals first, then the rest, then names. */
+const CAPITAL_FADE: readonly [number, number] = [1.15, 1.9];
+const CITY_FADE: readonly [number, number] = [1.9, 3];
+const CITY_LABEL_FADE: readonly [number, number] = [4.4, 6.2];
 /** Largest on-screen radius (CSS px) of the gold capture ring. */
 const RIPPLE_RING_MAX = 140;
 /** World units (≈40 km each) a territory may sit from an empire's heartland and still share its flag. */
@@ -32,7 +36,18 @@ export interface RenderInput {
   highlight: number | null;
   /** Territories the player can attack, outlined on the map. */
   reachable: ReadonlySet<number> | null;
+  /** Game over: the winner's flag floods the whole world from `center`. */
+  finale: Finale | null;
 }
+
+export interface Finale {
+  empire: number;
+  center: Point;
+  start: number;
+}
+
+/** Seconds for the winner's flag to wash over every continent. */
+export const FINALE_SECONDS = 2.6;
 
 interface EmpireVisual {
   path: Path2D;
@@ -57,6 +72,17 @@ function pathFromLines(lines: readonly Float32Array[], closed: boolean): Path2D 
     if (closed) path.closePath();
   }
   return path;
+}
+
+/** A five-pointed star centred on (x, y), point up. */
+function starPath(ctx: CanvasRenderingContext2D, x: number, y: number, outer: number, inner: number): void {
+  for (let i = 0; i < 10; i++) {
+    const r = i % 2 === 0 ? outer : inner;
+    const a = -Math.PI / 2 + (i * Math.PI) / 5;
+    if (i === 0) ctx.moveTo(x + r * Math.cos(a), y + r * Math.sin(a));
+    else ctx.lineTo(x + r * Math.cos(a), y + r * Math.sin(a));
+  }
+  ctx.closePath();
 }
 
 function smoothstep(edge0: number, edge1: number, x: number): number {
@@ -248,7 +274,7 @@ export class MapRenderer {
   /** Signature colour of an empire's flag (hash-based until the flag loads). */
   empireColor(state: GameState, empire: number): string {
     if (empire === NEUTRAL) return UNCLAIMED_FILL;
-    const code = state.world.territories[empire]?.flag;
+    const code = flagKeyOf(state, empire);
     const art = code ? this.flags.get(code) : null;
     return art ? art.color : `hsl(${hash(empire) % 360} 30% 52%)`;
   }
@@ -368,10 +394,49 @@ export class MapRenderer {
     ctx.drawImage(this.layer, ox, oy, this.width * k, this.height * k);
 
     this.drawRipples(input, camera, shakeX, shakeY);
+    this.drawCities(input, camera);
     this.drawMarkers(input, camera);
     this.drawFocus(input, camera, shakeX, shakeY);
     this.drawArmies(input, camera);
     this.drawSparksAndTexts(input, camera);
+    if (input.finale) this.drawFinale(input.state, input.finale, input.time, camera);
+  }
+
+  /** The end-of-game flourish: one flag, stretched over all the world's land, spreading out from the winner. */
+  private drawFinale(state: GameState, finale: Finale, time: number, camera: Camera): void {
+    const code = flagKeyOf(state, finale.empire);
+    const art = code ? this.flags.get(code) : null;
+    const land = this.model.landBounds;
+    const [cx, cy] = finale.center;
+    const reach = Math.max(...[land.minX, land.maxX].flatMap((x) => [land.minY, land.maxY].map((y) => Math.hypot(x - cx, y - cy))));
+    const t = Math.min(1, Math.max(0, (time - finale.start) / FINALE_SECONDS));
+    const radius = reach * (1 - (1 - t) ** 3);
+    if (radius <= 0) return;
+    const ctx = this.ctx;
+    const px = 1 / camera.zoom;
+    ctx.save();
+    this.worldTransform(ctx, camera);
+    ctx.clip(this.landPath);
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.globalAlpha = 0.9;
+    if (art) ctx.drawImage(art.image, land.minX, land.minY, land.maxX - land.minX, land.maxY - land.minY);
+    else {
+      ctx.fillStyle = this.empireColor(state, finale.empire);
+      ctx.fillRect(land.minX, land.minY, land.maxX - land.minX, land.maxY - land.minY);
+    }
+    ctx.restore();
+    if (t >= 1) return;
+    ctx.save();
+    this.worldTransform(ctx, camera);
+    ctx.globalAlpha = 1 - t;
+    ctx.strokeStyle = GOLD;
+    ctx.lineWidth = 4 * px;
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.restore();
   }
 
   private worldTransform(ctx: CanvasRenderingContext2D, camera: Camera, shakeX = 0, shakeY = 0): void {
@@ -508,7 +573,7 @@ export class MapRenderer {
 
     // The twist: each empire is one giant flag stretched over its land.
     for (const [index, visual] of this.empireVisuals) {
-      const code = state.world.territories[index]!.flag;
+      const code = flagKeyOf(state, index);
       const art = code ? this.flags.get(code) : null;
       visual.color = art?.color ?? visual.color;
       ctx.fillStyle = visual.color;
@@ -590,8 +655,7 @@ export class MapRenderer {
       const span = (b.maxX - b.minX) * camera.zoom;
       const alpha = smoothstep(70, 130, span) * (1 - smoothstep(1100, 1700, span));
       if (alpha <= 0.02) continue;
-      const territory = state.world.territories[empire.index]!;
-      const title = empireTitle(territory.id, territory.name, empire.territories.length, empire.areaKm2 / state.world.totalAreaKm2).toUpperCase();
+      const title = empireName(state, empire.index).toUpperCase();
       let size = Math.min(22, Math.max(10, span / 20));
       ctx.font = `italic 700 ${size}px ${DISPLAY_FONT}`;
       ctx.letterSpacing = `${size * 0.08}px`;
@@ -679,6 +743,71 @@ export class MapRenderer {
       ctx.stroke();
       ctx.restore();
     }
+  }
+
+  /**
+   * Cities in their owner's colour: dots, stars for capitals, and names once
+   * zoomed in. Micro-states show their marker instead.
+   */
+  private drawCities(input: RenderInput, camera: Camera): void {
+    const { state } = input;
+    const relativeZoom = camera.zoom / camera.fitZoom(this.model.landBounds);
+    const capitalAlpha = smoothstep(CAPITAL_FADE[0], CAPITAL_FADE[1], relativeZoom);
+    if (capitalAlpha <= 0.02) return;
+    const cityAlpha = smoothstep(CITY_FADE[0], CITY_FADE[1], relativeZoom);
+    const labelAlpha = smoothstep(CITY_LABEL_FADE[0], CITY_LABEL_FADE[1], relativeZoom);
+    const ctx = this.ctx;
+    ctx.save();
+    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    ctx.lineJoin = "round";
+    ctx.font = `600 11px ${UI_FONT}`;
+    ctx.textBaseline = "middle";
+    ctx.textAlign = "left";
+    const labels: Array<{ x: number; y: number; name: string; alpha: number; capital: boolean }> = [];
+    this.model.shapes.forEach((shape, index) => {
+      if (shape.cities.length === 0 || this.screenSize(shape.coreBounds, camera) < MARKER_THRESHOLD) return;
+      const b = shape.bounds;
+      const [x0, y0] = camera.worldToScreen(b.minX, b.minY);
+      const [x1, y1] = camera.worldToScreen(b.maxX, b.maxY);
+      if (x1 < -20 || y1 < -20 || x0 > this.width + 20 || y0 > this.height + 20) return;
+      const owner = state.owner[index]!;
+      const color = owner === NEUTRAL ? UNCLAIMED_FILL : this.empireColor(state, owner);
+      const cities = this.world.territories[index]!.cities;
+      shape.cities.forEach(([wx, wy], i) => {
+        const capital = cities[i]!.isCapital;
+        const alpha = capital ? capitalAlpha : cityAlpha;
+        if (alpha <= 0.02) return;
+        const [x, y] = camera.worldToScreen(wx, wy);
+        if (x < -10 || y < -10 || x > this.width + 10 || y > this.height + 10) return;
+        ctx.globalAlpha = alpha;
+        ctx.beginPath();
+        if (capital) starPath(ctx, x, y, 5.4, 2.4);
+        else ctx.arc(x, y, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.lineWidth = capital ? 1.6 : 1.3;
+        ctx.strokeStyle = "rgba(10,16,22,0.9)";
+        ctx.stroke();
+        if (labelAlpha > 0.02) labels.push({ x, y, name: cities[i]!.name, alpha: alpha * labelAlpha, capital });
+      });
+    });
+    // Names last, capitals first, skipping any that would collide.
+    const placed: Array<[number, number, number, number]> = [];
+    labels.sort((a, b) => Number(b.capital) - Number(a.capital));
+    for (const label of labels) {
+      ctx.font = `${label.capital ? 700 : 600} 11px ${UI_FONT}`;
+      const w = ctx.measureText(label.name).width;
+      const box: [number, number, number, number] = [label.x + 6, label.y - 7, w, 14];
+      if (placed.some(([x, y, bw, bh]) => box[0] < x + bw && x < box[0] + box[2] && box[1] < y + bh && y < box[1] + box[3])) continue;
+      placed.push(box);
+      ctx.globalAlpha = label.alpha;
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(8,14,20,0.78)";
+      ctx.strokeText(label.name, label.x + 7, label.y);
+      ctx.fillStyle = "#fff8e8";
+      ctx.fillText(label.name, label.x + 7, label.y);
+    }
+    ctx.restore();
   }
 
   private drawMarkers(input: RenderInput, camera: Camera): void {

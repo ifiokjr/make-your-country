@@ -28,7 +28,8 @@ describe("country list", () => {
     expect(new Set(playable.map((t) => t.id)).size).toBe(playable.length);
     for (const t of playable) {
       expect(t.flag, t.id).toBeTruthy();
-      expect(existsSync(join(import.meta.dirname, "../public/flags", `${t.flag}.svg`)), t.id).toBe(true);
+      // public/flags is copied from flag-icons at dev/build time, so check the source.
+      expect(existsSync(join(import.meta.dirname, "../node_modules/flag-icons/flags/4x3", `${t.flag}.svg`)), t.id).toBe(true);
       expect(["Africa", "Asia", "Europe", "North America", "South America", "Oceania"]).toContain(t.continent);
     }
   });
@@ -53,5 +54,35 @@ describe("country list", () => {
         expect([...other!.land, ...other!.sea], `${n} -> ${t.id}`).toContain(t.id);
       }
     }
+  });
+});
+
+describe("cities", () => {
+  const byId = new Map(file.territories.map((t) => [t.id, t]));
+  const capitalOf = (id: string): string | undefined => byId.get(id)?.cities.find((c) => c.isCapital)?.name;
+
+  it("places the British Isles' and Faroese capitals in the right land, by shape rather than country code", () => {
+    const expected: Record<string, string> = { ENG: "London", SCT: "Edinburgh", WLS: "Cardiff", NIR: "Belfast", IRL: "Dublin", FRO: "Tórshavn" };
+    for (const [id, capital] of Object.entries(expected)) {
+      expect(byId.get(id)!.cities.length, id).toBeGreaterThanOrEqual(1);
+      expect(capitalOf(id), id).toBe(capital);
+      expect(byId.get(id)!.cities[0]!.name, `${id} lists its capital first`).toBe(capital);
+    }
+    expect(byId.get("SCT")!.cities.map((c) => c.name)).toContain("Glasgow");
+    expect(byId.get("ENG")!.cities.map((c) => c.name)).not.toContain("Cardiff");
+  });
+
+  it("gives every playable country exactly one capital, and nobody more than 12 cities", () => {
+    for (const t of playable) {
+      expect(t.cities.filter((c) => c.isCapital), t.id).toHaveLength(1);
+      expect(t.cities.length, t.id).toBeLessThanOrEqual(12);
+    }
+  });
+
+  it("keeps micro-states' capitals at home and gives unclaimed land its main city", () => {
+    expect(capitalOf("VAT")).toBe("Vatican City");
+    expect(capitalOf("MCO")).toBe("Monaco");
+    expect(byId.get("ITA")!.cities.map((c) => c.name)).not.toContain("Vatican City");
+    for (const id of ["TWN", "XKX", "ESH"]) expect(byId.get(id)!.cities.length, id).toBeGreaterThanOrEqual(1);
   });
 });
