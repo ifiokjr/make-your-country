@@ -1,0 +1,8 @@
+node_modules
+dist
+data/raw
+*.log
+.DS_Store
+.claude/settings.local.json
+# Copied from the flag-icons package at build time
+public/flags

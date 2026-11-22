@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="theme-color" content="#08111a" />
+    <meta name="description" content="Pick your country, then paint the world with your flag." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <title>Make Your Country</title>
+  </head>
+  <body>
+    <canvas id="map" aria-label="World map"></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <div id="loading" class="loading" role="status">
+      <div class="loading__globe" aria-hidden="true"></div>
+      <p>Unrolling the map…</p>
+    </div>
+
+    <!-- Title screen -->
+    <section id="home" class="screen home" hidden>
+      <div class="home__inner">
+        <p class="eyebrow">199 flags · one world</p>
+        <h1 class="title">
+          <span class="title__make">Make</span>
+          <span class="title__your">Your</span>
+          <span class="title__country">Country</span>
+        </h1>
+        <p class="tagline">Pick a flag. Then stretch it across the planet, one border at a time.</p>
+        <button id="play" class="btn btn--primary btn--huge" type="button">
+          <span>Play</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+        </button>
+        <p class="home__hint">Drag to pan · pinch or scroll to zoom · tap a glowing land to attack</p>
+      </div>
+    </section>
+
+    <!-- Country picker -->
+    <section id="picker" class="screen picker" hidden aria-labelledby="picker-title">
+      <header class="picker__header">
+        <div class="picker__bar">
+          <button id="picker-back" class="icon-btn" type="button" aria-label="Back to title">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+          </button>
+          <h2 id="picker-title">Choose your country</h2>
+          <span id="picker-count" class="picker__count"></span>
+        </div>
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="M16 16l4.5 4.5" /></svg>
+          <input id="search" type="search" placeholder="Search 199 countries" autocomplete="off" spellcheck="false" />
+        </label>
+        <div id="continents" class="chips" role="tablist" aria-label="Filter by continent"></div>
+      </header>
+      <div id="grid" class="grid" role="listbox" aria-label="Countries"></div>
+      <footer id="picker-footer" class="picker__footer" hidden>
+        <img id="chosen-flag" class="flag flag--chosen" alt="" />
+        <div class="picker__chosen">
+          <strong id="chosen-name"></strong>
+          <span id="chosen-meta"></span>
+        </div>
+        <button id="start" class="btn btn--primary" type="button">Rise</button>
+      </footer>
+    </section>
+
+    <!-- In-game HUD -->
+    <section id="hud" class="hud" hidden>
+      <div class="hud__emblem">
+        <img id="hud-flag" class="flag flag--hud" alt="" />
+        <div class="hud__text">
+          <strong id="hud-title" class="hud__title"></strong>
+          <span id="hud-sub" class="hud__sub"></span>
+          <div class="progress" aria-hidden="true">
+            <div id="hud-progress" class="progress__fill"></div>
+            <div class="progress__goal"></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud__troops" aria-live="off">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h1.5M6.5 4h11l-2.5 4 2.5 4h-11" /></svg>
+        <div>
+          <strong id="hud-troops">0</strong>
+          <span id="hud-income">+0/s</span>
+        </div>
+      </div>
+      <button id="pause-btn" class="icon-btn hud__pause" type="button" aria-label="Pause">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" /></svg>
+      </button>
+      <ol id="ticker" class="ticker" aria-live="polite"></ol>
+    </section>
+
+    <!-- On-screen controls -->
+    <section id="controls" class="controls" hidden>
+      <div class="dpad" role="group" aria-label="Pan the map">
+        <button class="ctl dpad__up" data-pan="0,1" type="button" aria-label="Pan up"><svg viewBox="0 0 24 24"><path d="M6 15l6-6 6 6" /></svg></button>
+        <button class="ctl dpad__left" data-pan="1,0" type="button" aria-label="Pan left"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" /></svg></button>
+        <button id="find-me" class="ctl ctl--accent dpad__center" type="button" aria-label="Find my empire">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2v4M12 18v4M2 12h4M18 12h4" /></svg>
+        </button>
+        <button class="ctl dpad__right" data-pan="-1,0" type="button" aria-label="Pan right"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg></button>
+        <button class="ctl dpad__down" data-pan="0,-1" type="button" aria-label="Pan down"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" /></svg></button>
+      </div>
+
+      <div class="action" aria-live="polite">
+        <div id="target-empty" class="action__hint">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Tap a land outlined in gold to target it
+        </div>
+        <div id="target" class="target" hidden>
+          <img id="target-flag" class="flag flag--target" alt="" />
+          <div class="target__info">
+            <strong id="target-name"></strong>
+            <span id="target-owner"></span>
+          </div>
+          <div class="target__odds">
+            <span class="target__label">Defence</span>
+            <strong id="target-defense">0</strong>
+          </div>
+          <button id="target-close" class="icon-btn icon-btn--small" type="button" aria-label="Clear target">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </div>
+        <div class="action__row">
+          <div id="strength" class="strength" role="radiogroup" aria-label="Troops to send">
+            <button type="button" role="radio" data-strength="0.25" aria-checked="false">25%</button>
+            <button type="button" role="radio" data-strength="0.5" aria-checked="true">50%</button>
+            <button type="button" role="radio" data-strength="1" aria-checked="false">100%</button>
+          </div>
+          <button id="attack" class="btn btn--attack" type="button" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L14 10M14 4l6 6-3 3-6-6zM4 16l4 4" /></svg>
+            <span id="attack-label">Attack</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button id="zoom-in" class="ctl" type="button" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>
+        <button id="zoom-out" class="ctl" type="button" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14" /></svg></button>
+        <button id="fit" class="ctl" type="button" aria-label="Show the whole world">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" /><path d="M3.5 12h17M12 3.5c3 3 3 14 0 17M12 3.5c-3 3-3 14 0 17" /></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Pause -->
+    <section id="pause" class="screen modal" hidden role="dialog" aria-modal="true" aria-labelledby="pause-title">
+      <div class="card">
+        <h2 id="pause-title">Paused</h2>
+        <p class="card__goal">Rule <strong id="goal-share"></strong> of the world's land to win. If a rival gets there first, you fall.</p>
+        <div class="card__actions">
+          <button id="resume" class="btn btn--primary" type="button">Resume</button>
+          <button id="restart" class="btn" type="button">Restart</button>
+          <button id="new-country" class="btn" type="button">New country</button>
+          <button id="quit" class="btn btn--ghost" type="button">Title screen</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- End of game -->
+    <section id="end" class="screen modal" hidden role="dialog" aria-modal="true" aria-labelledby="end-title">
+      <div class="card card--end">
+        <img id="end-flag" class="flag flag--end" alt="" />
+        <p id="end-kicker" class="eyebrow"></p>
+        <h2 id="end-title"></h2>
+        <p id="end-text" class="card__text"></p>
+        <dl id="end-stats" class="stats"></dl>
+        <div class="card__actions">
+          <button id="again" class="btn btn--primary" type="button">Play again</button>
+          <button id="end-new" class="btn" type="button">Choose another country</button>
+        </div>
+      </div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

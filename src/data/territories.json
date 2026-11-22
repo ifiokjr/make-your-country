@@ -1,0 +1,4815 @@
+{
+ "seaRangeKm": 650,
+ "territories": [
+  {
+   "id": "AFG",
+   "name": "Afghanistan",
+   "flag": "af",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 642042.7,
+   "population": 38041754,
+   "label": [
+    66.497,
+    34.164
+   ],
+   "land": [
+    "CHN",
+    "IRN",
+    "PAK",
+    "TJK",
+    "TKM",
+    "UZB"
+   ],
+   "sea": []
+  },
+  {
+   "id": "AGO",
+   "name": "Angola",
+   "flag": "ao",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1249454.6,
+   "population": 31825295,
+   "label": [
+    17.984,
+    -12.183
+   ],
+   "land": [
+    "COD",
+    "COG",
+    "NAM",
+    "ZMB"
+   ],
+   "sea": [
+    "GAB"
+   ]
+  },
+  {
+   "id": "ALB",
+   "name": "Albania",
+   "flag": "al",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 28335,
+   "population": 2854191,
+   "label": [
+    20.114,
+    40.655
+   ],
+   "land": [
+    "GRC",
+    "MKD",
+    "MNE",
+    "XKX"
+   ],
+   "sea": [
+    "BIH",
+    "HRV",
+    "ITA",
+    "MLT",
+    "SVN",
+    "TUR"
+   ]
+  },
+  {
+   "id": "AND",
+   "name": "Andorra",
+   "flag": "ad",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 441.8,
+   "population": 77142,
+   "label": [
+    1.539,
+    42.548
+   ],
+   "land": [
+    "ESP",
+    "FRA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "ARE",
+   "name": "United Arab Emirates",
+   "flag": "ae",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 71279,
+   "population": 9770529,
+   "label": [
+    54.547,
+    23.466
+   ],
+   "land": [
+    "OMN",
+    "SAU"
+   ],
+   "sea": [
+    "BHR",
+    "IRN",
+    "KWT",
+    "PAK",
+    "QAT"
+   ]
+  },
+  {
+   "id": "ARG",
+   "name": "Argentina",
+   "flag": "ar",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 2782687.8,
+   "population": 44938712,
+   "label": [
+    -64.173,
+    -33.501
+   ],
+   "land": [
+    "BOL",
+    "BRA",
+    "CHL",
+    "PRY",
+    "URY"
+   ],
+   "sea": [
+    "ENG"
+   ]
+  },
+  {
+   "id": "ARM",
+   "name": "Armenia",
+   "flag": "am",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 29557.5,
+   "population": 2957731,
+   "label": [
+    44.801,
+    40.459
+   ],
+   "land": [
+    "AZE",
+    "GEO",
+    "IRN",
+    "TUR"
+   ],
+   "sea": [
+    "KAZ",
+    "RUS",
+    "TKM"
+   ]
+  },
+  {
+   "id": "ATG",
+   "name": "Antigua and Barbuda",
+   "flag": "ag",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 432.8,
+   "population": 97347,
+   "label": [
+    -61.807,
+    17.076
+   ],
+   "land": [],
+   "sea": [
+    "BRB",
+    "DMA",
+    "FRA",
+    "GRD",
+    "KNA",
+    "LCA",
+    "USA",
+    "VCT"
+   ]
+  },
+  {
+   "id": "AUS",
+   "name": "Australia",
+   "flag": "au",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 7706621.6,
+   "population": 25368863,
+   "label": [
+    134.05,
+    -24.13
+   ],
+   "land": [],
+   "sea": [
+    "FRA",
+    "IDN",
+    "NZL",
+    "PNG",
+    "TLS"
+   ]
+  },
+  {
+   "id": "AUT",
+   "name": "Austria",
+   "flag": "at",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 83910.8,
+   "population": 8877067,
+   "label": [
+    14.131,
+    47.519
+   ],
+   "land": [
+    "CHE",
+    "CZE",
+    "DEU",
+    "HUN",
+    "ITA",
+    "LIE",
+    "SVK",
+    "SVN"
+   ],
+   "sea": []
+  },
+  {
+   "id": "AZE",
+   "name": "Azerbaijan",
+   "flag": "az",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 86403.2,
+   "population": 10023318,
+   "label": [
+    47.211,
+    40.402
+   ],
+   "land": [
+    "ARM",
+    "GEO",
+    "IRN",
+    "RUS",
+    "TUR"
+   ],
+   "sea": [
+    "KAZ",
+    "TKM"
+   ]
+  },
+  {
+   "id": "BDI",
+   "name": "Burundi",
+   "flag": "bi",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 27207.3,
+   "population": 11530580,
+   "label": [
+    29.917,
+    -3.333
+   ],
+   "land": [
+    "COD",
+    "RWA",
+    "TZA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "BEL",
+   "name": "Belgium",
+   "flag": "be",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 30631.6,
+   "population": 11471480,
+   "label": [
+    5.368,
+    50.256
+   ],
+   "land": [
+    "DEU",
+    "FRA",
+    "LUX",
+    "NLD"
+   ],
+   "sea": [
+    "DNK",
+    "ENG",
+    "IRL",
+    "SCT",
+    "WLS"
+   ]
+  },
+  {
+   "id": "BEN",
+   "name": "Benin",
+   "flag": "bj",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 116581.3,
+   "population": 11801151,
+   "label": [
+    2.352,
+    10.325
+   ],
+   "land": [
+    "BFA",
+    "NER",
+    "NGA",
+    "TGO"
+   ],
+   "sea": [
+    "CIV",
+    "GHA"
+   ]
+  },
+  {
+   "id": "BFA",
+   "name": "Burkina Faso",
+   "flag": "bf",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 273684,
+   "population": 20321378,
+   "label": [
+    -1.364,
+    12.673
+   ],
+   "land": [
+    "BEN",
+    "CIV",
+    "GHA",
+    "MLI",
+    "NER",
+    "TGO"
+   ],
+   "sea": []
+  },
+  {
+   "id": "BGD",
+   "name": "Bangladesh",
+   "flag": "bd",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 135650.1,
+   "population": 163046161,
+   "label": [
+    89.685,
+    24.215
+   ],
+   "land": [
+    "IND",
+    "MMR"
+   ],
+   "sea": []
+  },
+  {
+   "id": "BGR",
+   "name": "Bulgaria",
+   "flag": "bg",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 112420.8,
+   "population": 6975761,
+   "label": [
+    25.157,
+    42.509
+   ],
+   "land": [
+    "GRC",
+    "MKD",
+    "ROU",
+    "SRB",
+    "TUR"
+   ],
+   "sea": [
+    "UKR"
+   ]
+  },
+  {
+   "id": "BHR",
+   "name": "Bahrain",
+   "flag": "bh",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 541.5,
+   "population": 1641172,
+   "label": [
+    50.555,
+    26.056
+   ],
+   "land": [],
+   "sea": [
+    "ARE",
+    "IRN",
+    "IRQ",
+    "KWT",
+    "OMN",
+    "QAT",
+    "SAU"
+   ]
+  },
+  {
+   "id": "BHS",
+   "name": "Bahamas",
+   "flag": "bs",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 12667.4,
+   "population": 389482,
+   "label": [
+    -77.147,
+    26.402
+   ],
+   "land": [],
+   "sea": [
+    "CUB",
+    "DOM",
+    "ENG",
+    "HTI",
+    "JAM",
+    "USA"
+   ]
+  },
+  {
+   "id": "BIH",
+   "name": "Bosnia and Herzegovina",
+   "flag": "ba",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 51684.2,
+   "population": 3208376,
+   "label": [
+    17.67,
+    43.792
+   ],
+   "land": [
+    "HRV",
+    "MNE",
+    "SRB"
+   ],
+   "sea": [
+    "ALB",
+    "GRC",
+    "ITA",
+    "SVN"
+   ]
+  },
+  {
+   "id": "BLR",
+   "name": "Belarus",
+   "flag": "by",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 206692.1,
+   "population": 9466856,
+   "label": [
+    28.418,
+    53.822
+   ],
+   "land": [
+    "LTU",
+    "LVA",
+    "POL",
+    "RUS",
+    "UKR"
+   ],
+   "sea": []
+  },
+  {
+   "id": "BLZ",
+   "name": "Belize",
+   "flag": "bz",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 22780.2,
+   "population": 390353,
+   "label": [
+    -88.713,
+    17.202
+   ],
+   "land": [
+    "GTM",
+    "MEX"
+   ],
+   "sea": [
+    "CRI",
+    "CUB",
+    "HND",
+    "NIC",
+    "SLV"
+   ]
+  },
+  {
+   "id": "BOL",
+   "name": "Bolivia",
+   "flag": "bo",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 1090271.1,
+   "population": 11513100,
+   "label": [
+    -64.593,
+    -16.666
+   ],
+   "land": [
+    "ARG",
+    "BRA",
+    "CHL",
+    "PER",
+    "PRY"
+   ],
+   "sea": []
+  },
+  {
+   "id": "BRA",
+   "name": "Brazil",
+   "flag": "br",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 8499368.7,
+   "population": 211049527,
+   "label": [
+    -49.559,
+    -12.099
+   ],
+   "land": [
+    "ARG",
+    "BOL",
+    "COL",
+    "FRA",
+    "GUY",
+    "PER",
+    "PRY",
+    "SUR",
+    "URY",
+    "VEN"
+   ],
+   "sea": []
+  },
+  {
+   "id": "BRB",
+   "name": "Barbados",
+   "flag": "bb",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 389.3,
+   "population": 287025,
+   "label": [
+    -59.569,
+    13.164
+   ],
+   "land": [],
+   "sea": [
+    "ATG",
+    "DMA",
+    "FRA",
+    "GRD",
+    "GUY",
+    "KNA",
+    "LCA",
+    "TTO",
+    "VCT",
+    "VEN"
+   ]
+  },
+  {
+   "id": "BRN",
+   "name": "Brunei",
+   "flag": "bn",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 5672.1,
+   "population": 433285,
+   "label": [
+    114.552,
+    4.448
+   ],
+   "land": [
+    "MYS"
+   ],
+   "sea": [
+    "IDN",
+    "PHL"
+   ]
+  },
+  {
+   "id": "BTN",
+   "name": "Bhutan",
+   "flag": "bt",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 39876.6,
+   "population": 763092,
+   "label": [
+    90.04,
+    27.537
+   ],
+   "land": [
+    "CHN",
+    "IND"
+   ],
+   "sea": []
+  },
+  {
+   "id": "BWA",
+   "name": "Botswana",
+   "flag": "bw",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 580621.5,
+   "population": 2303697,
+   "label": [
+    24.179,
+    -22.103
+   ],
+   "land": [
+    "NAM",
+    "ZAF",
+    "ZWE"
+   ],
+   "sea": []
+  },
+  {
+   "id": "CAF",
+   "name": "Central African Republic",
+   "flag": "cf",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 620983.3,
+   "population": 4745185,
+   "label": [
+    20.907,
+    6.99
+   ],
+   "land": [
+    "CMR",
+    "COD",
+    "COG",
+    "SDN",
+    "SSD",
+    "TCD"
+   ],
+   "sea": []
+  },
+  {
+   "id": "CAN",
+   "name": "Canada",
+   "flag": "ca",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 9872030.8,
+   "population": 37589262,
+   "label": [
+    -101.911,
+    60.324
+   ],
+   "land": [
+    "USA"
+   ],
+   "sea": [
+    "DNK",
+    "FRA"
+   ]
+  },
+  {
+   "id": "CHE",
+   "name": "Switzerland",
+   "flag": "ch",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 41207,
+   "population": 8574832,
+   "label": [
+    7.464,
+    46.719
+   ],
+   "land": [
+    "AUT",
+    "DEU",
+    "FRA",
+    "ITA",
+    "LIE"
+   ],
+   "sea": []
+  },
+  {
+   "id": "CHL",
+   "name": "Chile",
+   "flag": "cl",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 737447.4,
+   "population": 18952038,
+   "label": [
+    -72.319,
+    -38.152
+   ],
+   "land": [
+    "ARG",
+    "BOL",
+    "PER"
+   ],
+   "sea": [
+    "ENG"
+   ]
+  },
+  {
+   "id": "CHN",
+   "name": "China",
+   "flag": "cn",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 9372259.1,
+   "population": 1405862845,
+   "label": [
+    106.337,
+    32.498
+   ],
+   "land": [
+    "AFG",
+    "BTN",
+    "IND",
+    "KAS",
+    "KAZ",
+    "KGZ",
+    "LAO",
+    "MMR",
+    "MNG",
+    "NPL",
+    "PAK",
+    "PRK",
+    "RUS",
+    "TJK",
+    "VNM"
+   ],
+   "sea": [
+    "JPN",
+    "KOR",
+    "PHL",
+    "TWN"
+   ]
+  },
+  {
+   "id": "CIV",
+   "name": "Côte d'Ivoire",
+   "flag": "ci",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 322295.2,
+   "population": 25716544,
+   "label": [
+    -5.569,
+    7.491
+   ],
+   "land": [
+    "BFA",
+    "GHA",
+    "GIN",
+    "LBR",
+    "MLI"
+   ],
+   "sea": [
+    "BEN",
+    "NGA",
+    "SLE",
+    "TGO"
+   ]
+  },
+  {
+   "id": "CMR",
+   "name": "Cameroon",
+   "flag": "cm",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 465881.5,
+   "population": 25876380,
+   "label": [
+    12.473,
+    4.585
+   ],
+   "land": [
+    "CAF",
+    "COG",
+    "GAB",
+    "GNQ",
+    "NGA",
+    "TCD"
+   ],
+   "sea": [
+    "STP"
+   ]
+  },
+  {
+   "id": "COD",
+   "name": "DR Congo",
+   "flag": "cd",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 2334622.3,
+   "population": 86790567,
+   "label": [
+    23.459,
+    -1.858
+   ],
+   "land": [
+    "AGO",
+    "BDI",
+    "CAF",
+    "COG",
+    "RWA",
+    "SSD",
+    "TZA",
+    "UGA",
+    "ZMB"
+   ],
+   "sea": [
+    "GAB"
+   ]
+  },
+  {
+   "id": "COG",
+   "name": "Republic of the Congo",
+   "flag": "cg",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 346875.1,
+   "population": 5380508,
+   "label": [
+    15.901,
+    0.142
+   ],
+   "land": [
+    "AGO",
+    "CAF",
+    "CMR",
+    "COD",
+    "GAB"
+   ],
+   "sea": [
+    "GNQ"
+   ]
+  },
+  {
+   "id": "COL",
+   "name": "Colombia",
+   "flag": "co",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 1139431.4,
+   "population": 50339443,
+   "label": [
+    -73.174,
+    3.373
+   ],
+   "land": [
+    "BRA",
+    "ECU",
+    "PAN",
+    "PER",
+    "VEN"
+   ],
+   "sea": [
+    "CRI",
+    "DOM",
+    "HTI",
+    "NLD"
+   ]
+  },
+  {
+   "id": "COM",
+   "name": "Comoros",
+   "flag": "km",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1585.8,
+   "population": 850886,
+   "label": [
+    43.318,
+    -11.728
+   ],
+   "land": [],
+   "sea": [
+    "FRA",
+    "MDG",
+    "MOZ",
+    "MUS",
+    "TZA"
+   ]
+  },
+  {
+   "id": "CPV",
+   "name": "Cabo Verde",
+   "flag": "cv",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 3585.1,
+   "population": 549935,
+   "label": [
+    -23.639,
+    15.075
+   ],
+   "land": [],
+   "sea": [
+    "GMB",
+    "MRT",
+    "SEN"
+   ]
+  },
+  {
+   "id": "CRI",
+   "name": "Costa Rica",
+   "flag": "cr",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 51512.8,
+   "population": 5047561,
+   "label": [
+    -84.078,
+    10.065
+   ],
+   "land": [
+    "NIC",
+    "PAN"
+   ],
+   "sea": [
+    "BLZ",
+    "COL",
+    "GTM",
+    "HND",
+    "SLV"
+   ]
+  },
+  {
+   "id": "CUB",
+   "name": "Cuba",
+   "flag": "cu",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 109297.7,
+   "population": 11333483,
+   "label": [
+    -77.976,
+    21.334
+   ],
+   "land": [],
+   "sea": [
+    "BHS",
+    "BLZ",
+    "DOM",
+    "ENG",
+    "HND",
+    "HTI",
+    "JAM",
+    "MEX",
+    "USA"
+   ]
+  },
+  {
+   "id": "CYP",
+   "name": "Cyprus",
+   "flag": "cy",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 9178.4,
+   "population": 1524575,
+   "label": [
+    33.084,
+    34.913
+   ],
+   "land": [],
+   "sea": [
+    "EGY",
+    "GRC",
+    "ISR",
+    "JOR",
+    "LBN",
+    "PSE",
+    "SAU",
+    "SYR",
+    "TUR"
+   ]
+  },
+  {
+   "id": "CZE",
+   "name": "Czechia",
+   "flag": "cz",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 78482,
+   "population": 10669709,
+   "label": [
+    15.378,
+    49.882
+   ],
+   "land": [
+    "AUT",
+    "DEU",
+    "POL",
+    "SVK"
+   ],
+   "sea": []
+  },
+  {
+   "id": "DEU",
+   "name": "Germany",
+   "flag": "de",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 356165.8,
+   "population": 83132799,
+   "label": [
+    9.678,
+    50.962
+   ],
+   "land": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "CZE",
+    "DNK",
+    "FRA",
+    "LUX",
+    "NLD",
+    "POL"
+   ],
+   "sea": [
+    "ENG",
+    "EST",
+    "LTU",
+    "LVA",
+    "NOR",
+    "RUS",
+    "SCT",
+    "SWE"
+   ]
+  },
+  {
+   "id": "DJI",
+   "name": "Djibouti",
+   "flag": "dj",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 21703.9,
+   "population": 973560,
+   "label": [
+    42.499,
+    11.976
+   ],
+   "land": [
+    "ERI",
+    "ETH",
+    "SOM"
+   ],
+   "sea": [
+    "SAU",
+    "YEM"
+   ]
+  },
+  {
+   "id": "DMA",
+   "name": "Dominica",
+   "flag": "dm",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 697.8,
+   "population": 71808,
+   "label": [
+    -61.345,
+    15.459
+   ],
+   "land": [],
+   "sea": [
+    "ATG",
+    "BRB",
+    "FRA",
+    "GRD",
+    "KNA",
+    "LCA",
+    "TTO",
+    "USA",
+    "VCT",
+    "VEN"
+   ]
+  },
+  {
+   "id": "DNK",
+   "name": "Denmark",
+   "flag": "dk",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 2197160.3,
+   "population": 5874778,
+   "label": [
+    9.018,
+    55.967
+   ],
+   "land": [
+    "DEU"
+   ],
+   "sea": [
+    "BEL",
+    "CAN",
+    "ENG",
+    "EST",
+    "FIN",
+    "FRA",
+    "ISL",
+    "LTU",
+    "LVA",
+    "NLD",
+    "NOR",
+    "POL",
+    "RUS",
+    "SCT",
+    "SWE"
+   ]
+  },
+  {
+   "id": "DOM",
+   "name": "Dominican Republic",
+   "flag": "do",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 48589.4,
+   "population": 10738958,
+   "label": [
+    -70.654,
+    19.104
+   ],
+   "land": [
+    "HTI"
+   ],
+   "sea": [
+    "BHS",
+    "COL",
+    "CUB",
+    "ENG",
+    "JAM",
+    "KNA",
+    "NLD",
+    "USA",
+    "VEN"
+   ]
+  },
+  {
+   "id": "DZA",
+   "name": "Algeria",
+   "flag": "dz",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 2322742.1,
+   "population": 43053054,
+   "label": [
+    2.808,
+    27.397
+   ],
+   "land": [
+    "ESH",
+    "LBY",
+    "MAR",
+    "MLI",
+    "MRT",
+    "NER",
+    "TUN"
+   ],
+   "sea": [
+    "ESP",
+    "FRA",
+    "ITA",
+    "MLT",
+    "PRT"
+   ]
+  },
+  {
+   "id": "ECU",
+   "name": "Ecuador",
+   "flag": "ec",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 255666.9,
+   "population": 17373662,
+   "label": [
+    -78.188,
+    -1.259
+   ],
+   "land": [
+    "COL",
+    "PER"
+   ],
+   "sea": []
+  },
+  {
+   "id": "EGY",
+   "name": "Egypt",
+   "flag": "eg",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1003588.6,
+   "population": 100388073,
+   "label": [
+    29.446,
+    26.186
+   ],
+   "land": [
+    "ISR",
+    "LBY",
+    "PSE",
+    "SDN"
+   ],
+   "sea": [
+    "CYP",
+    "ERI",
+    "GRC",
+    "JOR",
+    "LBN",
+    "SAU",
+    "SYR",
+    "TUR"
+   ]
+  },
+  {
+   "id": "ENG",
+   "name": "England",
+   "flag": "gb-eng",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 146464.3,
+   "population": 56769620,
+   "label": [
+    -1.402,
+    52.61
+   ],
+   "land": [
+    "SCT",
+    "WLS"
+   ],
+   "sea": [
+    "ARG",
+    "BEL",
+    "BHS",
+    "CHL",
+    "CUB",
+    "DEU",
+    "DNK",
+    "DOM",
+    "ESP",
+    "FRA",
+    "HND",
+    "HTI",
+    "IRL",
+    "JAM",
+    "MDV",
+    "MEX",
+    "NIC",
+    "NIR",
+    "NLD",
+    "NOR",
+    "USA"
+   ]
+  },
+  {
+   "id": "ERI",
+   "name": "Eritrea",
+   "flag": "er",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 123684.1,
+   "population": 6081196,
+   "label": [
+    38.286,
+    15.787
+   ],
+   "land": [
+    "DJI",
+    "ETH",
+    "SDN"
+   ],
+   "sea": [
+    "EGY",
+    "SAU",
+    "SOM",
+    "YEM"
+   ]
+  },
+  {
+   "id": "ESH",
+   "name": "Western Sahara",
+   "flag": null,
+   "continent": "Africa",
+   "playable": false,
+   "areaKm2": 90793.5,
+   "population": 603253,
+   "label": [
+    -12.63,
+    23.968
+   ],
+   "land": [
+    "DZA",
+    "MAR",
+    "MRT"
+   ],
+   "sea": [
+    "SEN"
+   ]
+  },
+  {
+   "id": "ESP",
+   "name": "Spain",
+   "flag": "es",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 506163.3,
+   "population": 46905253,
+   "label": [
+    -3.465,
+    40.091
+   ],
+   "land": [
+    "AND",
+    "FRA",
+    "PRT"
+   ],
+   "sea": [
+    "DZA",
+    "ENG",
+    "ITA",
+    "MAR",
+    "MCO",
+    "TUN"
+   ]
+  },
+  {
+   "id": "EST",
+   "name": "Estonia",
+   "flag": "ee",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 45455.7,
+   "population": 1326590,
+   "label": [
+    25.867,
+    58.725
+   ],
+   "land": [
+    "LVA",
+    "RUS"
+   ],
+   "sea": [
+    "DEU",
+    "DNK",
+    "FIN",
+    "LTU",
+    "NOR",
+    "POL",
+    "SWE"
+   ]
+  },
+  {
+   "id": "ETH",
+   "name": "Ethiopia",
+   "flag": "et",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1131783.1,
+   "population": 112078730,
+   "label": [
+    39.089,
+    8.033
+   ],
+   "land": [
+    "DJI",
+    "ERI",
+    "KEN",
+    "SDN",
+    "SOM",
+    "SSD"
+   ],
+   "sea": []
+  },
+  {
+   "id": "FIN",
+   "name": "Finland",
+   "flag": "fi",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 331251.5,
+   "population": 5550198,
+   "label": [
+    27.276,
+    63.252
+   ],
+   "land": [
+    "NOR",
+    "RUS",
+    "SWE"
+   ],
+   "sea": [
+    "DNK",
+    "EST",
+    "LTU",
+    "LVA",
+    "POL"
+   ]
+  },
+  {
+   "id": "FJI",
+   "name": "Fiji",
+   "flag": "fj",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 18406.6,
+   "population": 889953,
+   "label": [
+    177.975,
+    -17.826
+   ],
+   "land": [],
+   "sea": [
+    "TON",
+    "TUV",
+    "VUT",
+    "WSM"
+   ]
+  },
+  {
+   "id": "FRA",
+   "name": "France",
+   "flag": "fr",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 663708,
+   "population": 67998548,
+   "label": [
+    2.552,
+    46.696
+   ],
+   "land": [
+    "AND",
+    "BEL",
+    "BRA",
+    "CHE",
+    "DEU",
+    "ESP",
+    "ITA",
+    "LUX",
+    "MCO",
+    "SUR"
+   ],
+   "sea": [
+    "ATG",
+    "AUS",
+    "BRB",
+    "CAN",
+    "COM",
+    "DMA",
+    "DNK",
+    "DZA",
+    "ENG",
+    "GRD",
+    "GUY",
+    "HRV",
+    "IRL",
+    "KNA",
+    "LCA",
+    "MDG",
+    "MOZ",
+    "MUS",
+    "NIR",
+    "NLD",
+    "PRT",
+    "SCT",
+    "SLB",
+    "SVN",
+    "SYC",
+    "TTO",
+    "TUN",
+    "TZA",
+    "USA",
+    "VCT",
+    "VEN",
+    "VUT",
+    "WLS"
+   ]
+  },
+  {
+   "id": "FRO",
+   "name": "Faroe Islands",
+   "flag": "fo",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 1035.1,
+   "population": 48678,
+   "label": [
+    -7.058,
+    62.186
+   ],
+   "land": [],
+   "sea": [
+    "ISL",
+    "NOR",
+    "SCT"
+   ]
+  },
+  {
+   "id": "FSM",
+   "name": "Micronesia",
+   "flag": "fm",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 524.1,
+   "population": 113815,
+   "label": [
+    158.234,
+    6.888
+   ],
+   "land": [],
+   "sea": [
+    "MHL",
+    "NRU",
+    "PLW"
+   ]
+  },
+  {
+   "id": "GAB",
+   "name": "Gabon",
+   "flag": "ga",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 260662.2,
+   "population": 2172579,
+   "label": [
+    11.836,
+    -0.438
+   ],
+   "land": [
+    "CMR",
+    "COG",
+    "GNQ"
+   ],
+   "sea": [
+    "AGO",
+    "COD",
+    "NGA",
+    "STP"
+   ]
+  },
+  {
+   "id": "GEO",
+   "name": "Georgia",
+   "flag": "ge",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 69304.6,
+   "population": 3371382,
+   "label": [
+    43.736,
+    41.87
+   ],
+   "land": [
+    "ARM",
+    "AZE",
+    "RUS",
+    "TUR"
+   ],
+   "sea": [
+    "UKR"
+   ]
+  },
+  {
+   "id": "GHA",
+   "name": "Ghana",
+   "flag": "gh",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 239565.2,
+   "population": 30417856,
+   "label": [
+    -1.037,
+    7.718
+   ],
+   "land": [
+    "BFA",
+    "CIV",
+    "TGO"
+   ],
+   "sea": [
+    "BEN",
+    "LBR",
+    "NGA"
+   ]
+  },
+  {
+   "id": "GIN",
+   "name": "Guinea",
+   "flag": "gn",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 244925.4,
+   "population": 12771246,
+   "label": [
+    -10.016,
+    10.619
+   ],
+   "land": [
+    "CIV",
+    "GNB",
+    "LBR",
+    "MLI",
+    "SEN",
+    "SLE"
+   ],
+   "sea": [
+    "GMB",
+    "MRT"
+   ]
+  },
+  {
+   "id": "GMB",
+   "name": "Gambia",
+   "flag": "gm",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 10313.5,
+   "population": 2347706,
+   "label": [
+    -14.998,
+    13.642
+   ],
+   "land": [
+    "SEN"
+   ],
+   "sea": [
+    "CPV",
+    "GIN",
+    "GNB",
+    "MRT",
+    "SLE"
+   ]
+  },
+  {
+   "id": "GNB",
+   "name": "Guinea-Bissau",
+   "flag": "gw",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 32056,
+   "population": 1920922,
+   "label": [
+    -14.524,
+    12.164
+   ],
+   "land": [
+    "GIN",
+    "SEN"
+   ],
+   "sea": [
+    "GMB",
+    "LBR",
+    "MRT",
+    "SLE"
+   ]
+  },
+  {
+   "id": "GNQ",
+   "name": "Equatorial Guinea",
+   "flag": "gq",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 26643.7,
+   "population": 1350672,
+   "label": [
+    10.467,
+    1.584
+   ],
+   "land": [
+    "CMR",
+    "GAB"
+   ],
+   "sea": [
+    "COG",
+    "NGA",
+    "STP"
+   ]
+  },
+  {
+   "id": "GRC",
+   "name": "Greece",
+   "flag": "gr",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 130164.5,
+   "population": 10716322,
+   "label": [
+    21.726,
+    39.493
+   ],
+   "land": [
+    "ALB",
+    "BGR",
+    "MKD",
+    "TUR"
+   ],
+   "sea": [
+    "BIH",
+    "CYP",
+    "EGY",
+    "HRV",
+    "ITA",
+    "LBY",
+    "MLT",
+    "MNE",
+    "ROU",
+    "UKR"
+   ]
+  },
+  {
+   "id": "GRD",
+   "name": "Grenada",
+   "flag": "gd",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 286,
+   "population": 112003,
+   "label": [
+    -61.68,
+    12.113
+   ],
+   "land": [],
+   "sea": [
+    "ATG",
+    "BRB",
+    "DMA",
+    "FRA",
+    "GUY",
+    "KNA",
+    "LCA",
+    "TTO",
+    "VCT",
+    "VEN"
+   ]
+  },
+  {
+   "id": "GTM",
+   "name": "Guatemala",
+   "flag": "gt",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 108480.3,
+   "population": 16604026,
+   "label": [
+    -90.497,
+    14.982
+   ],
+   "land": [
+    "BLZ",
+    "HND",
+    "MEX",
+    "SLV"
+   ],
+   "sea": [
+    "CRI",
+    "NIC"
+   ]
+  },
+  {
+   "id": "GUY",
+   "name": "Guyana",
+   "flag": "gy",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 211947.3,
+   "population": 782766,
+   "label": [
+    -58.943,
+    5.124
+   ],
+   "land": [
+    "BRA",
+    "SUR",
+    "VEN"
+   ],
+   "sea": [
+    "BRB",
+    "FRA",
+    "GRD",
+    "LCA",
+    "TTO",
+    "VCT"
+   ]
+  },
+  {
+   "id": "HND",
+   "name": "Honduras",
+   "flag": "hn",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 113516.2,
+   "population": 9746117,
+   "label": [
+    -86.888,
+    14.795
+   ],
+   "land": [
+    "GTM",
+    "NIC",
+    "SLV"
+   ],
+   "sea": [
+    "BLZ",
+    "CRI",
+    "CUB",
+    "ENG",
+    "JAM",
+    "MEX",
+    "PAN"
+   ]
+  },
+  {
+   "id": "HRV",
+   "name": "Croatia",
+   "flag": "hr",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 54418.5,
+   "population": 4067500,
+   "label": [
+    16.372,
+    45.806
+   ],
+   "land": [
+    "BIH",
+    "HUN",
+    "MNE",
+    "SRB",
+    "SVN"
+   ],
+   "sea": [
+    "ALB",
+    "FRA",
+    "GRC",
+    "ITA",
+    "MCO"
+   ]
+  },
+  {
+   "id": "HTI",
+   "name": "Haiti",
+   "flag": "ht",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 26806,
+   "population": 11263077,
+   "label": [
+    -72.224,
+    19.264
+   ],
+   "land": [
+    "DOM"
+   ],
+   "sea": [
+    "BHS",
+    "COL",
+    "CUB",
+    "ENG",
+    "JAM",
+    "USA"
+   ]
+  },
+  {
+   "id": "HUN",
+   "name": "Hungary",
+   "flag": "hu",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 92959.4,
+   "population": 9769949,
+   "label": [
+    19.448,
+    47.087
+   ],
+   "land": [
+    "AUT",
+    "HRV",
+    "ROU",
+    "SRB",
+    "SVK",
+    "SVN",
+    "UKR"
+   ],
+   "sea": []
+  },
+  {
+   "id": "IDN",
+   "name": "Indonesia",
+   "flag": "id",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 1872160.1,
+   "population": 270625568,
+   "label": [
+    101.893,
+    -0.954
+   ],
+   "land": [
+    "MYS",
+    "PNG",
+    "TLS"
+   ],
+   "sea": [
+    "AUS",
+    "BRN",
+    "IND",
+    "LKA",
+    "MMR",
+    "PHL",
+    "PLW",
+    "SGP",
+    "THA",
+    "VNM"
+   ]
+  },
+  {
+   "id": "IND",
+   "name": "India",
+   "flag": "in",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 3155808.4,
+   "population": 1366482227,
+   "label": [
+    79.358,
+    22.687
+   ],
+   "land": [
+    "BGD",
+    "BTN",
+    "CHN",
+    "KAS",
+    "MMR",
+    "NPL",
+    "PAK"
+   ],
+   "sea": [
+    "IDN",
+    "LKA",
+    "MDV",
+    "MYS",
+    "THA"
+   ]
+  },
+  {
+   "id": "IRL",
+   "name": "Ireland",
+   "flag": "ie",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 68698.2,
+   "population": 4941444,
+   "label": [
+    -7.799,
+    53.079
+   ],
+   "land": [
+    "NIR"
+   ],
+   "sea": [
+    "BEL",
+    "ENG",
+    "FRA",
+    "SCT",
+    "WLS"
+   ]
+  },
+  {
+   "id": "IRN",
+   "name": "Iran",
+   "flag": "ir",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 1622828.6,
+   "population": 82913906,
+   "label": [
+    54.931,
+    32.166
+   ],
+   "land": [
+    "AFG",
+    "ARM",
+    "AZE",
+    "IRQ",
+    "PAK",
+    "TKM",
+    "TUR"
+   ],
+   "sea": [
+    "ARE",
+    "BHR",
+    "KAZ",
+    "KWT",
+    "OMN",
+    "QAT",
+    "RUS",
+    "SAU"
+   ]
+  },
+  {
+   "id": "IRQ",
+   "name": "Iraq",
+   "flag": "iq",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 437450.1,
+   "population": 39309783,
+   "label": [
+    43.262,
+    33.094
+   ],
+   "land": [
+    "IRN",
+    "JOR",
+    "KWT",
+    "SAU",
+    "SYR",
+    "TUR"
+   ],
+   "sea": [
+    "BHR",
+    "QAT"
+   ]
+  },
+  {
+   "id": "ISL",
+   "name": "Iceland",
+   "flag": "is",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 101155.1,
+   "population": 361313,
+   "label": [
+    -18.674,
+    64.779
+   ],
+   "land": [],
+   "sea": [
+    "DNK",
+    "FRO",
+    "NOR"
+   ]
+  },
+  {
+   "id": "ISR",
+   "name": "Israel",
+   "flag": "il",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 22051.1,
+   "population": 9053300,
+   "label": [
+    34.848,
+    30.911
+   ],
+   "land": [
+    "EGY",
+    "JOR",
+    "LBN",
+    "PSE",
+    "SYR"
+   ],
+   "sea": [
+    "CYP",
+    "SAU",
+    "TUR"
+   ]
+  },
+  {
+   "id": "ITA",
+   "name": "Italy",
+   "flag": "it",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 300286.1,
+   "population": 60290840,
+   "label": [
+    11.077,
+    44.732
+   ],
+   "land": [
+    "AUT",
+    "CHE",
+    "FRA",
+    "SMR",
+    "SVN",
+    "VAT"
+   ],
+   "sea": [
+    "ALB",
+    "BIH",
+    "DZA",
+    "ESP",
+    "GRC",
+    "HRV",
+    "LBY",
+    "MCO",
+    "MLT",
+    "MNE",
+    "TUN",
+    "TUR"
+   ]
+  },
+  {
+   "id": "JAM",
+   "name": "Jamaica",
+   "flag": "jm",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 10932.7,
+   "population": 2948279,
+   "label": [
+    -77.319,
+    18.137
+   ],
+   "land": [],
+   "sea": [
+    "BHS",
+    "CUB",
+    "DOM",
+    "ENG",
+    "HND",
+    "HTI",
+    "NIC"
+   ]
+  },
+  {
+   "id": "JOR",
+   "name": "Jordan",
+   "flag": "jo",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 88859.9,
+   "population": 10101694,
+   "label": [
+    36.376,
+    30.805
+   ],
+   "land": [
+    "IRQ",
+    "ISR",
+    "PSE",
+    "SAU",
+    "SYR"
+   ],
+   "sea": [
+    "CYP",
+    "EGY",
+    "LBN"
+   ]
+  },
+  {
+   "id": "JPN",
+   "name": "Japan",
+   "flag": "jp",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 370096.7,
+   "population": 126264931,
+   "label": [
+    138.442,
+    36.143
+   ],
+   "land": [],
+   "sea": [
+    "CHN",
+    "KOR",
+    "PHL",
+    "PRK",
+    "RUS",
+    "TWN"
+   ]
+  },
+  {
+   "id": "KAS",
+   "name": "Siachen Glacier",
+   "flag": null,
+   "continent": "Asia",
+   "playable": false,
+   "areaKm2": 2118.1,
+   "population": 6000,
+   "label": [
+    77.13,
+    35.341
+   ],
+   "land": [
+    "CHN",
+    "IND",
+    "PAK"
+   ],
+   "sea": []
+  },
+  {
+   "id": "KAZ",
+   "name": "Kazakhstan",
+   "flag": "kz",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 2712776.1,
+   "population": 18513930,
+   "label": [
+    68.686,
+    49.054
+   ],
+   "land": [
+    "CHN",
+    "KGZ",
+    "RUS",
+    "TKM",
+    "UZB"
+   ],
+   "sea": [
+    "ARM",
+    "AZE",
+    "IRN"
+   ]
+  },
+  {
+   "id": "KEN",
+   "name": "Kenya",
+   "flag": "ke",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 594834.4,
+   "population": 52573973,
+   "label": [
+    37.908,
+    0.549
+   ],
+   "land": [
+    "ETH",
+    "SOM",
+    "SSD",
+    "TZA",
+    "UGA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "KGZ",
+   "name": "Kyrgyzstan",
+   "flag": "kg",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 198650.4,
+   "population": 6456900,
+   "label": [
+    74.533,
+    41.669
+   ],
+   "land": [
+    "CHN",
+    "KAZ",
+    "TJK",
+    "UZB"
+   ],
+   "sea": []
+  },
+  {
+   "id": "KHM",
+   "name": "Cambodia",
+   "flag": "kh",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 181362.2,
+   "population": 16486542,
+   "label": [
+    104.505,
+    12.648
+   ],
+   "land": [
+    "LAO",
+    "THA",
+    "VNM"
+   ],
+   "sea": [
+    "MMR",
+    "MYS"
+   ]
+  },
+  {
+   "id": "KIR",
+   "name": "Kiribati",
+   "flag": "ki",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 937.5,
+   "population": 117606,
+   "label": [
+    -157.385,
+    1.82
+   ],
+   "land": [],
+   "sea": [
+    "MHL",
+    "NRU",
+    "TUV"
+   ]
+  },
+  {
+   "id": "KNA",
+   "name": "Saint Kitts and Nevis",
+   "flag": "kn",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 232.9,
+   "population": 52834,
+   "label": [
+    -62.758,
+    17.337
+   ],
+   "land": [],
+   "sea": [
+    "ATG",
+    "BRB",
+    "DMA",
+    "DOM",
+    "FRA",
+    "GRD",
+    "LCA",
+    "USA",
+    "VCT"
+   ]
+  },
+  {
+   "id": "KOR",
+   "name": "South Korea",
+   "flag": "kr",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 97153.5,
+   "population": 51709098,
+   "label": [
+    128.13,
+    36.385
+   ],
+   "land": [
+    "PRK"
+   ],
+   "sea": [
+    "CHN",
+    "JPN"
+   ]
+  },
+  {
+   "id": "KWT",
+   "name": "Kuwait",
+   "flag": "kw",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 17329.6,
+   "population": 4207083,
+   "label": [
+    47.314,
+    29.414
+   ],
+   "land": [
+    "IRQ",
+    "SAU"
+   ],
+   "sea": [
+    "ARE",
+    "BHR",
+    "IRN",
+    "QAT"
+   ]
+  },
+  {
+   "id": "LAO",
+   "name": "Laos",
+   "flag": "la",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 228945.9,
+   "population": 7169455,
+   "label": [
+    102.534,
+    19.432
+   ],
+   "land": [
+    "CHN",
+    "KHM",
+    "MMR",
+    "THA",
+    "VNM"
+   ],
+   "sea": []
+  },
+  {
+   "id": "LBN",
+   "name": "Lebanon",
+   "flag": "lb",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 10012,
+   "population": 6855713,
+   "label": [
+    35.993,
+    34.133
+   ],
+   "land": [
+    "ISR",
+    "SYR"
+   ],
+   "sea": [
+    "CYP",
+    "EGY",
+    "JOR",
+    "PSE",
+    "SAU",
+    "TUR"
+   ]
+  },
+  {
+   "id": "LBR",
+   "name": "Liberia",
+   "flag": "lr",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 95663.1,
+   "population": 4937374,
+   "label": [
+    -9.46,
+    6.447
+   ],
+   "land": [
+    "CIV",
+    "GIN",
+    "SLE"
+   ],
+   "sea": [
+    "GHA",
+    "GNB"
+   ]
+  },
+  {
+   "id": "LBY",
+   "name": "Libya",
+   "flag": "ly",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1626496.5,
+   "population": 6777452,
+   "label": [
+    18.011,
+    26.639
+   ],
+   "land": [
+    "DZA",
+    "EGY",
+    "NER",
+    "SDN",
+    "TCD",
+    "TUN"
+   ],
+   "sea": [
+    "GRC",
+    "ITA",
+    "MLT",
+    "TUR"
+   ]
+  },
+  {
+   "id": "LCA",
+   "name": "Saint Lucia",
+   "flag": "lc",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 551.3,
+   "population": 182790,
+   "label": [
+    -60.98,
+    13.892
+   ],
+   "land": [],
+   "sea": [
+    "ATG",
+    "BRB",
+    "DMA",
+    "FRA",
+    "GRD",
+    "GUY",
+    "KNA",
+    "TTO",
+    "USA",
+    "VCT",
+    "VEN"
+   ]
+  },
+  {
+   "id": "LIE",
+   "name": "Liechtenstein",
+   "flag": "li",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 138,
+   "population": 38019,
+   "label": [
+    9.559,
+    47.111
+   ],
+   "land": [
+    "AUT",
+    "CHE"
+   ],
+   "sea": []
+  },
+  {
+   "id": "LKA",
+   "name": "Sri Lanka",
+   "flag": "lk",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 66043,
+   "population": 21803000,
+   "label": [
+    80.705,
+    7.581
+   ],
+   "land": [],
+   "sea": [
+    "IDN",
+    "IND",
+    "MDV"
+   ]
+  },
+  {
+   "id": "LSO",
+   "name": "Lesotho",
+   "flag": "ls",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 30027.5,
+   "population": 2125268,
+   "label": [
+    28.247,
+    -29.48
+   ],
+   "land": [
+    "ZAF"
+   ],
+   "sea": []
+  },
+  {
+   "id": "LTU",
+   "name": "Lithuania",
+   "flag": "lt",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 64519.5,
+   "population": 2786844,
+   "label": [
+    24.09,
+    55.104
+   ],
+   "land": [
+    "BLR",
+    "LTU",
+    "LVA",
+    "POL",
+    "RUS"
+   ],
+   "sea": [
+    "DEU",
+    "DNK",
+    "EST",
+    "FIN",
+    "SWE"
+   ]
+  },
+  {
+   "id": "LUX",
+   "name": "Luxembourg",
+   "flag": "lu",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 2611.9,
+   "population": 619896,
+   "label": [
+    6.078,
+    49.734
+   ],
+   "land": [
+    "BEL",
+    "DEU",
+    "FRA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "LVA",
+   "name": "Latvia",
+   "flag": "lv",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 64261.3,
+   "population": 1912789,
+   "label": [
+    25.459,
+    57.067
+   ],
+   "land": [
+    "BLR",
+    "EST",
+    "LTU",
+    "RUS"
+   ],
+   "sea": [
+    "DEU",
+    "DNK",
+    "FIN",
+    "NOR",
+    "POL",
+    "SWE"
+   ]
+  },
+  {
+   "id": "MAR",
+   "name": "Morocco",
+   "flag": "ma",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 582421.1,
+   "population": 36471769,
+   "label": [
+    -7.187,
+    31.651
+   ],
+   "land": [
+    "DZA",
+    "ESH"
+   ],
+   "sea": [
+    "ESP",
+    "MRT",
+    "PRT",
+    "SEN"
+   ]
+  },
+  {
+   "id": "MCO",
+   "name": "Monaco",
+   "flag": "mc",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 12.4,
+   "population": 38964,
+   "label": [
+    7.398,
+    43.74
+   ],
+   "land": [
+    "FRA"
+   ],
+   "sea": [
+    "ESP",
+    "HRV",
+    "ITA",
+    "SVN"
+   ]
+  },
+  {
+   "id": "MDA",
+   "name": "Moldova",
+   "flag": "md",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 33116.9,
+   "population": 2657637,
+   "label": [
+    28.488,
+    47.435
+   ],
+   "land": [
+    "ROU",
+    "UKR"
+   ],
+   "sea": []
+  },
+  {
+   "id": "MDG",
+   "name": "Madagascar",
+   "flag": "mg",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 594598.2,
+   "population": 26969307,
+   "label": [
+    46.704,
+    -18.628
+   ],
+   "land": [],
+   "sea": [
+    "COM",
+    "FRA",
+    "MOZ",
+    "MUS",
+    "SYC"
+   ]
+  },
+  {
+   "id": "MDV",
+   "name": "Maldives",
+   "flag": "mv",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 66.4,
+   "population": 530953,
+   "label": [
+    73.508,
+    4.174
+   ],
+   "land": [],
+   "sea": [
+    "ENG",
+    "IND",
+    "LKA"
+   ]
+  },
+  {
+   "id": "MEX",
+   "name": "Mexico",
+   "flag": "mx",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 1962270.5,
+   "population": 127575529,
+   "label": [
+    -102.289,
+    23.92
+   ],
+   "land": [
+    "BLZ",
+    "GTM",
+    "USA"
+   ],
+   "sea": [
+    "CUB",
+    "ENG",
+    "HND",
+    "NIC",
+    "SLV"
+   ]
+  },
+  {
+   "id": "MHL",
+   "name": "Marshall Islands",
+   "flag": "mh",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 237.4,
+   "population": 58791,
+   "label": [
+    171.194,
+    7.083
+   ],
+   "land": [],
+   "sea": [
+    "FSM",
+    "KIR",
+    "NRU"
+   ]
+  },
+  {
+   "id": "MKD",
+   "name": "North Macedonia",
+   "flag": "mk",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 25364.1,
+   "population": 2083459,
+   "label": [
+    21.556,
+    41.558
+   ],
+   "land": [
+    "ALB",
+    "BGR",
+    "GRC",
+    "SRB",
+    "XKX"
+   ],
+   "sea": []
+  },
+  {
+   "id": "MLI",
+   "name": "Mali",
+   "flag": "ml",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1258210,
+   "population": 19658031,
+   "label": [
+    -2.038,
+    18.693
+   ],
+   "land": [
+    "BFA",
+    "CIV",
+    "DZA",
+    "GIN",
+    "MRT",
+    "NER",
+    "SEN"
+   ],
+   "sea": []
+  },
+  {
+   "id": "MLT",
+   "name": "Malta",
+   "flag": "mt",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 273.8,
+   "population": 502653,
+   "label": [
+    14.433,
+    35.893
+   ],
+   "land": [],
+   "sea": [
+    "ALB",
+    "DZA",
+    "GRC",
+    "ITA",
+    "LBY",
+    "TUN"
+   ]
+  },
+  {
+   "id": "MMR",
+   "name": "Myanmar",
+   "flag": "mm",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 662763.6,
+   "population": 54045420,
+   "label": [
+    95.804,
+    21.574
+   ],
+   "land": [
+    "BGD",
+    "CHN",
+    "IND",
+    "LAO",
+    "THA"
+   ],
+   "sea": [
+    "IDN",
+    "KHM",
+    "MYS",
+    "VNM"
+   ]
+  },
+  {
+   "id": "MNE",
+   "name": "Montenegro",
+   "flag": "me",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 13666.3,
+   "population": 622137,
+   "label": [
+    19.144,
+    42.803
+   ],
+   "land": [
+    "ALB",
+    "BIH",
+    "HRV",
+    "SRB",
+    "XKX"
+   ],
+   "sea": [
+    "GRC",
+    "ITA",
+    "SVN",
+    "TUR"
+   ]
+  },
+  {
+   "id": "MNG",
+   "name": "Mongolia",
+   "flag": "mn",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 1560396.2,
+   "population": 3225167,
+   "label": [
+    104.15,
+    45.997
+   ],
+   "land": [
+    "CHN",
+    "RUS"
+   ],
+   "sea": []
+  },
+  {
+   "id": "MOZ",
+   "name": "Mozambique",
+   "flag": "mz",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 790676,
+   "population": 30366036,
+   "label": [
+    37.838,
+    -13.943
+   ],
+   "land": [
+    "MWI",
+    "SWZ",
+    "TZA",
+    "ZAF",
+    "ZMB",
+    "ZWE"
+   ],
+   "sea": [
+    "COM",
+    "FRA",
+    "MDG"
+   ]
+  },
+  {
+   "id": "MRT",
+   "name": "Mauritania",
+   "flag": "mr",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1038342.9,
+   "population": 4525696,
+   "label": [
+    -9.74,
+    19.587
+   ],
+   "land": [
+    "DZA",
+    "ESH",
+    "MLI",
+    "SEN"
+   ],
+   "sea": [
+    "CPV",
+    "GIN",
+    "GMB",
+    "GNB",
+    "MAR"
+   ]
+  },
+  {
+   "id": "MUS",
+   "name": "Mauritius",
+   "flag": "mu",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1879.2,
+   "population": 1265711,
+   "label": [
+    57.566,
+    -20.3
+   ],
+   "land": [],
+   "sea": [
+    "COM",
+    "FRA",
+    "MDG"
+   ]
+  },
+  {
+   "id": "MWI",
+   "name": "Malawi",
+   "flag": "mw",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 119794.3,
+   "population": 18628747,
+   "label": [
+    33.608,
+    -13.387
+   ],
+   "land": [
+    "MOZ",
+    "TZA",
+    "ZMB"
+   ],
+   "sea": []
+  },
+  {
+   "id": "MYS",
+   "name": "Malaysia",
+   "flag": "my",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 327644.3,
+   "population": 31949777,
+   "label": [
+    113.837,
+    2.529
+   ],
+   "land": [
+    "BRN",
+    "IDN",
+    "MYS",
+    "THA"
+   ],
+   "sea": [
+    "IND",
+    "KHM",
+    "MMR",
+    "PHL",
+    "SGP",
+    "VNM"
+   ]
+  },
+  {
+   "id": "NAM",
+   "name": "Namibia",
+   "flag": "na",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 824655,
+   "population": 2494530,
+   "label": [
+    17.108,
+    -20.575
+   ],
+   "land": [
+    "AGO",
+    "BWA",
+    "ZAF",
+    "ZMB"
+   ],
+   "sea": []
+  },
+  {
+   "id": "NER",
+   "name": "Niger",
+   "flag": "ne",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1185056.2,
+   "population": 23310715,
+   "label": [
+    9.504,
+    17.446
+   ],
+   "land": [
+    "BEN",
+    "BFA",
+    "DZA",
+    "LBY",
+    "MLI",
+    "NGA",
+    "TCD"
+   ],
+   "sea": []
+  },
+  {
+   "id": "NGA",
+   "name": "Nigeria",
+   "flag": "ng",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 911553,
+   "population": 200963599,
+   "label": [
+    7.503,
+    9.44
+   ],
+   "land": [
+    "BEN",
+    "CMR",
+    "NER",
+    "TCD"
+   ],
+   "sea": [
+    "CIV",
+    "GAB",
+    "GHA",
+    "GNQ",
+    "STP",
+    "TGO"
+   ]
+  },
+  {
+   "id": "NIC",
+   "name": "Nicaragua",
+   "flag": "ni",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 129241.4,
+   "population": 6545502,
+   "label": [
+    -85.069,
+    12.671
+   ],
+   "land": [
+    "CRI",
+    "HND"
+   ],
+   "sea": [
+    "BLZ",
+    "ENG",
+    "GTM",
+    "JAM",
+    "MEX",
+    "PAN",
+    "SLV"
+   ]
+  },
+  {
+   "id": "NIR",
+   "name": "Northern Ireland",
+   "flag": "gb-nir",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 14107.1,
+   "population": 1893700,
+   "label": [
+    -6.466,
+    54.656
+   ],
+   "land": [
+    "IRL"
+   ],
+   "sea": [
+    "ENG",
+    "FRA",
+    "SCT",
+    "WLS"
+   ]
+  },
+  {
+   "id": "NLD",
+   "name": "Netherlands",
+   "flag": "nl",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 37760.7,
+   "population": 17637435,
+   "label": [
+    5.611,
+    52.422
+   ],
+   "land": [
+    "BEL",
+    "DEU"
+   ],
+   "sea": [
+    "COL",
+    "DNK",
+    "DOM",
+    "ENG",
+    "FRA",
+    "NOR",
+    "POL",
+    "SCT",
+    "SWE",
+    "USA",
+    "VEN",
+    "WLS"
+   ]
+  },
+  {
+   "id": "NOR",
+   "name": "Norway",
+   "flag": "no",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 384247.3,
+   "population": 5347896,
+   "label": [
+    9.68,
+    61.357
+   ],
+   "land": [
+    "FIN",
+    "RUS",
+    "SWE"
+   ],
+   "sea": [
+    "DEU",
+    "DNK",
+    "ENG",
+    "EST",
+    "FRO",
+    "ISL",
+    "LVA",
+    "NLD",
+    "POL",
+    "SCT"
+   ]
+  },
+  {
+   "id": "NPL",
+   "name": "Nepal",
+   "flag": "np",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 147194.1,
+   "population": 28608710,
+   "label": [
+    83.64,
+    28.298
+   ],
+   "land": [
+    "CHN",
+    "IND"
+   ],
+   "sea": []
+  },
+  {
+   "id": "NRU",
+   "name": "Nauru",
+   "flag": "nr",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 27.8,
+   "population": 12581,
+   "label": [
+    166.933,
+    -0.52
+   ],
+   "land": [],
+   "sea": [
+    "FSM",
+    "KIR",
+    "MHL"
+   ]
+  },
+  {
+   "id": "NZL",
+   "name": "New Zealand",
+   "flag": "nz",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 267118.8,
+   "population": 5104741,
+   "label": [
+    169.27,
+    -45.189
+   ],
+   "land": [],
+   "sea": [
+    "AUS",
+    "TON",
+    "USA",
+    "WSM"
+   ]
+  },
+  {
+   "id": "OMN",
+   "name": "Oman",
+   "flag": "om",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 312070.3,
+   "population": 4974986,
+   "label": [
+    57.337,
+    22.12
+   ],
+   "land": [
+    "ARE",
+    "SAU",
+    "YEM"
+   ],
+   "sea": [
+    "BHR",
+    "IRN",
+    "PAK",
+    "QAT",
+    "SOM"
+   ]
+  },
+  {
+   "id": "PAK",
+   "name": "Pakistan",
+   "flag": "pk",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 873777.2,
+   "population": 216565318,
+   "label": [
+    68.546,
+    29.328
+   ],
+   "land": [
+    "AFG",
+    "CHN",
+    "IND",
+    "IRN",
+    "KAS"
+   ],
+   "sea": [
+    "ARE",
+    "OMN"
+   ]
+  },
+  {
+   "id": "PAN",
+   "name": "Panama",
+   "flag": "pa",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 74244.7,
+   "population": 4246439,
+   "label": [
+    -80.352,
+    8.722
+   ],
+   "land": [
+    "COL",
+    "CRI"
+   ],
+   "sea": [
+    "HND",
+    "NIC",
+    "VEN"
+   ]
+  },
+  {
+   "id": "PER",
+   "name": "Peru",
+   "flag": "pe",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 1296287.1,
+   "population": 32510453,
+   "label": [
+    -72.9,
+    -12.977
+   ],
+   "land": [
+    "BOL",
+    "BRA",
+    "CHL",
+    "COL",
+    "ECU"
+   ],
+   "sea": []
+  },
+  {
+   "id": "PHL",
+   "name": "Philippines",
+   "flag": "ph",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 290304.6,
+   "population": 108116615,
+   "label": [
+    122.465,
+    11.198
+   ],
+   "land": [],
+   "sea": [
+    "BRN",
+    "CHN",
+    "IDN",
+    "JPN",
+    "MYS",
+    "PLW",
+    "TWN"
+   ]
+  },
+  {
+   "id": "PLW",
+   "name": "Palau",
+   "flag": "pw",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 340.6,
+   "population": 18008,
+   "label": [
+    134.58,
+    7.518
+   ],
+   "land": [],
+   "sea": [
+    "FSM",
+    "IDN",
+    "PHL"
+   ]
+  },
+  {
+   "id": "PNG",
+   "name": "Papua New Guinea",
+   "flag": "pg",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 464289.1,
+   "population": 8776109,
+   "label": [
+    143.91,
+    -5.695
+   ],
+   "land": [
+    "IDN"
+   ],
+   "sea": [
+    "AUS",
+    "SLB"
+   ]
+  },
+  {
+   "id": "POL",
+   "name": "Poland",
+   "flag": "pl",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 312550.9,
+   "population": 37970874,
+   "label": [
+    19.49,
+    51.99
+   ],
+   "land": [
+    "BLR",
+    "CZE",
+    "DEU",
+    "LTU",
+    "RUS",
+    "SVK",
+    "UKR"
+   ],
+   "sea": [
+    "DNK",
+    "EST",
+    "FIN",
+    "LVA",
+    "NLD",
+    "NOR",
+    "SWE"
+   ]
+  },
+  {
+   "id": "PRK",
+   "name": "North Korea",
+   "flag": "kp",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 122493.9,
+   "population": 25666161,
+   "label": [
+    126.445,
+    39.885
+   ],
+   "land": [
+    "CHN",
+    "KOR",
+    "RUS"
+   ],
+   "sea": [
+    "JPN"
+   ]
+  },
+  {
+   "id": "PRT",
+   "name": "Portugal",
+   "flag": "pt",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 90759.1,
+   "population": 10269417,
+   "label": [
+    -8.272,
+    39.607
+   ],
+   "land": [
+    "ESP"
+   ],
+   "sea": [
+    "DZA",
+    "FRA",
+    "MAR"
+   ]
+  },
+  {
+   "id": "PRY",
+   "name": "Paraguay",
+   "flag": "py",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 400905.3,
+   "population": 7044636,
+   "label": [
+    -60.146,
+    -21.675
+   ],
+   "land": [
+    "ARG",
+    "BOL",
+    "BRA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "PSE",
+   "name": "Palestine",
+   "flag": "ps",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 6333.4,
+   "population": 4685306,
+   "label": [
+    35.284,
+    32.225
+   ],
+   "land": [
+    "EGY",
+    "ISR",
+    "JOR"
+   ],
+   "sea": [
+    "CYP",
+    "LBN",
+    "SAU",
+    "SYR",
+    "TUR"
+   ]
+  },
+  {
+   "id": "QAT",
+   "name": "Qatar",
+   "flag": "qa",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 11074.1,
+   "population": 2832067,
+   "label": [
+    51.144,
+    25.237
+   ],
+   "land": [
+    "SAU"
+   ],
+   "sea": [
+    "ARE",
+    "BHR",
+    "IRN",
+    "IRQ",
+    "KWT",
+    "OMN"
+   ]
+  },
+  {
+   "id": "ROU",
+   "name": "Romania",
+   "flag": "ro",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 235768.2,
+   "population": 19356544,
+   "label": [
+    24.973,
+    45.733
+   ],
+   "land": [
+    "BGR",
+    "HUN",
+    "MDA",
+    "SRB",
+    "UKR"
+   ],
+   "sea": [
+    "GRC",
+    "RUS",
+    "TUR"
+   ]
+  },
+  {
+   "id": "RUS",
+   "name": "Russia",
+   "flag": "ru",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 16852691.5,
+   "population": 141956679,
+   "label": [
+    112.341,
+    61.593
+   ],
+   "land": [
+    "AZE",
+    "BLR",
+    "CHN",
+    "EST",
+    "FIN",
+    "GEO",
+    "KAZ",
+    "LTU",
+    "LVA",
+    "MNG",
+    "NOR",
+    "POL",
+    "PRK",
+    "UKR"
+   ],
+   "sea": [
+    "ARM",
+    "DEU",
+    "DNK",
+    "IRN",
+    "JPN",
+    "ROU",
+    "SWE",
+    "TKM",
+    "TUR",
+    "USA"
+   ]
+  },
+  {
+   "id": "RWA",
+   "name": "Rwanda",
+   "flag": "rw",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 25385.6,
+   "population": 12626950,
+   "label": [
+    30.104,
+    -1.897
+   ],
+   "land": [
+    "BDI",
+    "COD",
+    "TZA",
+    "UGA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "SAU",
+   "name": "Saudi Arabia",
+   "flag": "sa",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 1925839.2,
+   "population": 34268528,
+   "label": [
+    44.7,
+    23.807
+   ],
+   "land": [
+    "ARE",
+    "IRQ",
+    "JOR",
+    "KWT",
+    "OMN",
+    "QAT",
+    "YEM"
+   ],
+   "sea": [
+    "BHR",
+    "CYP",
+    "DJI",
+    "EGY",
+    "ERI",
+    "IRN",
+    "ISR",
+    "LBN",
+    "PSE",
+    "SDN",
+    "SOM",
+    "SYR"
+   ]
+  },
+  {
+   "id": "SCT",
+   "name": "Scotland",
+   "flag": "gb-sct",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 75672.4,
+   "population": 5463300,
+   "label": [
+    -4.045,
+    56.792
+   ],
+   "land": [
+    "ENG"
+   ],
+   "sea": [
+    "BEL",
+    "DEU",
+    "DNK",
+    "FRA",
+    "FRO",
+    "IRL",
+    "NIR",
+    "NLD",
+    "NOR",
+    "WLS"
+   ]
+  },
+  {
+   "id": "SDN",
+   "name": "Sudan",
+   "flag": "sd",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1863046.6,
+   "population": 42813238,
+   "label": [
+    29.261,
+    16.331
+   ],
+   "land": [
+    "CAF",
+    "EGY",
+    "ERI",
+    "ETH",
+    "LBY",
+    "SSD",
+    "TCD"
+   ],
+   "sea": [
+    "SAU",
+    "YEM"
+   ]
+  },
+  {
+   "id": "SEN",
+   "name": "Senegal",
+   "flag": "sn",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 197327.9,
+   "population": 16296364,
+   "label": [
+    -14.779,
+    15.138
+   ],
+   "land": [
+    "GIN",
+    "GMB",
+    "GNB",
+    "MLI",
+    "MRT"
+   ],
+   "sea": [
+    "CPV",
+    "ESH",
+    "MAR",
+    "SLE"
+   ]
+  },
+  {
+   "id": "SGP",
+   "name": "Singapore",
+   "flag": "sg",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 484.9,
+   "population": 5703569,
+   "label": [
+    103.817,
+    1.367
+   ],
+   "land": [],
+   "sea": [
+    "IDN",
+    "MYS",
+    "THA"
+   ]
+  },
+  {
+   "id": "SLB",
+   "name": "Solomon Islands",
+   "flag": "sb",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 25739.5,
+   "population": 669823,
+   "label": [
+    159.17,
+    -8.03
+   ],
+   "land": [],
+   "sea": [
+    "FRA",
+    "PNG",
+    "VUT"
+   ]
+  },
+  {
+   "id": "SLE",
+   "name": "Sierra Leone",
+   "flag": "sl",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 71875.5,
+   "population": 7813215,
+   "label": [
+    -11.764,
+    8.617
+   ],
+   "land": [
+    "GIN",
+    "LBR"
+   ],
+   "sea": [
+    "CIV",
+    "GMB",
+    "GNB",
+    "SEN"
+   ]
+  },
+  {
+   "id": "SLV",
+   "name": "El Salvador",
+   "flag": "sv",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 20391,
+   "population": 6453553,
+   "label": [
+    -88.89,
+    13.685
+   ],
+   "land": [
+    "GTM",
+    "HND"
+   ],
+   "sea": [
+    "BLZ",
+    "CRI",
+    "MEX",
+    "NIC"
+   ]
+  },
+  {
+   "id": "SMR",
+   "name": "San Marino",
+   "flag": "sm",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 68.3,
+   "population": 33860,
+   "label": [
+    12.441,
+    43.934
+   ],
+   "land": [
+    "ITA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "SOM",
+   "name": "Somalia",
+   "flag": "so",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 642094,
+   "population": 15288476,
+   "label": [
+    45.192,
+    3.569
+   ],
+   "land": [
+    "DJI",
+    "ETH",
+    "KEN"
+   ],
+   "sea": [
+    "ERI",
+    "OMN",
+    "SAU",
+    "SYC",
+    "TZA",
+    "YEM"
+   ]
+  },
+  {
+   "id": "SRB",
+   "name": "Serbia",
+   "flag": "rs",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 77489.5,
+   "population": 6944975,
+   "label": [
+    21.422,
+    43.85
+   ],
+   "land": [
+    "BGR",
+    "BIH",
+    "HRV",
+    "HUN",
+    "MKD",
+    "MNE",
+    "ROU",
+    "XKX"
+   ],
+   "sea": []
+  },
+  {
+   "id": "SSD",
+   "name": "South Sudan",
+   "flag": "ss",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 623972,
+   "population": 11062113,
+   "label": [
+    30.39,
+    7.23
+   ],
+   "land": [
+    "CAF",
+    "COD",
+    "ETH",
+    "KEN",
+    "SDN",
+    "UGA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "STP",
+   "name": "São Tomé and Príncipe",
+   "flag": "st",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 985.9,
+   "population": 215056,
+   "label": [
+    6.596,
+    0.237
+   ],
+   "land": [],
+   "sea": [
+    "CMR",
+    "GAB",
+    "GNQ",
+    "NGA"
+   ]
+  },
+  {
+   "id": "SUR",
+   "name": "Suriname",
+   "flag": "sr",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 145574.3,
+   "population": 581363,
+   "label": [
+    -55.911,
+    4.144
+   ],
+   "land": [
+    "BRA",
+    "FRA",
+    "GUY"
+   ],
+   "sea": [
+    "TTO",
+    "VEN"
+   ]
+  },
+  {
+   "id": "SVK",
+   "name": "Slovakia",
+   "flag": "sk",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 48338.3,
+   "population": 5454073,
+   "label": [
+    19.05,
+    48.734
+   ],
+   "land": [
+    "AUT",
+    "CZE",
+    "HUN",
+    "POL",
+    "UKR"
+   ],
+   "sea": []
+  },
+  {
+   "id": "SVN",
+   "name": "Slovenia",
+   "flag": "si",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 20194.3,
+   "population": 2087946,
+   "label": [
+    14.915,
+    46.061
+   ],
+   "land": [
+    "AUT",
+    "HRV",
+    "HUN",
+    "ITA"
+   ],
+   "sea": [
+    "ALB",
+    "BIH",
+    "FRA",
+    "MCO",
+    "MNE"
+   ]
+  },
+  {
+   "id": "SWE",
+   "name": "Sweden",
+   "flag": "se",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 442972.5,
+   "population": 10285453,
+   "label": [
+    19.017,
+    65.859
+   ],
+   "land": [
+    "FIN",
+    "NOR"
+   ],
+   "sea": [
+    "DEU",
+    "DNK",
+    "EST",
+    "LTU",
+    "LVA",
+    "NLD",
+    "POL",
+    "RUS"
+   ]
+  },
+  {
+   "id": "SWZ",
+   "name": "Eswatini",
+   "flag": "sz",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 16992.2,
+   "population": 1148130,
+   "label": [
+    31.467,
+    -26.534
+   ],
+   "land": [
+    "MOZ",
+    "ZAF"
+   ],
+   "sea": []
+  },
+  {
+   "id": "SYC",
+   "name": "Seychelles",
+   "flag": "sc",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 174.4,
+   "population": 97625,
+   "label": [
+    55.48,
+    -4.677
+   ],
+   "land": [],
+   "sea": [
+    "FRA",
+    "MDG",
+    "SOM"
+   ]
+  },
+  {
+   "id": "SYR",
+   "name": "Syria",
+   "flag": "sy",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 185970.9,
+   "population": 17070135,
+   "label": [
+    38.278,
+    35.007
+   ],
+   "land": [
+    "IRQ",
+    "ISR",
+    "JOR",
+    "LBN",
+    "TUR"
+   ],
+   "sea": [
+    "CYP",
+    "EGY",
+    "PSE",
+    "SAU"
+   ]
+  },
+  {
+   "id": "TCD",
+   "name": "Chad",
+   "flag": "td",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1271006.2,
+   "population": 15946876,
+   "label": [
+    18.645,
+    15.143
+   ],
+   "land": [
+    "CAF",
+    "CMR",
+    "LBY",
+    "NER",
+    "NGA",
+    "SDN"
+   ],
+   "sea": []
+  },
+  {
+   "id": "TGO",
+   "name": "Togo",
+   "flag": "tg",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 57139.6,
+   "population": 8082366,
+   "label": [
+    1.058,
+    8.807
+   ],
+   "land": [
+    "BEN",
+    "BFA",
+    "GHA"
+   ],
+   "sea": [
+    "CIV",
+    "NGA"
+   ]
+  },
+  {
+   "id": "THA",
+   "name": "Thailand",
+   "flag": "th",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 515728.3,
+   "population": 69625582,
+   "label": [
+    101.073,
+    15.46
+   ],
+   "land": [
+    "KHM",
+    "LAO",
+    "MMR",
+    "MYS"
+   ],
+   "sea": [
+    "IDN",
+    "IND",
+    "SGP",
+    "VNM"
+   ]
+  },
+  {
+   "id": "TJK",
+   "name": "Tajikistan",
+   "flag": "tj",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 142292.6,
+   "population": 9321018,
+   "label": [
+    72.587,
+    38.2
+   ],
+   "land": [
+    "AFG",
+    "CHN",
+    "KGZ",
+    "UZB"
+   ],
+   "sea": []
+  },
+  {
+   "id": "TKM",
+   "name": "Turkmenistan",
+   "flag": "tm",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 470627.4,
+   "population": 5942089,
+   "label": [
+    58.677,
+    39.855
+   ],
+   "land": [
+    "AFG",
+    "IRN",
+    "KAZ",
+    "UZB"
+   ],
+   "sea": [
+    "ARM",
+    "AZE",
+    "RUS"
+   ]
+  },
+  {
+   "id": "TLS",
+   "name": "Timor-Leste",
+   "flag": "tl",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 15020.7,
+   "population": 1293119,
+   "label": [
+    125.855,
+    -8.804
+   ],
+   "land": [
+    "IDN"
+   ],
+   "sea": [
+    "AUS"
+   ]
+  },
+  {
+   "id": "TON",
+   "name": "Tonga",
+   "flag": "to",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 431.6,
+   "population": 104494,
+   "label": [
+    -175.163,
+    -21.21
+   ],
+   "land": [],
+   "sea": [
+    "FJI",
+    "NZL",
+    "USA",
+    "WSM"
+   ]
+  },
+  {
+   "id": "TTO",
+   "name": "Trinidad and Tobago",
+   "flag": "tt",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 5102.3,
+   "population": 1328019,
+   "label": [
+    -61.259,
+    10.417
+   ],
+   "land": [],
+   "sea": [
+    "BRB",
+    "DMA",
+    "FRA",
+    "GRD",
+    "GUY",
+    "LCA",
+    "SUR",
+    "VCT",
+    "VEN"
+   ]
+  },
+  {
+   "id": "TUN",
+   "name": "Tunisia",
+   "flag": "tn",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 156657.9,
+   "population": 11694719,
+   "label": [
+    9.008,
+    33.687
+   ],
+   "land": [
+    "DZA",
+    "LBY"
+   ],
+   "sea": [
+    "ESP",
+    "FRA",
+    "ITA",
+    "MLT"
+   ]
+  },
+  {
+   "id": "TUR",
+   "name": "Turkey",
+   "flag": "tr",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 779819.6,
+   "population": 83429615,
+   "label": [
+    34.508,
+    39.345
+   ],
+   "land": [
+    "ARM",
+    "AZE",
+    "BGR",
+    "GEO",
+    "GRC",
+    "IRN",
+    "IRQ",
+    "SYR"
+   ],
+   "sea": [
+    "ALB",
+    "CYP",
+    "EGY",
+    "ISR",
+    "ITA",
+    "LBN",
+    "LBY",
+    "MNE",
+    "PSE",
+    "ROU",
+    "RUS",
+    "UKR"
+   ]
+  },
+  {
+   "id": "TUV",
+   "name": "Tuvalu",
+   "flag": "tv",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 10.3,
+   "population": 11646,
+   "label": [
+    179.21,
+    -8.514
+   ],
+   "land": [],
+   "sea": [
+    "FJI",
+    "KIR",
+    "WSM"
+   ]
+  },
+  {
+   "id": "TWN",
+   "name": "Taiwan",
+   "flag": null,
+   "continent": "Asia",
+   "playable": false,
+   "areaKm2": 35998.3,
+   "population": 23568378,
+   "label": [
+    120.868,
+    23.652
+   ],
+   "land": [],
+   "sea": [
+    "CHN",
+    "JPN",
+    "PHL"
+   ]
+  },
+  {
+   "id": "TZA",
+   "name": "Tanzania",
+   "flag": "tz",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 945783.9,
+   "population": 58005463,
+   "label": [
+    34.959,
+    -6.052
+   ],
+   "land": [
+    "BDI",
+    "COD",
+    "KEN",
+    "MOZ",
+    "MWI",
+    "RWA",
+    "UGA",
+    "ZMB"
+   ],
+   "sea": [
+    "COM",
+    "FRA",
+    "SOM"
+   ]
+  },
+  {
+   "id": "UGA",
+   "name": "Uganda",
+   "flag": "ug",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 242554.4,
+   "population": 44269594,
+   "label": [
+    32.949,
+    1.973
+   ],
+   "land": [
+    "COD",
+    "KEN",
+    "RWA",
+    "SSD",
+    "TZA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "UKR",
+   "name": "Ukraine",
+   "flag": "ua",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 597123.6,
+   "population": 46802011,
+   "label": [
+    32.141,
+    49.725
+   ],
+   "land": [
+    "BLR",
+    "HUN",
+    "MDA",
+    "POL",
+    "ROU",
+    "RUS",
+    "SVK"
+   ],
+   "sea": [
+    "BGR",
+    "GEO",
+    "GRC",
+    "TUR"
+   ]
+  },
+  {
+   "id": "URY",
+   "name": "Uruguay",
+   "flag": "uy",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 177564.4,
+   "population": 3461734,
+   "label": [
+    -55.967,
+    -32.961
+   ],
+   "land": [
+    "ARG",
+    "BRA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "USA",
+   "name": "United States",
+   "flag": "us",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 9449646.7,
+   "population": 331819670,
+   "label": [
+    -97.194,
+    39.724
+   ],
+   "land": [
+    "CAN",
+    "MEX"
+   ],
+   "sea": [
+    "ATG",
+    "BHS",
+    "CUB",
+    "DMA",
+    "DOM",
+    "ENG",
+    "FRA",
+    "HTI",
+    "KNA",
+    "LCA",
+    "NLD",
+    "NZL",
+    "RUS",
+    "TON",
+    "VCT",
+    "WSM"
+   ]
+  },
+  {
+   "id": "UZB",
+   "name": "Uzbekistan",
+   "flag": "uz",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 447366,
+   "population": 33580650,
+   "label": [
+    64.005,
+    41.694
+   ],
+   "land": [
+    "AFG",
+    "KAZ",
+    "KGZ",
+    "TJK",
+    "TKM"
+   ],
+   "sea": []
+  },
+  {
+   "id": "VAT",
+   "name": "Vatican City",
+   "flag": "va",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 0.7,
+   "population": 825,
+   "label": [
+    12.453,
+    41.903
+   ],
+   "land": [
+    "ITA"
+   ],
+   "sea": []
+  },
+  {
+   "id": "VCT",
+   "name": "Saint Vincent and the Grenadines",
+   "flag": "vc",
+   "continent": "North America",
+   "playable": true,
+   "areaKm2": 311.1,
+   "population": 110589,
+   "label": [
+    -61.336,
+    13.088
+   ],
+   "land": [],
+   "sea": [
+    "ATG",
+    "BRB",
+    "DMA",
+    "FRA",
+    "GRD",
+    "GUY",
+    "KNA",
+    "LCA",
+    "TTO",
+    "USA",
+    "VEN"
+   ]
+  },
+  {
+   "id": "VEN",
+   "name": "Venezuela",
+   "flag": "ve",
+   "continent": "South America",
+   "playable": true,
+   "areaKm2": 914321,
+   "population": 28515829,
+   "label": [
+    -64.599,
+    7.182
+   ],
+   "land": [
+    "BRA",
+    "COL",
+    "GUY"
+   ],
+   "sea": [
+    "BRB",
+    "DMA",
+    "DOM",
+    "FRA",
+    "GRD",
+    "LCA",
+    "NLD",
+    "PAN",
+    "SUR",
+    "TTO",
+    "VCT"
+   ]
+  },
+  {
+   "id": "VNM",
+   "name": "Vietnam",
+   "flag": "vn",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 328938,
+   "population": 96462106,
+   "label": [
+    105.387,
+    21.715
+   ],
+   "land": [
+    "CHN",
+    "KHM",
+    "LAO"
+   ],
+   "sea": [
+    "IDN",
+    "MMR",
+    "MYS",
+    "THA"
+   ]
+  },
+  {
+   "id": "VUT",
+   "name": "Vanuatu",
+   "flag": "vu",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 11292.2,
+   "population": 299882,
+   "label": [
+    166.909,
+    -15.372
+   ],
+   "land": [],
+   "sea": [
+    "FJI",
+    "FRA",
+    "SLB"
+   ]
+  },
+  {
+   "id": "WLS",
+   "name": "Wales",
+   "flag": "gb-wls",
+   "continent": "Europe",
+   "playable": true,
+   "areaKm2": 20508.9,
+   "population": 3153000,
+   "label": [
+    -3.644,
+    52.136
+   ],
+   "land": [
+    "ENG"
+   ],
+   "sea": [
+    "BEL",
+    "FRA",
+    "IRL",
+    "NIR",
+    "NLD",
+    "SCT"
+   ]
+  },
+  {
+   "id": "WSM",
+   "name": "Samoa",
+   "flag": "ws",
+   "continent": "Oceania",
+   "playable": true,
+   "areaKm2": 2701.7,
+   "population": 197097,
+   "label": [
+    -172.438,
+    -13.639
+   ],
+   "land": [],
+   "sea": [
+    "FJI",
+    "NZL",
+    "TON",
+    "TUV",
+    "USA"
+   ]
+  },
+  {
+   "id": "XKX",
+   "name": "Kosovo",
+   "flag": null,
+   "continent": "Europe",
+   "playable": false,
+   "areaKm2": 10911.5,
+   "population": 1794248,
+   "label": [
+    20.861,
+    42.594
+   ],
+   "land": [
+    "ALB",
+    "MKD",
+    "MNE",
+    "SRB"
+   ],
+   "sea": []
+  },
+  {
+   "id": "YEM",
+   "name": "Yemen",
+   "flag": "ye",
+   "continent": "Asia",
+   "playable": true,
+   "areaKm2": 454134.9,
+   "population": 29161922,
+   "label": [
+    45.874,
+    15.328
+   ],
+   "land": [
+    "OMN",
+    "SAU"
+   ],
+   "sea": [
+    "DJI",
+    "ERI",
+    "SDN",
+    "SOM"
+   ]
+  },
+  {
+   "id": "ZAF",
+   "name": "South Africa",
+   "flag": "za",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 1221679.1,
+   "population": 58558270,
+   "label": [
+    23.666,
+    -29.709
+   ],
+   "land": [
+    "BWA",
+    "LSO",
+    "MOZ",
+    "NAM",
+    "SWZ",
+    "ZWE"
+   ],
+   "sea": []
+  },
+  {
+   "id": "ZMB",
+   "name": "Zambia",
+   "flag": "zm",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 755593.6,
+   "population": 17861030,
+   "label": [
+    26.395,
+    -14.661
+   ],
+   "land": [
+    "AGO",
+    "COD",
+    "MOZ",
+    "MWI",
+    "NAM",
+    "TZA",
+    "ZWE"
+   ],
+   "sea": []
+  },
+  {
+   "id": "ZWE",
+   "name": "Zimbabwe",
+   "flag": "zw",
+   "continent": "Africa",
+   "playable": true,
+   "areaKm2": 390182.8,
+   "population": 14645468,
+   "label": [
+    29.925,
+    -18.912
+   ],
+   "land": [
+    "BWA",
+    "MOZ",
+    "ZAF",
+    "ZMB"
+   ],
+   "sea": []
+  }
+ ]
+}
