@@ -8,9 +8,10 @@ const BUTTON_ZOOM = 1.7;
 export interface MapInputHandlers {
   tap(x: number, y: number): void;
   attack(): void;
-  recruit(): void;
+  /** Buy from the shop: 0 infantry, 1 tank, 2 warship, 3 jet. */
+  buy(index: number): void;
   form(): void;
-  strength(index: number): void;
+  cycleStrength(): void;
   fit(): void;
   findMe(): void;
   escape(): void;
@@ -220,14 +221,15 @@ export class MapInput {
       case "e":
         if (!e.repeat) this.handlers.form();
         break;
-      case "r":
-        // Holding R repeats through the keyboard's own auto-repeat.
-        this.handlers.recruit();
-        break;
       case "1":
       case "2":
       case "3":
-        this.handlers.strength(Number(key) - 1);
+      case "4":
+        // Holding a number keeps buying through the keyboard's own auto-repeat.
+        this.handlers.buy(Number(key) - 1);
+        break;
+      case "q":
+        if (!e.repeat) this.handlers.cycleStrength();
         break;
       case " ":
       case "enter":

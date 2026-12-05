@@ -1,8 +1,9 @@
 import { geoEqualEarth, type GeoProjection } from "d3-geo";
 import { meshArcs } from "topojson-client";
 import type { GeometryCollection, GeometryObject, Topology } from "topojson-specification";
-import { armySeconds } from "../game/balance.ts";
-import { NEUTRAL, type GameState, type Point, type Route, type Routing } from "../game/game.ts";
+import { AIR_SPEED_FACTOR, armySeconds } from "../game/balance.ts";
+import { NEUTRAL, launchSources, type GameState, type Point, type Route, type Routing } from "../game/game.ts";
+import type { AttackMode } from "../game/units.ts";
 import type { World } from "../game/world.ts";
 
 /** Projected map width in world units; everything on the map lives in this space. */
@@ -361,15 +362,15 @@ export function createRouting(model: MapModel): Routing {
   };
 
   return {
-    route(state: GameState, empire: number, target: number): Route | null {
+    route(state: GameState, empire: number, target: number, mode: AttackMode): Route | null {
       let best: (Crossing & { source: number }) | null = null;
-      for (const source of state.world.territories[target]!.links) {
+      for (const source of launchSources(state.world, target, mode)) {
         if (state.owner[source] !== empire || state.owner[source] === NEUTRAL) continue;
         const c = crossing(source, target);
         if (!best || c.distance < best.distance) best = { ...c, source };
       }
       if (!best) return null;
-      return { source: best.source, from: best.from, to: best.to, seconds: armySeconds(best.distance) };
+      return { source: best.source, from: best.from, to: best.to, seconds: armySeconds(best.distance, mode === "air" ? AIR_SPEED_FACTOR : 1) };
     },
   };
 }

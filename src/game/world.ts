@@ -30,14 +30,19 @@ export interface TerritoryData {
   population: number;
   /** Label anchor, [longitude, latitude]. */
   label: number[];
+  /** No sea coast: warships can't attack it or sail from it. */
+  landlocked: boolean;
   land: string[];
   sea: string[];
+  /** Within jet range but not a land or sea neighbour. */
+  air: string[];
   /** Capital first, then by population. Every playable territory has at least its capital. */
   cities: CityData[];
 }
 
 export interface TerritoriesFile {
   seaRangeKm: number;
+  airRangeKm: number;
   territories: TerritoryData[];
 }
 
@@ -57,9 +62,14 @@ export interface Territory {
   cities: readonly City[];
   /** Maximum local garrison. */
   garrisonCap: number;
-  /** Indices of territories reachable from here (land borders and short sea hops). */
+  /** No sea coast: warships can't attack it or sail from it, nor guard it. */
+  landlocked: boolean;
+  /** Land and sea neighbours. */
   links: readonly number[];
   landLinks: readonly number[];
+  seaLinks: readonly number[];
+  /** Further lands only jets reach (within air range, not a land or sea neighbour). */
+  airLinks: readonly number[];
 }
 
 export interface World {
@@ -87,6 +97,7 @@ export function createWorld(data: readonly TerritoryData[]): World {
     if (lon === undefined || lat === undefined) throw new Error(`Bad label for ${t.id}`);
     const weight = weightOf(t.areaKm2, t.population);
     const landLinks = t.land.map(indexOf);
+    const seaLinks = t.sea.map(indexOf);
     return {
       index,
       id: t.id,
@@ -100,8 +111,11 @@ export function createWorld(data: readonly TerritoryData[]): World {
       weight,
       cities: t.cities.map((c) => ({ name: c.name, lonLat: [c.lon, c.lat], isCapital: c.isCapital })),
       garrisonCap: garrisonCapOf(weight, t.areaKm2),
+      landlocked: t.landlocked,
       landLinks,
-      links: [...landLinks, ...t.sea.map(indexOf)],
+      seaLinks,
+      airLinks: t.air.map(indexOf),
+      links: [...landLinks, ...seaLinks],
     };
   });
   return {

@@ -38,7 +38,9 @@ describe("save and continue", () => {
     advance(original, 60);
     advance(restored!, 60);
     expect(Array.from(restored!.owner)).toEqual(Array.from(original.owner));
-    expect(restored!.empires[indexOf("WLS")]!.troops).toBeCloseTo(original.empires[indexOf("WLS")]!.troops, 6);
+    const wales = indexOf("WLS");
+    expect(restored!.empires[wales]!.army).toEqual(original.empires[wales]!.army);
+    expect(restored!.empires[wales]!.gold).toBeCloseTo(original.empires[wales]!.gold, 6);
     expect(restored!.time).toBeCloseTo(original.time, 6);
   });
 
@@ -47,6 +49,13 @@ describe("save and continue", () => {
     const finished = midGame();
     finished.status = { kind: "won" };
     expect(serializeGame(finished, 0)).toBeNull();
+  });
+
+  it("ignores saves from before the unit economy", () => {
+    expect(SAVE_VERSION).toBe(3);
+    const good = throughJson(serializeGame(midGame(), 1));
+    if (typeof good !== "object" || good === null) throw new Error("bad fixture");
+    expect(parseSave({ ...good, version: 2 }, world)).toBeNull();
   });
 
   it("ignores saves it cannot read", () => {

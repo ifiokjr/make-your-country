@@ -7,12 +7,13 @@ import { Sound, type Cue } from "./audio/sound.ts";
 import territoriesFile from "./data/territories.json";
 import topologyUrl from "./data/world.topo.json?url";
 import { thinkAi } from "./game/ai.ts";
-import { FORMED_INCOME_BONUS, STRENGTHS } from "./game/balance.ts";
+import { FORMED_INCOME_BONUS } from "./game/balance.ts";
 import { HISTORIC_EMPIRES, coreProgress, empireName, flagKeyOf, formEmpire, formableEmpires, formedBy, historicById, historicFlagKey, type HistoricEmpire } from "./game/empires.ts";
-import { NEUTRAL, createGame, landShare, reachableTargets, recruit, sendArmy, tick, type GameEvent, type GameState, type Routing } from "./game/game.ts";
+import { NEUTRAL, buyUnit, createGame, landShare, reachableTargets, sendArmy, tick, type GameEvent, type GameState, type Routing } from "./game/game.ts";
 import { parseSave, restoreGame, serializeGame } from "./game/save.ts";
-import { cycleByDistance, cycleStrength, pickBoxInDirection, pickInDirection, type Candidate, type PadFrame, type Vector } from "./input/gamepad.ts";
+import { cycleByDistance, cycleStrength, cycleUnit, pickBoxInDirection, pickInDirection, stepStrength, type Candidate, type PadFrame, type Vector } from "./input/gamepad.ts";
 import { GamepadInput } from "./input/gamepad-controller.ts";
+import { UNIT_KINDS, formatCount, leadUnit, type UnitKind } from "./game/units.ts";
 import { createWorld, type TerritoriesFile, type World } from "./game/world.ts";
 import { createMapModel, createRouting, isTopology, type Bounds, type MapModel } from "./map/model.ts";
 import { Camera } from "./render/camera.ts";
@@ -21,7 +22,7 @@ import { FINALE_SECONDS, MapRenderer, type Finale } from "./render/renderer.ts";
 import { Coach } from "./ui/coach.ts";
 import { byId, show } from "./ui/dom.ts";
 import { bindHoldRepeat } from "./ui/hold.ts";
-import { Hud, citiesLabel, formatShare, formatTroops, titleInSentence, titleOf } from "./ui/hud.ts";
+import { Hud, citiesLabel, formatShare, titleInSentence, titleOf } from "./ui/hud.ts";
 import { MapInput } from "./ui/input.ts";
 import { Picker } from "./ui/picker.ts";
 import { StorageKeys, readStored, removeStored, writeStored } from "./ui/storage.ts";
@@ -42,6 +43,9 @@ const END_DELAY_SECONDS = 1.4;
 const PAD_PAN_SPEED = 720;
 /** Trigger zoom rate: log-zoom units per second at full travel. */
 const PAD_ZOOM_RATE = 2.4;
+
+const BUY_CUES: Record<UnitKind, Cue> = { infantry: "buy-infantry", tank: "buy-tank", ship: "buy-ship", jet: "buy-jet" };
+const LAUNCH_CUES: Record<UnitKind, Cue> = { infantry: "launch-infantry", tank: "launch-tank", ship: "launch-ship", jet: "launch-jet" };
 
 function expand(bounds: Bounds, factor: number, minSpan: number): Bounds {
   const cx = (bounds.minX + bounds.maxX) / 2;
@@ -103,13 +107,19 @@ class App {
     this.renderer = new MapRenderer(this.canvas, model, world, flags);
     this.routing = createRouting(model);
     this.game = this.newAttractGame();
-    this.hud = new Hud((strength) => this.hud.setStrength(strength));
+    this.hud = new Hud(
+      (strength) => this.hud.setStrength(strength),
+      (button, kind) => bindHoldRepeat(button, () => this.buy(kind)),
+    );
     this.input = new MapInput(this.canvas, this.camera, {
       tap: (x, y) => this.tap(x, y),
       attack: () => this.attack(),
-      recruit: () => this.recruit(),
+      buy: (i) => {
+        const kind = UNIT_KINDS[i];
+        if (kind) this.buy(kind);
+      },
+      cycleStrength: () => this.hud.setStrength(cycleStrength(this.hud.strength)),
       form: () => this.formEmpire(),
-      strength: (i) => this.hud.setStrength(STRENGTHS[i] ?? 0.5),
       fit: () => this.fitWorld(),
       findMe: () => this.findMe(),
       escape: () => this.escape(),
@@ -166,7 +176,6 @@ class App {
     });
     this.renderMute();
     byId("attack", HTMLButtonElement).addEventListener("click", () => this.attack());
-    bindHoldRepeat(byId("recruit", HTMLButtonElement), () => this.recruit());
     byId("form", HTMLButtonElement).addEventListener("click", () => this.formEmpire());
     byId("target-close", HTMLButtonElement).addEventListener("click", () => this.select(null));
     byId("zoom-in", HTMLButtonElement).addEventListener("click", () => this.input.zoomButton(1));
@@ -382,18 +391,19 @@ class App {
     const army = sendArmy(this.game, player, this.selected, this.hud.strength);
     if (army) {
       this.hud.firedAnimation();
-      this.sound.play("send");
+      this.sound.play(LAUNCH_CUES[leadUnit(army.units)]);
     }
     this.hud.update(this.game, this.selected);
   }
 
-  /** Spend coins on one batch of troops. */
-  private recruit(): void {
+  /** One press of a shop button: a tank, warship or jet, or a batch of infantry. */
+  private buy(kind: UnitKind): void {
     const player = this.game.player;
     if (this.screen !== "playing" || player === null) return;
-    if (recruit(this.game, player)) {
-      this.hud.recruitedAnimation();
-      this.sound.play("recruit");
+    this.hud.selectUnit(kind);
+    if (buyUnit(this.game, player, kind) > 0) {
+      this.hud.boughtAnimation(kind);
+      this.sound.play(BUY_CUES[kind]);
     }
     this.hud.update(this.game, this.selected);
   }
@@ -529,6 +539,18 @@ class App {
           this.hud.announce(`Your attack on ${territory.name} was repelled`, "bad");
         } else if (event.defender === state.player) {
           this.renderer.effects.float("Held!", event.at, "#ffe2a3", this.time, 14);
+        }
+      } else if (event.type === "shattered" && inGame) {
+        const territory = this.world.territories[event.territory]!;
+        this.renderer.effects.burst(event.at, ["#ffd48a", "#ff8a6b", "#ffffff"], 16, 120);
+        if (event.attacker === state.player) {
+          this.renderer.effects.float("Shattered!", event.at, "#ffd48a", this.time, 15);
+          this.hud.announce(`Your strike shattered ${territory.name}'s defence. Send infantry or tanks to take it`, "good");
+          this.cue("shatter");
+        } else if (event.defender === state.player) {
+          this.renderer.effects.float("Bombed!", event.at, "#ffb3a6", this.time, 14);
+          this.hud.announce(`${territory.name}'s garrison was wiped out by an air or sea strike`, "bad");
+          this.cue("shatter");
         }
       } else if (event.type === "formed") {
         this.renderer.invalidate();
@@ -677,13 +699,24 @@ class App {
     }
     if (pressed.has("b")) this.select(null);
     if (pressed.has("x")) this.hud.setStrength(cycleStrength(this.hud.strength));
-    if (pad.repeated.has("y")) this.recruit();
+    if (pad.repeated.has("y")) this.buy(this.hud.selectedUnit);
+    // D-pad: up/down picks the unit Y buys, left/right the share of the army to send.
+    if (pad.repeated.has("up")) this.pickUnit(-1);
+    if (pad.repeated.has("down")) this.pickUnit(1);
+    if (pad.repeated.has("left")) this.hud.setStrength(stepStrength(this.hud.strength, -1));
+    if (pad.repeated.has("right")) this.hud.setStrength(stepStrength(this.hud.strength, 1));
     if (pressed.has("rs")) this.findMe();
     if (pressed.has("ls")) this.formEmpire();
     if (pressed.has("lb")) this.cycleTarget(-1);
     if (pressed.has("rb")) this.cycleTarget(1);
     if (pressed.has("view")) this.fitWorld();
     if (pressed.has("menu")) this.setScreen("paused");
+  }
+
+  private pickUnit(step: 1 | -1): void {
+    this.hud.selectUnit(cycleUnit(this.hud.selectedUnit, step));
+    this.hud.update(this.game, this.selected);
+    this.sound.play("tick");
   }
 
   /** Reachable targets as direction-pickable points (their label anchors). */
@@ -829,7 +862,7 @@ class App {
       ["Peak share", formatShare(empire.stats.peakShare)],
       ["Battles won", String(empire.stats.battlesWon)],
       ["Repelled", String(empire.stats.battlesLost)],
-      ["Troops sent", formatTroops(empire.stats.troopsSent)],
+      ["Units sent", formatCount(empire.stats.unitsSent)],
     ];
     byId("end-stats", HTMLElement).replaceChildren(
       ...stats.map(([label, value]) => {

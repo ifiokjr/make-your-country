@@ -1,19 +1,20 @@
 import { NEUTRAL, refreshEmpire, type AiPersonality, type Army, type Empire, type EmpireStats, type GameState, type Point, type Routing } from "./game.ts";
 import { historicById } from "./empires.ts";
 import { createRng } from "./rng.ts";
+import { UNIT_KINDS, type AttackMode, type Units } from "./units.ts";
 import type { World } from "./world.ts";
 
 /**
  * Saved-game format. Bump `SAVE_VERSION` whenever the shape or meaning changes;
  * older saves are then ignored rather than misread.
  */
-export const SAVE_VERSION = 2;
+export const SAVE_VERSION = 3;
 
 interface SavedEmpire {
   alive: boolean;
   eliminatedBy: number | null;
-  troops: number;
-  money: number;
+  army: Units;
+  gold: number;
   territories: number[];
   formed: string[];
   ai: AiPersonality | null;
@@ -24,7 +25,8 @@ interface SavedArmy {
   id: number;
   empire: number;
   target: number;
-  troops: number;
+  mode: AttackMode;
+  units: Units;
   elapsed: number;
   source: number;
   from: [number, number];
@@ -76,8 +78,8 @@ export function serializeGame(state: GameState, savedAt: number): SaveData | nul
         ? {
             alive: e.alive,
             eliminatedBy: e.eliminatedBy,
-            troops: e.troops,
-            money: e.money,
+            army: { ...e.army },
+            gold: e.gold,
             territories: [...e.territories],
             formed: [...e.formed],
             ai: e.ai ? { ...e.ai } : null,
@@ -89,7 +91,8 @@ export function serializeGame(state: GameState, savedAt: number): SaveData | nul
       id: a.id,
       empire: a.empire,
       target: a.target,
-      troops: a.troops,
+      mode: a.mode,
+      units: { ...a.units },
       elapsed: a.elapsed,
       source: a.route.source,
       from: [a.route.from[0], a.route.from[1]],
@@ -119,7 +122,7 @@ function isPoint(value: unknown): value is [number, number] {
   return Array.isArray(value) && value.length === 2 && value.every(isFiniteNumber);
 }
 
-const STAT_KEYS = ["captured", "lost", "battlesWon", "battlesLost", "troopsSent", "peakShare"] as const;
+const STAT_KEYS = ["captured", "lost", "battlesWon", "battlesLost", "unitsSent", "peakShare"] as const;
 
 function parseStats(value: unknown): EmpireStats | null {
   if (!isRecord(value)) return null;
@@ -129,15 +132,31 @@ function parseStats(value: unknown): EmpireStats | null {
     if (!isFiniteNumber(n)) return null;
     stats[key] = n;
   }
-  const { captured, lost, battlesWon, battlesLost, troopsSent, peakShare } = stats;
-  if (captured === undefined || lost === undefined || battlesWon === undefined || battlesLost === undefined || troopsSent === undefined || peakShare === undefined) return null;
-  return { captured, lost, battlesWon, battlesLost, troopsSent, peakShare };
+  const { captured, lost, battlesWon, battlesLost, unitsSent, peakShare } = stats;
+  if (captured === undefined || lost === undefined || battlesWon === undefined || battlesLost === undefined || unitsSent === undefined || peakShare === undefined) return null;
+  return { captured, lost, battlesWon, battlesLost, unitsSent, peakShare };
+}
+
+function parseUnits(value: unknown): Units | null {
+  if (!isRecord(value)) return null;
+  const units: Units = { infantry: 0, tank: 0, ship: 0, jet: 0 };
+  for (const kind of UNIT_KINDS) {
+    const n = value[kind];
+    if (!isFiniteNumber(n) || n < 0) return null;
+    units[kind] = n;
+  }
+  return units;
+}
+
+function isAttackMode(value: unknown): value is AttackMode {
+  return value === "land" || value === "sea" || value === "air";
 }
 
 function parseEmpire(value: unknown, count: number): SavedEmpire | null {
   if (!isRecord(value)) return null;
-  const { alive, eliminatedBy, troops, money, territories, formed, ai } = value;
-  if (typeof alive !== "boolean" || !isFiniteNumber(troops) || troops < 0 || !isFiniteNumber(money) || money < 0) return null;
+  const { alive, eliminatedBy, gold, territories, formed, ai } = value;
+  const army = parseUnits(value.army);
+  if (typeof alive !== "boolean" || !army || !isFiniteNumber(gold) || gold < 0) return null;
   if (eliminatedBy !== null && !isIndex(eliminatedBy, count) && eliminatedBy !== NEUTRAL) return null;
   if (!Array.isArray(territories) || !territories.every((t) => isIndex(t, count))) return null;
   if (!Array.isArray(formed) || !formed.every((id): id is string => typeof id === "string" && historicById.has(id))) return null;
@@ -148,16 +167,17 @@ function parseEmpire(value: unknown, count: number): SavedEmpire | null {
   }
   const stats = parseStats(value.stats);
   if (!stats) return null;
-  return { alive, eliminatedBy, troops, money, territories, formed, ai: personality, stats };
+  return { alive, eliminatedBy, army, gold, territories, formed, ai: personality, stats };
 }
 
 function parseArmy(value: unknown, count: number): SavedArmy | null {
   if (!isRecord(value)) return null;
-  const { id, empire, target, troops, elapsed, source, from, to, seconds } = value;
+  const { id, empire, target, mode, elapsed, source, from, to, seconds } = value;
+  const units = parseUnits(value.units);
   if (!Number.isInteger(id) || typeof id !== "number") return null;
   if (!isIndex(empire, count) || !isIndex(target, count) || !isIndex(source, count)) return null;
-  if (!isFiniteNumber(troops) || !isFiniteNumber(elapsed) || !isFiniteNumber(seconds) || !isPoint(from) || !isPoint(to)) return null;
-  return { id, empire, target, troops, elapsed, source, from, to, seconds };
+  if (!units || !isAttackMode(mode) || !isFiniteNumber(elapsed) || !isFiniteNumber(seconds) || !isPoint(from) || !isPoint(to)) return null;
+  return { id, empire, target, mode, units, elapsed, source, from, to, seconds };
 }
 
 /** Validate a parsed JSON value as a save for `world`; anything unreadable yields `null`. */
@@ -213,15 +233,15 @@ export function restoreGame(data: SaveData, world: World, routing: Routing): Gam
       isPlayer: index === data.player,
       alive: saved.alive,
       eliminatedBy: saved.eliminatedBy,
-      troops: saved.troops,
-      money: saved.money,
+      army: { ...saved.army },
+      gold: saved.gold,
       territories: [...saved.territories],
       countries: 0,
       cities: 0,
       formed: [...saved.formed],
       income: 0,
-      troopCap: 0,
-      moneyCap: 0,
+      armyCap: 0,
+      goldCap: 0,
       defenseWeight: 0,
       areaKm2: 0,
       ai: index === data.player ? null : saved.ai,
@@ -242,7 +262,7 @@ export function restoreGame(data: SaveData, world: World, routing: Routing): Gam
   const armies: Army[] = data.armies.map((a) => {
     const from: Point = [a.from[0], a.from[1]];
     const to: Point = [a.to[0], a.to[1]];
-    return { id: a.id, empire: a.empire, target: a.target, troops: a.troops, elapsed: a.elapsed, route: { source: a.source, from, to, seconds: a.seconds } };
+    return { id: a.id, empire: a.empire, target: a.target, mode: a.mode, units: { ...a.units }, elapsed: a.elapsed, route: { source: a.source, from, to, seconds: a.seconds } };
   });
   const state: GameState = {
     world,

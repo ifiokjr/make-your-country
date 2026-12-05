@@ -1,21 +1,38 @@
 import {
   AI_GRACE_SECONDS,
+  AI_START_INFANTRY,
   CAPTURE_GARRISON_SHARE,
   FORMED_INCOME_BONUS,
   GARRISON_REFILL_SECONDS,
+  INFANTRY_BATCH,
   MORALE_DECAY_PER_SECOND,
   MORALE_GARRISON_FLOOR,
   MORALE_LEADER_SHARE,
-  PLAYER_START_MONEY,
+  PLAYER_START_GOLD,
+  PLAYER_START_INFANTRY,
   POOL_DEFENSE_SHARE,
-  RECRUIT_COST,
-  RECRUIT_TROOPS,
+  UNIT_COST,
+  armyCapOf,
   incomeOf,
-  moneyCapOf,
-  poolCapOf,
 } from "./balance.ts";
-import { resolveBattle } from "./combat.ts";
+import { resolveAttack } from "./combat.ts";
 import { createRng, type Rng } from "./rng.ts";
+import {
+  UNIT_KINDS,
+  addUnits,
+  attackPower,
+  defencePower,
+  noUnits,
+  orderFor,
+  scaleUnits,
+  subtractUnits,
+  totalUnits,
+  unitsValue,
+  type AttackMode,
+  type OrderProblem,
+  type UnitKind,
+  type Units,
+} from "./units.ts";
 import type { World } from "./world.ts";
 
 /** Owner value for land no empire holds (Taiwan, Kosovo, Western Sahara…). */
@@ -33,7 +50,8 @@ export interface Route {
 
 /** Geometry-aware path finding is injected so game rules stay free of map rendering. */
 export interface Routing {
-  route(state: GameState, empire: number, target: number): Route | null;
+  /** The best launch point for an attack on `target` by `mode` (see `launchSources`). */
+  route(state: GameState, empire: number, target: number, mode: AttackMode): Route | null;
 }
 
 export interface AiPersonality {
@@ -48,7 +66,8 @@ export interface EmpireStats {
   lost: number;
   battlesWon: number;
   battlesLost: number;
-  troopsSent: number;
+  /** Units sent into battle, of every type. */
+  unitsSent: number;
   peakShare: number;
 }
 
@@ -59,10 +78,10 @@ export interface Empire {
   alive: boolean;
   /** Empire that took the last territory, once eliminated. */
   eliminatedBy: number | null;
-  /** Troops ready to march or defend. They only grow by recruiting (and battle refunds). */
-  troops: number;
-  /** Coins in the treasury. */
-  money: number;
+  /** Units at home, ready to attack or defend. They only grow by buying (and survivors coming home). */
+  army: Units;
+  /** Gold in the treasury. */
+  gold: number;
   territories: number[];
   /** How many of `territories` are playable countries (the win condition counts these). */
   countries: number;
@@ -70,12 +89,12 @@ export interface Empire {
   cities: number;
   /** Ids of historical empires this empire has formed, oldest first; the last one names it. */
   formed: string[];
-  /** Coins per second: `MONEY_PER_CITY` × cities, plus `FORMED_INCOME_BONUS` per formed empire. */
+  /** Gold per second: `GOLD_PER_CITY` × cities, plus `FORMED_INCOME_BONUS` per formed empire. */
   income: number;
-  /** Recruit stops at this many troops. */
-  troopCap: number;
-  /** The treasury stops filling at this many coins. */
-  moneyCap: number;
+  /** The shop stops when the army at home is worth this much gold. */
+  armyCap: number;
+  /** The treasury stops filling here: the price of one full army. */
+  goldCap: number;
   /** Sum of (weight + 1) over owned territories, used to split pool reinforcements. */
   defenseWeight: number;
   areaKm2: number;
@@ -87,7 +106,8 @@ export interface Army {
   id: number;
   empire: number;
   target: number;
-  troops: number;
+  mode: AttackMode;
+  units: Units;
   route: Route;
   elapsed: number;
 }
@@ -96,6 +116,8 @@ export type GameEvent =
   | { type: "launch"; army: Army }
   | { type: "capture"; territory: number; from: number; to: number; at: Point }
   | { type: "repelled"; territory: number; attacker: number; defender: number; at: Point }
+  /** Ships or jets beat the defence but brought no ground troops: the garrison is gone, the land isn't taken. */
+  | { type: "shattered"; territory: number; attacker: number; defender: number; at: Point }
   | { type: "eliminated"; empire: number; by: number }
   | { type: "formed"; empire: number; historic: string };
 
@@ -128,7 +150,7 @@ export interface GameOptions {
 }
 
 function emptyStats(): EmpireStats {
-  return { captured: 0, lost: 0, battlesWon: 0, battlesLost: 0, troopsSent: 0, peakShare: 0 };
+  return { captured: 0, lost: 0, battlesWon: 0, battlesLost: 0, unitsSent: 0, peakShare: 0 };
 }
 
 export function createGame({ world, routing, player, seed }: GameOptions): GameState {
@@ -150,15 +172,15 @@ export function createGame({ world, routing, player, seed }: GameOptions): GameS
       isPlayer,
       alive: true,
       eliminatedBy: null,
-      troops: isPlayer ? 25 : rng.range(0, 20),
-      money: isPlayer ? PLAYER_START_MONEY : 0,
+      army: { ...noUnits(), infantry: Math.round(isPlayer ? PLAYER_START_INFANTRY : rng.range(0, AI_START_INFANTRY)) },
+      gold: isPlayer ? PLAYER_START_GOLD : 0,
       territories: [t.index],
       countries: 0,
       cities: 0,
       formed: [],
       income: 0,
-      troopCap: 0,
-      moneyCap: 0,
+      armyCap: 0,
+      goldCap: 0,
       defenseWeight: 0,
       areaKm2: 0,
       ai: isPlayer ? null : { aggression, cooldown: rng.range(2, 9) },
@@ -201,8 +223,8 @@ export function refreshEmpire(state: GameState, empire: Empire): void {
   empire.income = incomeOf(cities) * incomeMultiplier(empire);
   empire.defenseWeight = defenseWeight;
   empire.areaKm2 = area;
-  empire.troopCap = poolCapOf(empire.income, empire.isPlayer);
-  empire.moneyCap = moneyCapOf(empire.troopCap);
+  empire.armyCap = armyCapOf(empire.income, empire.isPlayer);
+  empire.goldCap = empire.armyCap;
   empire.stats.peakShare = Math.max(empire.stats.peakShare, area / state.world.totalAreaKm2);
 }
 
@@ -211,30 +233,36 @@ export function incomeMultiplier(empire: Empire): number {
   return 1 + FORMED_INCOME_BONUS * empire.formed.length;
 }
 
-export type RecruitBlock = "dead" | "broke" | "full";
+export type BuyBlock = "dead" | "broke" | "full";
 
-/** Why `empire` can't recruit right now, or `null` if it can. */
-export function recruitBlock(state: GameState, empire: Empire): RecruitBlock | null {
+/** How many of `kind` one press of its shop button buys: infantry come by the hundred. */
+export function batchOf(kind: UnitKind): number {
+  return kind === "infantry" ? INFANTRY_BATCH : 1;
+}
+
+/** Why `empire` can't buy even one `kind` right now, or `null` if it can. */
+export function buyBlock(state: GameState, empire: Empire, kind: UnitKind): BuyBlock | null {
   if (!empire.alive || state.status.kind !== "playing") return "dead";
-  if (empire.troops + RECRUIT_TROOPS > empire.troopCap) return "full";
-  if (empire.money < RECRUIT_COST) return "broke";
+  if (unitsValue(empire.army) + UNIT_COST[kind] > empire.armyCap) return "full";
+  if (empire.gold < UNIT_COST[kind]) return "broke";
   return null;
 }
 
-/** Buy one batch of `RECRUIT_TROOPS` for `RECRUIT_COST` coins. Returns whether it was bought. */
-export function recruit(state: GameState, empire: number): boolean {
+/** Buy up to `count` of `kind`, as many as gold and the army cap allow. Returns how many were bought. */
+export function buyUnits(state: GameState, empire: number, kind: UnitKind, count: number): number {
   const e = state.empires[empire];
-  if (!e || recruitBlock(state, e) !== null) return false;
-  e.money -= RECRUIT_COST;
-  e.troops += RECRUIT_TROOPS;
-  return true;
+  if (!e || buyBlock(state, e, kind) !== null) return 0;
+  const price = UNIT_COST[kind];
+  const room = Math.floor((e.armyCap - unitsValue(e.army)) / price);
+  const bought = Math.max(0, Math.min(Math.floor(count), Math.floor(e.gold / price), room));
+  e.gold -= bought * price;
+  e.army[kind] += bought;
+  return bought;
 }
 
-/** Recruit as many batches as money and the army cap allow. Returns how many were bought. */
-export function recruitAll(state: GameState, empire: number): number {
-  let bought = 0;
-  while (recruit(state, empire)) bought += 1;
-  return bought;
+/** One press of a shop button: one tank, warship or jet, or up to `INFANTRY_BATCH` infantry. */
+export function buyUnit(state: GameState, empire: number, kind: UnitKind): number {
+  return buyUnits(state, empire, kind, batchOf(kind));
 }
 
 export function landShare(state: GameState, empire: number): number {
@@ -242,55 +270,110 @@ export function landShare(state: GameState, empire: number): number {
   return e ? e.areaKm2 / state.world.totalAreaKm2 : 0;
 }
 
-/** Reinforcements the owner's pool sends to defend `territory`. */
+/** Reinforcements the owner's banked army sends to defend `territory`. */
 export function reinforcementsFor(state: GameState, territory: number): number {
   const ownerIndex = state.owner[territory]!;
   if (ownerIndex === NEUTRAL) return 0;
   const empire = state.empires[ownerIndex];
   if (!empire || empire.defenseWeight === 0) return 0;
   const t = state.world.territories[territory]!;
-  return POOL_DEFENSE_SHARE * empire.troops * ((t.weight + 1) / empire.defenseWeight);
+  return POOL_DEFENSE_SHARE * defencePower(empire.army, !t.landlocked) * ((t.weight + 1) / empire.defenseWeight);
 }
 
 export function defenseOf(state: GameState, territory: number): number {
   return state.garrison[territory]! + reinforcementsFor(state, territory);
 }
 
-/** Can `empire` launch an attack on `target` (it borders or is within sea range of the empire)? */
-export function canReach(state: GameState, empire: number, target: number): boolean {
-  if (state.owner[target] === empire) return false;
-  return state.world.territories[target]!.links.some((n) => state.owner[n] === empire);
+/**
+ * How `empire` could reach `target` at all, best first: over a land border it holds,
+ * across the sea (both coasts, neither landlocked), or within jet range. `null` when
+ * it's yours or out of every range. Air needs jets to use; see `attackModeFor`.
+ */
+export function reachOf(state: GameState, empire: number, target: number): AttackMode | null {
+  if (state.owner[target] === empire) return null;
+  const owns = (n: number): boolean => state.owner[n] === empire;
+  for (const mode of ["land", "sea", "air"] as const) if (launchSources(state.world, target, mode).some(owns)) return mode;
+  return null;
 }
 
-export function reachableTargets(state: GameState, empire: number): Set<number> {
-  const result = new Set<number>();
+/** Lands an attack on `target` by `mode` may launch from (whoever owns them). */
+export function launchSources(world: World, target: number, mode: AttackMode): readonly number[] {
+  const t = world.territories[target]!;
+  if (mode === "land") return t.landLinks;
+  if (mode === "sea") return t.landlocked ? [] : t.seaLinks.filter((n) => !world.territories[n]!.landlocked);
+  return [...t.links, ...t.airLinks];
+}
+
+/** The way `empire` would attack `target` now: like `reachOf`, but air strikes need at least one jet. */
+export function attackModeFor(state: GameState, empire: number, target: number): AttackMode | null {
+  const mode = reachOf(state, empire, target);
+  return mode === "air" && (state.empires[empire]?.army.jet ?? 0) < 1 ? null : mode;
+}
+
+export function canReach(state: GameState, empire: number, target: number): boolean {
+  return attackModeFor(state, empire, target) !== null;
+}
+
+/**
+ * Every land `empire` can attack right now, with how. Jet range only counts once it
+ * owns a jet, unless `withAir` says to count it anyway (to decide whether to buy one).
+ */
+export function targetsByMode(state: GameState, empire: number, withAir?: boolean): Map<number, AttackMode> {
+  const result = new Map<number, AttackMode>();
   const e = state.empires[empire];
   if (!e) return result;
+  const world = state.world.territories;
+  const rank: Record<AttackMode, number> = { land: 3, sea: 2, air: 1 };
+  const offer = (target: number, mode: AttackMode): void => {
+    if (state.owner[target] === empire) return;
+    const current = result.get(target);
+    if (current === undefined || rank[mode] > rank[current]) result.set(target, mode);
+  };
+  const hasJets = withAir ?? e.army.jet >= 1;
   for (const index of e.territories) {
-    for (const n of state.world.territories[index]!.links) if (state.owner[n] !== empire) result.add(n);
+    const t = world[index]!;
+    for (const n of t.landLinks) offer(n, "land");
+    for (const n of t.seaLinks) offer(n, !t.landlocked && !world[n]!.landlocked ? "sea" : "air");
+    if (hasJets) for (const n of t.airLinks) offer(n, "air");
   }
+  if (!hasJets) for (const [target, mode] of result) if (mode === "air") result.delete(target);
   return result;
 }
 
-/** Troops currently marching towards `target` from `empire`. */
-export function troopsEnRoute(state: GameState, empire: number, target: number): number {
+export function reachableTargets(state: GameState, empire: number): Set<number> {
+  return new Set(targetsByMode(state, empire).keys());
+}
+
+/** Attack power already marching on `target` from `empire`. */
+export function powerEnRoute(state: GameState, empire: number, target: number): number {
   let total = 0;
-  for (const army of state.armies) if (army.empire === empire && army.target === target) total += army.troops;
+  for (const army of state.armies) if (army.empire === empire && army.target === target) total += attackPower(army.units, army.mode);
   return total;
 }
 
-/** Launch `fraction` of an empire's banked troops at `target`. Returns `null` if the order is invalid. */
+export type AttackPlan = { mode: AttackMode; order: Units; power: number } | { mode: AttackMode | null; problem: OrderProblem | "out-of-reach" };
+
+/** What sending `fraction` of the army at `target` would launch, or why it can't. */
+export function planAttack(state: GameState, empire: number, target: number, fraction: number): AttackPlan {
+  const e = state.empires[empire];
+  const mode = reachOf(state, empire, target);
+  if (!e || mode === null) return { mode: null, problem: "out-of-reach" };
+  const order = orderFor(e.army, mode, fraction);
+  if (typeof order === "string") return { mode, problem: order };
+  return { mode, order, power: attackPower(order, mode) };
+}
+
+/** Launch `fraction` of every unit that can join, at `target`. Returns `null` if the order is invalid. */
 export function sendArmy(state: GameState, empire: number, target: number, fraction: number): Army | null {
   const e = state.empires[empire];
   if (!e || !e.alive || state.status.kind !== "playing") return null;
-  if (!canReach(state, empire, target)) return null;
-  const troops = Math.floor(e.troops * Math.min(1, Math.max(0, fraction)));
-  if (troops < 1) return null;
-  const route = state.routing.route(state, empire, target);
+  const plan = planAttack(state, empire, target, fraction);
+  if ("problem" in plan) return null;
+  const route = state.routing.route(state, empire, target, plan.mode);
   if (!route) return null;
-  e.troops -= troops;
-  e.stats.troopsSent += troops;
-  const army: Army = { id: state.nextArmyId++, empire, target, troops, route, elapsed: 0 };
+  subtractUnits(e.army, plan.order);
+  e.stats.unitsSent += totalUnits(plan.order);
+  const army: Army = { id: state.nextArmyId++, empire, target, mode: plan.mode, units: plan.order, route, elapsed: 0 };
   state.armies.push(army);
   state.events.push({ type: "launch", army });
   return army;
@@ -311,11 +394,19 @@ export function transferTerritory(state: GameState, territory: number, to: numbe
   refreshEmpire(state, from);
   if (from.territories.length === 0) {
     from.alive = false;
-    from.troops = 0;
-    from.money = 0;
+    from.army = noUnits();
+    from.gold = 0;
     from.eliminatedBy = to;
     state.events.push({ type: "eliminated", empire: from.index, by: to });
   }
+}
+
+/** The defender's banked units lose `power` of defence, every type that helped in proportion. */
+function takeDefenceLoss(defender: Empire, power: number, coastal: boolean): void {
+  const total = defencePower(defender.army, coastal);
+  if (total <= 0 || power <= 0) return;
+  const kept = Math.max(0, 1 - power / total);
+  for (const kind of UNIT_KINDS) if (kind !== "ship" || coastal) defender.army[kind] *= kept;
 }
 
 function resolveArrival(state: GameState, army: Army): void {
@@ -324,24 +415,35 @@ function resolveArrival(state: GameState, army: Army): void {
   const target = army.target;
   const defenderIndex = state.owner[target]!;
   if (defenderIndex === army.empire) {
-    // Someone else's army already took it for us: the troops reinforce the pool.
-    attacker.troops += army.troops;
+    // Someone else's army already took it for us: the units come home.
+    addUnits(attacker.army, army.units);
     return;
   }
   const defender = defenderIndex === NEUTRAL ? null : state.empires[defenderIndex]!;
-  const reinforcements = reinforcementsFor(state, target);
-  const cap = state.world.territories[target]!.garrisonCap;
-  const result = resolveBattle(army.troops, state.garrison[target]!, reinforcements, cap, cap * CAPTURE_GARRISON_SHARE);
-  if (defender) defender.troops = Math.max(0, defender.troops - result.defenderPoolLoss);
+  const territory = state.world.territories[target]!;
+  const cap = territory.garrisonCap;
+  const result = resolveAttack(
+    army.units,
+    army.mode,
+    state.garrison[target]!,
+    reinforcementsFor(state, target),
+    cap,
+    cap * CAPTURE_GARRISON_SHARE,
+  );
+  if (defender) takeDefenceLoss(defender, result.defenderPoolLoss, !territory.landlocked);
   state.garrison[target] = result.garrison;
-  if (result.captured) {
-    attacker.troops += result.attackerRefund;
+  addUnits(attacker.army, result.returning);
+  const at = army.route.to;
+  if (result.outcome === "captured") {
     attacker.stats.battlesWon += 1;
-    state.events.push({ type: "capture", territory: target, from: defenderIndex, to: army.empire, at: army.route.to });
+    state.events.push({ type: "capture", territory: target, from: defenderIndex, to: army.empire, at });
     transferTerritory(state, target, army.empire);
+  } else if (result.outcome === "shattered") {
+    attacker.stats.battlesWon += 1;
+    state.events.push({ type: "shattered", territory: target, attacker: army.empire, defender: defenderIndex, at });
   } else {
     attacker.stats.battlesLost += 1;
-    state.events.push({ type: "repelled", territory: target, attacker: army.empire, defender: defenderIndex, at: army.route.to });
+    state.events.push({ type: "repelled", territory: target, attacker: army.empire, defender: defenderIndex, at });
   }
 }
 
@@ -354,9 +456,10 @@ export function tick(state: GameState, dt: number, think: AiThink): void {
 
   for (const empire of state.empires) {
     if (!empire?.alive) continue;
-    if (empire.money < empire.moneyCap) empire.money = Math.min(empire.moneyCap, empire.money + empire.income * dt);
-    // Battle refunds can overfill an army; the excess drifts home.
-    if (empire.troops > empire.troopCap) empire.troops = Math.max(empire.troopCap, empire.troops - empire.troops * 0.02 * dt);
+    if (empire.gold < empire.goldCap) empire.gold = Math.min(empire.goldCap, empire.gold + empire.income * dt);
+    // Survivors coming home (or a shrinking empire) can overfill an army; the excess drifts away.
+    const value = unitsValue(empire.army);
+    if (value > empire.armyCap) empire.army = scaleUnits(empire.army, Math.max(empire.armyCap / value, 1 - 0.02 * dt));
   }
 
   const territories = state.world.territories;

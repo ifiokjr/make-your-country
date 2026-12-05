@@ -3,6 +3,7 @@ import { empireName, flagKeyOf } from "../game/empires.ts";
 import type { World } from "../game/world.ts";
 import { distanceToShape, meshLines, shapeContains, unionBounds, type Bounds, type MapModel } from "../map/model.ts";
 import type { Camera } from "./camera.ts";
+import { drawArmy } from "./armies.ts";
 import { Effects } from "./effects.ts";
 import type { FlagLibrary } from "./flags.ts";
 
@@ -898,74 +899,16 @@ export class MapRenderer {
   }
 
   private drawArmy(ctx: CanvasRenderingContext2D, army: Army, state: GameState, camera: Camera, time: number): void {
-    const [x0, y0] = camera.worldToScreen(army.route.from[0], army.route.from[1]);
-    const [x1, y1] = camera.worldToScreen(army.route.to[0], army.route.to[1]);
-    const dx = x1 - x0;
-    const dy = y1 - y0;
-    const length = Math.hypot(dx, dy);
-    // Arc the route upwards (in screen space) like a thrown banner.
-    const cx = (x0 + x1) / 2 - (dy / (length || 1)) * length * 0.22 * Math.sign(dx || 1);
-    const cy = (y0 + y1) / 2 - Math.abs(dx / (length || 1)) * length * 0.22;
-    const at = (t: number): Point => {
-      const u = 1 - t;
-      return [u * u * x0 + 2 * u * t * cx + t * t * x1, u * u * y0 + 2 * u * t * cy + t * t * y1];
-    };
-    const progress = Math.min(1, army.elapsed / army.route.seconds);
-    const eased = progress < 0.5 ? 2 * progress * progress : 1 - (-2 * progress + 2) ** 2 / 2;
-    const color = this.empireColor(state, army.empire);
+    const from = camera.worldToScreen(army.route.from[0], army.route.from[1]);
+    const to = camera.worldToScreen(army.route.to[0], army.route.to[1]);
     const isPlayer = army.empire === state.player;
-
-    ctx.lineCap = "round";
-    ctx.setLineDash([2, 6]);
-    ctx.lineDashOffset = -time * 40;
-    ctx.strokeStyle = isPlayer ? "rgba(255,240,200,0.85)" : "rgba(255,255,255,0.45)";
-    ctx.lineWidth = isPlayer ? 2.2 : 1.4;
-    ctx.beginPath();
-    ctx.moveTo(x0, y0);
-    ctx.quadraticCurveTo(cx, cy, x1, y1);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // A swarm of troops trailing the banner.
-    const dots = Math.min(14, 3 + Math.floor(Math.sqrt(army.troops)));
-    for (let i = dots; i >= 1; i--) {
-      const lag = i * 0.018;
-      const t = Math.max(0, eased - lag);
-      const [px, py] = at(t);
-      const wobble = Math.sin(time * 9 + i * 1.7 + army.id) * 2.2;
-      ctx.globalAlpha = 0.85 - i / (dots * 1.4);
-      ctx.fillStyle = i % 3 === 0 ? "#fff6dc" : color;
-      ctx.beginPath();
-      ctx.arc(px + wobble, py - wobble * 0.6, 2.2, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-
-    const [hx, hy] = at(eased);
-    const radius = Math.min(11, 4.5 + Math.sqrt(army.troops) * 0.35);
-    ctx.shadowColor = color;
-    ctx.shadowBlur = 12;
-    ctx.fillStyle = color;
-    ctx.beginPath();
-    ctx.arc(hx, hy, radius, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.shadowBlur = 0;
-    ctx.lineWidth = 2;
-    ctx.strokeStyle = isPlayer ? "#fff" : "rgba(10,16,22,0.9)";
-    ctx.stroke();
-    if (isPlayer || camera.zoom > camera.minZoom * 4) {
-      const label = String(Math.round(army.troops));
-      ctx.font = `700 11px ${UI_FONT}`;
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      const w = ctx.measureText(label).width + 10;
-      ctx.fillStyle = "rgba(10,16,22,0.82)";
-      ctx.beginPath();
-      ctx.roundRect(hx - w / 2, hy - radius - 19, w, 15, 7.5);
-      ctx.fill();
-      ctx.fillStyle = "#fff6dc";
-      ctx.fillText(label, hx, hy - radius - 11.5);
-    }
+    drawArmy(ctx, army, from, to, time, {
+      color: this.empireColor(state, army.empire),
+      ink: INK,
+      isPlayer,
+      showLabel: isPlayer || camera.zoom > camera.minZoom * 4,
+      font: UI_FONT,
+    });
   }
 
   private drawSparksAndTexts(input: RenderInput, camera: Camera): void {

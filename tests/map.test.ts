@@ -26,7 +26,7 @@ describe("map model", () => {
   it("routes a Faroese army across the sea to Scotland", () => {
     const faroe = indexOf("FRO");
     const state = createGame({ world, routing, player: faroe, seed: 1 });
-    const route = routing.route(state, faroe, indexOf("SCT"));
+    const route = routing.route(state, faroe, indexOf("SCT"), "sea");
     expect(route).not.toBeNull();
     expect(route!.source).toBe(faroe);
     expect(route!.seconds).toBeGreaterThan(0);
@@ -35,6 +35,7 @@ describe("map model", () => {
   it("refuses routes from empires that hold no neighbouring land", () => {
     const wales = indexOf("WLS");
     const state = createGame({ world, routing, player: wales, seed: 1 });
-    expect(routing.route(state, wales, indexOf("JPN"))).toBeNull();
+    expect(routing.route(state, wales, indexOf("JPN"), "sea")).toBeNull();
+    expect(routing.route(state, wales, indexOf("JPN"), "air")).toBeNull();
   });
 });

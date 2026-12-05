@@ -90,20 +90,14 @@
           </div>
         </div>
       </div>
-      <div class="hud__troops" aria-live="off" title="Troops ready to march">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4h1.5M6.5 4h11l-2.5 4 2.5 4h-11" /></svg>
+      <div id="hud-gold-pill" class="hud__pill hud__gold" aria-live="off">
+        <svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v9M9.5 9.5h5M9.5 14.5h5" /></svg>
         <div>
-          <strong id="hud-troops">0</strong>
-          <span id="hud-troop-cap">of 0</span>
+          <strong id="hud-gold">0</strong>
+          <span id="hud-gold-rate">+0/s</span>
         </div>
       </div>
-      <div class="hud__troops hud__money" aria-live="off" title="Treasury: every city earns 1 a second">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M14.7 9.3c-.5-1-1.5-1.5-2.7-1.5-1.6 0-2.7.8-2.7 2 0 2.8 5.6 1.3 5.6 4.2 0 1.2-1.2 2-2.8 2-1.3 0-2.4-.6-2.9-1.6M12 6v1.8M12 16v1.9" /></svg>
-        <div>
-          <strong id="hud-money">0</strong>
-          <span id="hud-money-rate">+0/s</span>
-        </div>
-      </div>
+      <div id="hud-army" class="hud__pill hud__army" aria-label="Your army"></div>
       <button id="mute-btn" class="icon-btn hud__mute" type="button" aria-label="Sound" aria-pressed="false">
         <svg class="icon-sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg>
         <svg class="icon-sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" /><path d="M16 9.5l5 5M21 9.5l-5 5" /></svg>
@@ -138,15 +132,15 @@
         <div id="target-empty" class="action__hint">
           <span class="pulse-dot" aria-hidden="true"></span>
           <span class="hint--pointer">Tap a land outlined in gold to target it</span>
-          <span class="hint--pad">Aim at a gold-outlined land with the D-pad or right stick</span>
+          <span class="hint--pad">Aim at a gold-outlined land with the right stick</span>
         </div>
         <div id="target" class="target" hidden>
           <img id="target-flag" class="flag flag--target" alt="" />
           <div class="target__info">
             <strong id="target-name"></strong>
-            <span id="target-owner"></span>
+            <span class="target__meta"><span id="target-reach" class="reach" hidden></span><span id="target-owner"></span></span>
           </div>
-          <div class="target__odds">
+          <div class="target__odds target__odds--cities">
             <span class="target__label">Cities</span>
             <strong id="target-cities">0</strong>
           </div>
@@ -160,24 +154,25 @@
           </button>
         </div>
         <div class="action__row">
-          <div id="strength" class="strength" role="radiogroup" aria-label="Troops to send">
+          <div id="strength" class="strength" role="radiogroup" aria-label="Share of your army to send">
             <span class="glyph glyph--x" aria-hidden="true">X</span>
             <button type="button" role="radio" data-strength="0.25" aria-checked="false">25%</button>
             <button type="button" role="radio" data-strength="0.5" aria-checked="true">50%</button>
             <button type="button" role="radio" data-strength="1" aria-checked="false">100%</button>
           </div>
-          <button id="recruit" class="btn btn--recruit" type="button">
-            <span class="glyph glyph--y" aria-hidden="true">Y</span>
-            <span id="recruit-label" class="recruit__label">+10</span>
-            <span id="recruit-price" class="recruit__price"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /></svg><span id="recruit-cost">35</span></span>
+          <button id="shop-toggle" class="btn btn--shop-toggle" type="button" aria-controls="shop" aria-expanded="false" aria-label="Shop">
+            <svg class="coin" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v9M9.5 9.5h5M9.5 14.5h5" /></svg>
+            <span>Shop</span>
           </button>
           <button id="attack" class="btn btn--attack" type="button" disabled>
             <span class="glyph glyph--a" aria-hidden="true">A</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20L14 10M14 4l6 6-3 3-6-6zM4 16l4 4" /></svg>
-            <span id="attack-label">Attack</span>
+            <span class="attack__text"><span id="attack-label">Attack</span><span id="attack-detail" class="attack__detail" hidden></span></span>
           </button>
         </div>
       </div>
+
+      <div id="shop" class="shop" role="group" aria-label="Shop: buy units with gold"></div>
 
       <div class="zoom" role="group" aria-label="Zoom">
         <button id="zoom-in" class="ctl" type="button" aria-label="Zoom in"><span class="glyph glyph--shoulder glyph--corner" aria-hidden="true">RT</span><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" /></svg></button>

@@ -1,5 +1,6 @@
 {
  "seaRangeKm": 650,
+ "airRangeKm": 1300,
  "territories": [
   {
    "id": "AFG",
@@ -13,6 +14,7 @@
     66.497,
     34.164
    ],
+   "landlocked": true,
    "land": [
     "CHN",
     "IRN",
@@ -22,6 +24,22 @@
     "UZB"
    ],
    "sea": [],
+   "air": [
+    "ARE",
+    "AZE",
+    "BHR",
+    "IND",
+    "IRQ",
+    "KAS",
+    "KAZ",
+    "KGZ",
+    "KWT",
+    "NPL",
+    "OMN",
+    "QAT",
+    "RUS",
+    "SAU"
+   ],
    "cities": [
     {
      "name": "Kabul",
@@ -61,6 +79,7 @@
     17.984,
     -12.183
    ],
+   "landlocked": false,
    "land": [
     "COD",
     "COG",
@@ -69,6 +88,23 @@
    ],
    "sea": [
     "GAB"
+   ],
+   "air": [
+    "BDI",
+    "BWA",
+    "CAF",
+    "CMR",
+    "GNQ",
+    "MOZ",
+    "MWI",
+    "NGA",
+    "RWA",
+    "STP",
+    "SWZ",
+    "TZA",
+    "UGA",
+    "ZAF",
+    "ZWE"
    ],
    "cities": [
     {
@@ -127,6 +163,7 @@
     20.114,
     40.655
    ],
+   "landlocked": false,
    "land": [
     "GRC",
     "MKD",
@@ -140,6 +177,34 @@
     "MLT",
     "SVN",
     "TUR"
+   ],
+   "air": [
+    "AUT",
+    "BGR",
+    "BLR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DZA",
+    "EGY",
+    "ESP",
+    "FRA",
+    "HUN",
+    "LBY",
+    "LIE",
+    "LTU",
+    "LUX",
+    "MCO",
+    "MDA",
+    "POL",
+    "ROU",
+    "SMR",
+    "SRB",
+    "SVK",
+    "TUN",
+    "UKR",
+    "VAT"
    ],
    "cities": [
     {
@@ -162,11 +227,38 @@
     1.539,
     42.548
    ],
+   "landlocked": true,
    "land": [
     "ESP",
     "FRA"
    ],
    "sea": [],
+   "air": [
+    "AUT",
+    "BEL",
+    "BIH",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DZA",
+    "ENG",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LIE",
+    "LUX",
+    "MAR",
+    "MCO",
+    "MLT",
+    "NLD",
+    "PRT",
+    "SMR",
+    "SVN",
+    "TUN",
+    "VAT",
+    "WLS"
+   ],
    "cities": [
     {
      "name": "Andorra",
@@ -188,6 +280,7 @@
     54.547,
     23.466
    ],
+   "landlocked": false,
    "land": [
     "OMN",
     "SAU"
@@ -198,6 +291,14 @@
     "KWT",
     "PAK",
     "QAT"
+   ],
+   "air": [
+    "AFG",
+    "IND",
+    "IRQ",
+    "SOM",
+    "TKM",
+    "YEM"
    ],
    "cities": [
     {
@@ -226,6 +327,7 @@
     -64.173,
     -33.501
    ],
+   "landlocked": false,
    "land": [
     "BOL",
     "BRA",
@@ -235,6 +337,9 @@
    ],
    "sea": [
     "ENG"
+   ],
+   "air": [
+    "PER"
    ],
    "cities": [
     {
@@ -323,6 +428,7 @@
     44.801,
     40.459
    ],
+   "landlocked": true,
    "land": [
     "AZE",
     "GEO",
@@ -333,6 +439,22 @@
     "KAZ",
     "RUS",
     "TKM"
+   ],
+   "air": [
+    "BGR",
+    "CYP",
+    "IRQ",
+    "ISR",
+    "JOR",
+    "KWT",
+    "LBN",
+    "MDA",
+    "PSE",
+    "ROU",
+    "SAU",
+    "SYR",
+    "UKR",
+    "UZB"
    ],
    "cities": [
     {
@@ -355,6 +477,7 @@
     -61.807,
     17.076
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "BRB",
@@ -365,6 +488,17 @@
     "LCA",
     "USA",
     "VCT"
+   ],
+   "air": [
+    "BHS",
+    "COL",
+    "DOM",
+    "ENG",
+    "GUY",
+    "HTI",
+    "NLD",
+    "TTO",
+    "VEN"
    ],
    "cities": [
     {
@@ -387,6 +521,7 @@
     134.05,
     -24.13
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FRA",
@@ -395,6 +530,7 @@
     "PNG",
     "TLS"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Canberra",
@@ -482,6 +618,7 @@
     14.131,
     47.519
    ],
+   "landlocked": true,
    "land": [
     "CHE",
     "CZE",
@@ -493,6 +630,48 @@
     "SVN"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AND",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BLR",
+    "DNK",
+    "DZA",
+    "ENG",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GRC",
+    "HRV",
+    "IRL",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NIR",
+    "NLD",
+    "NOR",
+    "POL",
+    "ROU",
+    "RUS",
+    "SCT",
+    "SMR",
+    "SRB",
+    "SWE",
+    "TUN",
+    "TUR",
+    "UKR",
+    "VAT",
+    "WLS",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Vienna",
@@ -514,6 +693,7 @@
     47.211,
     40.402
    ],
+   "landlocked": true,
    "land": [
     "ARM",
     "GEO",
@@ -524,6 +704,20 @@
    "sea": [
     "KAZ",
     "TKM"
+   ],
+   "air": [
+    "AFG",
+    "CYP",
+    "IRQ",
+    "ISR",
+    "JOR",
+    "KWT",
+    "LBN",
+    "PSE",
+    "SAU",
+    "SYR",
+    "UKR",
+    "UZB"
    ],
    "cities": [
     {
@@ -546,12 +740,27 @@
     29.917,
     -3.333
    ],
+   "landlocked": true,
    "land": [
     "COD",
     "RWA",
     "TZA"
    ],
    "sea": [],
+   "air": [
+    "AGO",
+    "CAF",
+    "COG",
+    "ETH",
+    "KEN",
+    "MOZ",
+    "MWI",
+    "SOM",
+    "SSD",
+    "UGA",
+    "ZMB",
+    "ZWE"
+   ],
    "cities": [
     {
      "name": "Bujumbura",
@@ -573,6 +782,7 @@
     5.368,
     50.256
    ],
+   "landlocked": false,
    "land": [
     "DEU",
     "FRA",
@@ -585,6 +795,38 @@
     "IRL",
     "SCT",
     "WLS"
+   ],
+   "air": [
+    "AND",
+    "AUT",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CZE",
+    "ESP",
+    "EST",
+    "FRO",
+    "HRV",
+    "HUN",
+    "ITA",
+    "LIE",
+    "LTU",
+    "LVA",
+    "MCO",
+    "MNE",
+    "NIR",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "UKR",
+    "VAT"
    ],
    "cities": [
     {
@@ -607,6 +849,7 @@
     2.352,
     10.325
    ],
+   "landlocked": false,
    "land": [
     "BFA",
     "NER",
@@ -616,6 +859,21 @@
    "sea": [
     "CIV",
     "GHA"
+   ],
+   "air": [
+    "CAF",
+    "CMR",
+    "COG",
+    "DZA",
+    "GAB",
+    "GIN",
+    "GNQ",
+    "LBR",
+    "MLI",
+    "MRT",
+    "SLE",
+    "STP",
+    "TCD"
    ],
    "cities": [
     {
@@ -644,6 +902,7 @@
     -1.364,
     12.673
    ],
+   "landlocked": true,
    "land": [
     "BEN",
     "CIV",
@@ -653,6 +912,22 @@
     "TGO"
    ],
    "sea": [],
+   "air": [
+    "CMR",
+    "DZA",
+    "ESH",
+    "GIN",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "LBR",
+    "MRT",
+    "NGA",
+    "SEN",
+    "SLE",
+    "STP",
+    "TCD"
+   ],
    "cities": [
     {
      "name": "Ouagadougou",
@@ -680,11 +955,20 @@
     89.685,
     24.215
    ],
+   "landlocked": false,
    "land": [
     "IND",
     "MMR"
    ],
    "sea": [],
+   "air": [
+    "BTN",
+    "CHN",
+    "LAO",
+    "NPL",
+    "THA",
+    "VNM"
+   ],
    "cities": [
     {
      "name": "Dhaka",
@@ -724,6 +1008,7 @@
     25.157,
     42.509
    ],
+   "landlocked": false,
    "land": [
     "GRC",
     "MKD",
@@ -733,6 +1018,44 @@
    ],
    "sea": [
     "UKR"
+   ],
+   "air": [
+    "ALB",
+    "ARM",
+    "AUT",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "EGY",
+    "FRA",
+    "GEO",
+    "HRV",
+    "HUN",
+    "ISR",
+    "ITA",
+    "JOR",
+    "LBN",
+    "LBY",
+    "LIE",
+    "LTU",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MLT",
+    "MNE",
+    "POL",
+    "PSE",
+    "RUS",
+    "SMR",
+    "SVK",
+    "SVN",
+    "SYR",
+    "TUN",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -755,6 +1078,7 @@
     50.555,
     26.056
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ARE",
@@ -764,6 +1088,14 @@
     "OMN",
     "QAT",
     "SAU"
+   ],
+   "air": [
+    "AFG",
+    "JOR",
+    "PAK",
+    "SYR",
+    "TKM",
+    "YEM"
    ],
    "cities": [
     {
@@ -786,6 +1118,7 @@
     -77.147,
     26.402
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "CUB",
@@ -794,6 +1127,17 @@
     "HTI",
     "JAM",
     "USA"
+   ],
+   "air": [
+    "ATG",
+    "BLZ",
+    "COL",
+    "HND",
+    "KNA",
+    "MEX",
+    "NIC",
+    "NLD",
+    "VEN"
    ],
    "cities": [
     {
@@ -822,6 +1166,7 @@
     17.67,
     43.792
    ],
+   "landlocked": false,
    "land": [
     "HRV",
     "MNE",
@@ -832,6 +1177,43 @@
     "GRC",
     "ITA",
     "SVN"
+   ],
+   "air": [
+    "AND",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BLR",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DZA",
+    "ENG",
+    "ESP",
+    "FRA",
+    "HUN",
+    "LBY",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MLT",
+    "NLD",
+    "POL",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SVK",
+    "SWE",
+    "TUN",
+    "TUR",
+    "UKR",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -860,6 +1242,7 @@
     28.418,
     53.822
    ],
+   "landlocked": true,
    "land": [
     "LTU",
     "LVA",
@@ -868,6 +1251,41 @@
     "UKR"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "GEO",
+    "GRC",
+    "HRV",
+    "HUN",
+    "ITA",
+    "KAZ",
+    "LIE",
+    "LUX",
+    "MDA",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "ROU",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "TUR",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Minsk",
@@ -895,6 +1313,7 @@
     -88.713,
     17.202
    ],
+   "landlocked": false,
    "land": [
     "GTM",
     "MEX"
@@ -905,6 +1324,13 @@
     "HND",
     "NIC",
     "SLV"
+   ],
+   "air": [
+    "BHS",
+    "ENG",
+    "JAM",
+    "PAN",
+    "USA"
    ],
    "cities": [
     {
@@ -927,6 +1353,7 @@
     -64.593,
     -16.666
    ],
+   "landlocked": true,
    "land": [
     "ARG",
     "BRA",
@@ -935,6 +1362,12 @@
     "PRY"
    ],
    "sea": [],
+   "air": [
+    "COL",
+    "ECU",
+    "URY",
+    "VEN"
+   ],
    "cities": [
     {
      "name": "Sucre",
@@ -986,6 +1419,7 @@
     -49.559,
     -12.099
    ],
+   "landlocked": false,
    "land": [
     "ARG",
     "BOL",
@@ -999,6 +1433,18 @@
     "VEN"
    ],
    "sea": [],
+   "air": [
+    "BRB",
+    "CHL",
+    "DMA",
+    "ECU",
+    "GRD",
+    "LCA",
+    "NLD",
+    "PAN",
+    "TTO",
+    "VCT"
+   ],
    "cities": [
     {
      "name": "Brasília",
@@ -1086,6 +1532,7 @@
     -59.569,
     13.164
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ATG",
@@ -1098,6 +1545,14 @@
     "TTO",
     "VCT",
     "VEN"
+   ],
+   "air": [
+    "BRA",
+    "COL",
+    "DOM",
+    "NLD",
+    "SUR",
+    "USA"
    ],
    "cities": [
     {
@@ -1120,12 +1575,18 @@
     114.552,
     4.448
    ],
+   "landlocked": false,
    "land": [
     "MYS"
    ],
    "sea": [
     "IDN",
     "PHL"
+   ],
+   "air": [
+    "KHM",
+    "SGP",
+    "VNM"
    ],
    "cities": [
     {
@@ -1148,11 +1609,20 @@
     90.04,
     27.537
    ],
+   "landlocked": true,
    "land": [
     "CHN",
     "IND"
    ],
    "sea": [],
+   "air": [
+    "BGD",
+    "LAO",
+    "MMR",
+    "NPL",
+    "THA",
+    "VNM"
+   ],
    "cities": [
     {
      "name": "Thimphu",
@@ -1174,12 +1644,23 @@
     24.179,
     -22.103
    ],
+   "landlocked": true,
    "land": [
     "NAM",
     "ZAF",
     "ZWE"
    ],
    "sea": [],
+   "air": [
+    "AGO",
+    "COD",
+    "LSO",
+    "MOZ",
+    "MWI",
+    "SWZ",
+    "TZA",
+    "ZMB"
+   ],
    "cities": [
     {
      "name": "Gaborone",
@@ -1219,6 +1700,7 @@
     20.907,
     6.99
    ],
+   "landlocked": true,
    "land": [
     "CMR",
     "COD",
@@ -1228,6 +1710,23 @@
     "TCD"
    ],
    "sea": [],
+   "air": [
+    "AGO",
+    "BDI",
+    "BEN",
+    "EGY",
+    "ETH",
+    "GAB",
+    "GNQ",
+    "KEN",
+    "LBY",
+    "NER",
+    "NGA",
+    "RWA",
+    "STP",
+    "TZA",
+    "UGA"
+   ],
    "cities": [
     {
      "name": "Bangui",
@@ -1267,12 +1766,17 @@
     -101.911,
     60.324
    ],
+   "landlocked": false,
    "land": [
     "USA"
    ],
    "sea": [
     "DNK",
     "FRA"
+   ],
+   "air": [
+    "NOR",
+    "RUS"
    ],
    "cities": [
     {
@@ -1361,6 +1865,7 @@
     7.464,
     46.719
    ],
+   "landlocked": true,
    "land": [
     "AUT",
     "DEU",
@@ -1369,6 +1874,49 @@
     "LIE"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AND",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CZE",
+    "DNK",
+    "DZA",
+    "ENG",
+    "ESP",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NIR",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "RUS",
+    "SCT",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "TUN",
+    "UKR",
+    "VAT",
+    "WLS",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Bern",
@@ -1402,6 +1950,7 @@
     -72.319,
     -38.152
    ],
+   "landlocked": false,
    "land": [
     "ARG",
     "BOL",
@@ -1409,6 +1958,11 @@
    ],
    "sea": [
     "ENG"
+   ],
+   "air": [
+    "BRA",
+    "PRY",
+    "URY"
    ],
    "cities": [
     {
@@ -1497,6 +2051,7 @@
     106.337,
     32.498
    ],
+   "landlocked": false,
    "land": [
     "AFG",
     "BTN",
@@ -1519,6 +2074,14 @@
     "KOR",
     "PHL",
     "TWN"
+   ],
+   "air": [
+    "BGD",
+    "IRN",
+    "KHM",
+    "THA",
+    "TKM",
+    "UZB"
    ],
    "cities": [
     {
@@ -1607,6 +2170,7 @@
     -5.569,
     7.491
    ],
+   "landlocked": false,
    "land": [
     "BFA",
     "GHA",
@@ -1619,6 +2183,17 @@
     "NGA",
     "SLE",
     "TGO"
+   ],
+   "air": [
+    "CMR",
+    "DZA",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "MRT",
+    "NER",
+    "SEN",
+    "STP"
    ],
    "cities": [
     {
@@ -1653,6 +2228,7 @@
     12.473,
     4.585
    ],
+   "landlocked": false,
    "land": [
     "CAF",
     "COG",
@@ -1663,6 +2239,21 @@
    ],
    "sea": [
     "STP"
+   ],
+   "air": [
+    "AGO",
+    "BEN",
+    "BFA",
+    "CIV",
+    "COD",
+    "DZA",
+    "GHA",
+    "LBY",
+    "MLI",
+    "NER",
+    "SDN",
+    "SSD",
+    "TGO"
    ],
    "cities": [
     {
@@ -1715,6 +2306,7 @@
     23.459,
     -1.858
    ],
+   "landlocked": false,
    "land": [
     "AGO",
     "BDI",
@@ -1728,6 +2320,24 @@
    ],
    "sea": [
     "GAB"
+   ],
+   "air": [
+    "BWA",
+    "CMR",
+    "ETH",
+    "GNQ",
+    "KEN",
+    "MOZ",
+    "MWI",
+    "NAM",
+    "NER",
+    "NGA",
+    "SDN",
+    "SOM",
+    "STP",
+    "TCD",
+    "ZAF",
+    "ZWE"
    ],
    "cities": [
     {
@@ -1816,6 +2426,7 @@
     15.901,
     0.142
    ],
+   "landlocked": false,
    "land": [
     "AGO",
     "CAF",
@@ -1825,6 +2436,19 @@
    ],
    "sea": [
     "GNQ"
+   ],
+   "air": [
+    "BDI",
+    "BEN",
+    "NER",
+    "NGA",
+    "RWA",
+    "SDN",
+    "SSD",
+    "STP",
+    "TCD",
+    "UGA",
+    "ZMB"
    ],
    "cities": [
     {
@@ -1859,6 +2483,7 @@
     -73.174,
     3.373
    ],
+   "landlocked": false,
    "land": [
     "BRA",
     "ECU",
@@ -1871,6 +2496,28 @@
     "DOM",
     "HTI",
     "NLD"
+   ],
+   "air": [
+    "ATG",
+    "BHS",
+    "BOL",
+    "BRB",
+    "CUB",
+    "DMA",
+    "ENG",
+    "FRA",
+    "GRD",
+    "GUY",
+    "HND",
+    "JAM",
+    "KNA",
+    "LCA",
+    "NIC",
+    "SLV",
+    "SUR",
+    "TTO",
+    "USA",
+    "VCT"
    ],
    "cities": [
     {
@@ -1941,6 +2588,7 @@
     43.318,
     -11.728
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FRA",
@@ -1948,6 +2596,13 @@
     "MOZ",
     "MUS",
     "TZA"
+   ],
+   "air": [
+    "KEN",
+    "MWI",
+    "SOM",
+    "ZMB",
+    "ZWE"
    ],
    "cities": [
     {
@@ -1970,11 +2625,20 @@
     -23.639,
     15.075
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "GMB",
     "MRT",
     "SEN"
+   ],
+   "air": [
+    "ESH",
+    "GIN",
+    "GNB",
+    "MAR",
+    "MLI",
+    "SLE"
    ],
    "cities": [
     {
@@ -1997,6 +2661,7 @@
     -84.078,
     10.065
    ],
+   "landlocked": false,
    "land": [
     "NIC",
     "PAN"
@@ -2007,6 +2672,16 @@
     "GTM",
     "HND",
     "SLV"
+   ],
+   "air": [
+    "CUB",
+    "ECU",
+    "ENG",
+    "HTI",
+    "JAM",
+    "MEX",
+    "PER",
+    "VEN"
    ],
    "cities": [
     {
@@ -2035,6 +2710,7 @@
     -77.976,
     21.334
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "BHS",
@@ -2046,6 +2722,17 @@
     "JAM",
     "MEX",
     "USA"
+   ],
+   "air": [
+    "COL",
+    "CRI",
+    "GTM",
+    "KNA",
+    "NIC",
+    "NLD",
+    "PAN",
+    "SLV",
+    "VEN"
    ],
    "cities": [
     {
@@ -2074,6 +2761,7 @@
     33.084,
     34.913
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "EGY",
@@ -2085,6 +2773,23 @@
     "SAU",
     "SYR",
     "TUR"
+   ],
+   "air": [
+    "ALB",
+    "ARM",
+    "AZE",
+    "BGR",
+    "GEO",
+    "IRN",
+    "IRQ",
+    "LBY",
+    "MDA",
+    "MKD",
+    "ROU",
+    "RUS",
+    "SRB",
+    "UKR",
+    "XKX"
    ],
    "cities": [
     {
@@ -2107,6 +2812,7 @@
     15.378,
     49.882
    ],
+   "landlocked": true,
    "land": [
     "AUT",
     "DEU",
@@ -2114,6 +2820,49 @@
     "SVK"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AND",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CHE",
+    "DNK",
+    "ENG",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MNE",
+    "NIR",
+    "NLD",
+    "NOR",
+    "ROU",
+    "RUS",
+    "SCT",
+    "SMR",
+    "SRB",
+    "SVN",
+    "SWE",
+    "TUR",
+    "UKR",
+    "VAT",
+    "WLS",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Prague",
@@ -2135,6 +2884,7 @@
     9.678,
     50.962
    ],
+   "landlocked": false,
    "land": [
     "AUT",
     "BEL",
@@ -2155,6 +2905,41 @@
     "RUS",
     "SCT",
     "SWE"
+   ],
+   "air": [
+    "ALB",
+    "AND",
+    "BGR",
+    "BIH",
+    "BLR",
+    "DZA",
+    "ESP",
+    "FIN",
+    "FRO",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LIE",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NIR",
+    "PRT",
+    "ROU",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "TUN",
+    "TUR",
+    "UKR",
+    "VAT",
+    "WLS",
+    "XKX"
    ],
    "cities": [
     {
@@ -2201,6 +2986,7 @@
     42.499,
     11.976
    ],
+   "landlocked": false,
    "land": [
     "ERI",
     "ETH",
@@ -2209,6 +2995,14 @@
    "sea": [
     "SAU",
     "YEM"
+   ],
+   "air": [
+    "EGY",
+    "KEN",
+    "OMN",
+    "SDN",
+    "SSD",
+    "UGA"
    ],
    "cities": [
     {
@@ -2231,6 +3025,7 @@
     -61.345,
     15.459
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ATG",
@@ -2243,6 +3038,16 @@
     "USA",
     "VCT",
     "VEN"
+   ],
+   "air": [
+    "BRA",
+    "COL",
+    "DOM",
+    "ENG",
+    "GUY",
+    "HTI",
+    "NLD",
+    "SUR"
    ],
    "cities": [
     {
@@ -2265,6 +3070,7 @@
     9.018,
     55.967
    ],
+   "landlocked": false,
    "land": [
     "DEU"
    ],
@@ -2284,6 +3090,30 @@
     "RUS",
     "SCT",
     "SWE"
+   ],
+   "air": [
+    "AUT",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CZE",
+    "FRO",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LIE",
+    "LUX",
+    "MCO",
+    "MDA",
+    "NIR",
+    "ROU",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "UKR",
+    "WLS"
    ],
    "cities": [
     {
@@ -2336,6 +3166,7 @@
     -70.654,
     19.104
    ],
+   "landlocked": false,
    "land": [
     "HTI"
    ],
@@ -2349,6 +3180,19 @@
     "NLD",
     "USA",
     "VEN"
+   ],
+   "air": [
+    "ATG",
+    "BRB",
+    "DMA",
+    "FRA",
+    "GRD",
+    "HND",
+    "LCA",
+    "NIC",
+    "PAN",
+    "TTO",
+    "VCT"
    ],
    "cities": [
     {
@@ -2377,6 +3221,7 @@
     2.808,
     27.397
    ],
+   "landlocked": false,
    "land": [
     "ESH",
     "LBY",
@@ -2392,6 +3237,34 @@
     "ITA",
     "MLT",
     "PRT"
+   ],
+   "air": [
+    "ALB",
+    "AND",
+    "AUT",
+    "BEN",
+    "BFA",
+    "BIH",
+    "CHE",
+    "CIV",
+    "CMR",
+    "DEU",
+    "GHA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "LIE",
+    "MCO",
+    "MKD",
+    "MNE",
+    "NGA",
+    "SMR",
+    "SRB",
+    "SVN",
+    "TCD",
+    "TGO",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -2444,11 +3317,20 @@
     -78.188,
     -1.259
    ],
+   "landlocked": false,
    "land": [
     "COL",
     "PER"
    ],
    "sea": [],
+   "air": [
+    "BOL",
+    "BRA",
+    "CRI",
+    "NIC",
+    "PAN",
+    "VEN"
+   ],
    "cities": [
     {
      "name": "Quito",
@@ -2488,6 +3370,7 @@
     29.446,
     26.186
    ],
+   "landlocked": false,
    "land": [
     "ISR",
     "LBY",
@@ -2503,6 +3386,27 @@
     "SAU",
     "SYR",
     "TUR"
+   ],
+   "air": [
+    "ALB",
+    "BGR",
+    "CAF",
+    "DJI",
+    "ETH",
+    "IRN",
+    "IRQ",
+    "ITA",
+    "KWT",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NER",
+    "SRB",
+    "SSD",
+    "TCD",
+    "TUN",
+    "XKX",
+    "YEM"
    ],
    "cities": [
     {
@@ -2567,6 +3471,7 @@
     -1.402,
     52.61
    ],
+   "landlocked": false,
    "land": [
     "SCT",
     "WLS"
@@ -2593,6 +3498,39 @@
     "NLD",
     "NOR",
     "USA"
+   ],
+   "air": [
+    "AND",
+    "ATG",
+    "AUT",
+    "BIH",
+    "BLZ",
+    "CHE",
+    "COL",
+    "CRI",
+    "CZE",
+    "DMA",
+    "FRO",
+    "GTM",
+    "HRV",
+    "HUN",
+    "ISL",
+    "ITA",
+    "KNA",
+    "LIE",
+    "LTU",
+    "LUX",
+    "MCO",
+    "PAN",
+    "POL",
+    "PRT",
+    "RUS",
+    "SLV",
+    "SMR",
+    "SVK",
+    "SVN",
+    "SWE",
+    "VEN"
    ],
    "cities": [
     {
@@ -2645,6 +3583,7 @@
     38.286,
     15.787
    ],
+   "landlocked": false,
    "land": [
     "DJI",
     "ETH",
@@ -2655,6 +3594,13 @@
     "SAU",
     "SOM",
     "YEM"
+   ],
+   "air": [
+    "JOR",
+    "KEN",
+    "OMN",
+    "SSD",
+    "UGA"
    ],
    "cities": [
     {
@@ -2683,6 +3629,7 @@
     -12.63,
     23.968
    ],
+   "landlocked": false,
    "land": [
     "DZA",
     "MAR",
@@ -2690,6 +3637,17 @@
    ],
    "sea": [
     "SEN"
+   ],
+   "air": [
+    "BFA",
+    "CPV",
+    "ESP",
+    "GIN",
+    "GMB",
+    "GNB",
+    "MLI",
+    "PRT",
+    "SLE"
    ],
    "cities": [
     {
@@ -2712,6 +3670,7 @@
     -3.465,
     40.091
    ],
+   "landlocked": false,
    "land": [
     "AND",
     "FRA",
@@ -2724,6 +3683,37 @@
     "MAR",
     "MCO",
     "TUN"
+   ],
+   "air": [
+    "ALB",
+    "AUT",
+    "BEL",
+    "BIH",
+    "CHE",
+    "CZE",
+    "DEU",
+    "ESH",
+    "HRV",
+    "HUN",
+    "IRL",
+    "LBY",
+    "LIE",
+    "LUX",
+    "MLI",
+    "MLT",
+    "MNE",
+    "MRT",
+    "NIR",
+    "NLD",
+    "POL",
+    "SCT",
+    "SEN",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "VAT",
+    "WLS"
    ],
    "cities": [
     {
@@ -2794,6 +3784,7 @@
     25.867,
     58.725
    ],
+   "landlocked": false,
    "land": [
     "LVA",
     "RUS"
@@ -2806,6 +3797,20 @@
     "NOR",
     "POL",
     "SWE"
+   ],
+   "air": [
+    "AUT",
+    "BEL",
+    "BLR",
+    "CZE",
+    "HUN",
+    "MDA",
+    "NLD",
+    "ROU",
+    "SCT",
+    "SVK",
+    "SVN",
+    "UKR"
    ],
    "cities": [
     {
@@ -2828,6 +3833,7 @@
     39.089,
     8.033
    ],
+   "landlocked": true,
    "land": [
     "DJI",
     "ERI",
@@ -2837,6 +3843,19 @@
     "SSD"
    ],
    "sea": [],
+   "air": [
+    "BDI",
+    "CAF",
+    "COD",
+    "EGY",
+    "OMN",
+    "RWA",
+    "SAU",
+    "TCD",
+    "TZA",
+    "UGA",
+    "YEM"
+   ],
    "cities": [
     {
      "name": "Addis Ababa",
@@ -2882,6 +3901,7 @@
     27.276,
     63.252
    ],
+   "landlocked": false,
    "land": [
     "NOR",
     "RUS",
@@ -2893,6 +3913,18 @@
     "LTU",
     "LVA",
     "POL"
+   ],
+   "air": [
+    "AUT",
+    "BLR",
+    "CZE",
+    "DEU",
+    "HUN",
+    "MDA",
+    "NLD",
+    "SCT",
+    "SVK",
+    "UKR"
    ],
    "cities": [
     {
@@ -2939,12 +3971,18 @@
     177.975,
     -17.826
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "TON",
     "TUV",
     "VUT",
     "WSM"
+   ],
+   "air": [
+    "FRA",
+    "NZL",
+    "USA"
    ],
    "cities": [
     {
@@ -2967,6 +4005,7 @@
     2.552,
     46.696
    ],
+   "landlocked": false,
    "land": [
     "AND",
     "BEL",
@@ -3013,6 +4052,45 @@
     "VEN",
     "VUT",
     "WLS"
+   ],
+   "air": [
+    "ALB",
+    "AUT",
+    "BGR",
+    "BIH",
+    "BLR",
+    "COL",
+    "CZE",
+    "DOM",
+    "FJI",
+    "FRO",
+    "GRC",
+    "HTI",
+    "HUN",
+    "KEN",
+    "LBY",
+    "LIE",
+    "LTU",
+    "LVA",
+    "MAR",
+    "MKD",
+    "MLT",
+    "MNE",
+    "MWI",
+    "NOR",
+    "POL",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SOM",
+    "SRB",
+    "SVK",
+    "SWE",
+    "UKR",
+    "VAT",
+    "XKX",
+    "ZAF",
+    "ZMB"
    ],
    "cities": [
     {
@@ -3101,11 +4179,24 @@
     -7.058,
     62.186
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ISL",
     "NOR",
     "SCT"
+   ],
+   "air": [
+    "BEL",
+    "DEU",
+    "DNK",
+    "ENG",
+    "FRA",
+    "IRL",
+    "NIR",
+    "NLD",
+    "SWE",
+    "WLS"
    ],
    "cities": [
     {
@@ -3128,11 +4219,19 @@
     158.234,
     6.888
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "MHL",
     "NRU",
     "PLW"
+   ],
+   "air": [
+    "IDN",
+    "KIR",
+    "PHL",
+    "PNG",
+    "USA"
    ],
    "cities": [
     {
@@ -3155,6 +4254,7 @@
     11.836,
     -0.438
    ],
+   "landlocked": false,
    "land": [
     "CMR",
     "COG",
@@ -3165,6 +4265,14 @@
     "COD",
     "NGA",
     "STP"
+   ],
+   "air": [
+    "BEN",
+    "CAF",
+    "GHA",
+    "NER",
+    "TCD",
+    "TGO"
    ],
    "cities": [
     {
@@ -3199,6 +4307,7 @@
     43.736,
     41.87
    ],
+   "landlocked": false,
    "land": [
     "ARM",
     "AZE",
@@ -3207,6 +4316,26 @@
    ],
    "sea": [
     "UKR"
+   ],
+   "air": [
+    "BGR",
+    "BLR",
+    "CYP",
+    "GRC",
+    "IRN",
+    "IRQ",
+    "ISR",
+    "JOR",
+    "KAZ",
+    "KWT",
+    "LBN",
+    "MDA",
+    "PSE",
+    "ROU",
+    "SAU",
+    "SYR",
+    "TKM",
+    "UZB"
    ],
    "cities": [
     {
@@ -3241,6 +4370,7 @@
     -1.037,
     7.718
    ],
+   "landlocked": false,
    "land": [
     "BFA",
     "CIV",
@@ -3250,6 +4380,21 @@
     "BEN",
     "LBR",
     "NGA"
+   ],
+   "air": [
+    "CMR",
+    "DZA",
+    "GAB",
+    "GIN",
+    "GMB",
+    "GNB",
+    "GNQ",
+    "MLI",
+    "MRT",
+    "NER",
+    "SEN",
+    "SLE",
+    "STP"
    ],
    "cities": [
     {
@@ -3272,6 +4417,7 @@
     -10.016,
     10.619
    ],
+   "landlocked": false,
    "land": [
     "CIV",
     "GNB",
@@ -3283,6 +4429,17 @@
    "sea": [
     "GMB",
     "MRT"
+   ],
+   "air": [
+    "BEN",
+    "BFA",
+    "CPV",
+    "ESH",
+    "GHA",
+    "MAR",
+    "NER",
+    "NGA",
+    "TGO"
    ],
    "cities": [
     {
@@ -3317,6 +4474,7 @@
     -14.998,
     13.642
    ],
+   "landlocked": false,
    "land": [
     "SEN"
    ],
@@ -3326,6 +4484,15 @@
     "GNB",
     "MRT",
     "SLE"
+   ],
+   "air": [
+    "BFA",
+    "CIV",
+    "ESH",
+    "GHA",
+    "LBR",
+    "MAR",
+    "MLI"
    ],
    "cities": [
     {
@@ -3348,6 +4515,7 @@
     -14.524,
     12.164
    ],
+   "landlocked": false,
    "land": [
     "GIN",
     "SEN"
@@ -3357,6 +4525,15 @@
     "LBR",
     "MRT",
     "SLE"
+   ],
+   "air": [
+    "BFA",
+    "CIV",
+    "CPV",
+    "ESH",
+    "GHA",
+    "MAR",
+    "MLI"
    ],
    "cities": [
     {
@@ -3379,6 +4556,7 @@
     10.467,
     1.584
    ],
+   "landlocked": false,
    "land": [
     "CMR",
     "GAB"
@@ -3387,6 +4565,18 @@
     "COG",
     "NGA",
     "STP"
+   ],
+   "air": [
+    "AGO",
+    "BEN",
+    "BFA",
+    "CAF",
+    "CIV",
+    "COD",
+    "GHA",
+    "NER",
+    "TCD",
+    "TGO"
    ],
    "cities": [
     {
@@ -3409,6 +4599,7 @@
     21.726,
     39.493
    ],
+   "landlocked": false,
    "land": [
     "ALB",
     "BGR",
@@ -3426,6 +4617,36 @@
     "MNE",
     "ROU",
     "UKR"
+   ],
+   "air": [
+    "AUT",
+    "BLR",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DZA",
+    "FRA",
+    "GEO",
+    "HUN",
+    "IRQ",
+    "ISR",
+    "JOR",
+    "LBN",
+    "LIE",
+    "MCO",
+    "MDA",
+    "POL",
+    "PSE",
+    "RUS",
+    "SAU",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SYR",
+    "TUN",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -3454,6 +4675,7 @@
     -61.68,
     12.113
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ATG",
@@ -3466,6 +4688,15 @@
     "TTO",
     "VCT",
     "VEN"
+   ],
+   "air": [
+    "BRA",
+    "COL",
+    "DOM",
+    "HTI",
+    "NLD",
+    "SUR",
+    "USA"
    ],
    "cities": [
     {
@@ -3488,6 +4719,7 @@
     -90.497,
     14.982
    ],
+   "landlocked": false,
    "land": [
     "BLZ",
     "HND",
@@ -3497,6 +4729,13 @@
    "sea": [
     "CRI",
     "NIC"
+   ],
+   "air": [
+    "CUB",
+    "ENG",
+    "JAM",
+    "PAN",
+    "USA"
    ],
    "cities": [
     {
@@ -3525,6 +4764,7 @@
     -58.943,
     5.124
    ],
+   "landlocked": false,
    "land": [
     "BRA",
     "SUR",
@@ -3537,6 +4777,15 @@
     "LCA",
     "TTO",
     "VCT"
+   ],
+   "air": [
+    "ATG",
+    "COL",
+    "DMA",
+    "KNA",
+    "NLD",
+    "PER",
+    "USA"
    ],
    "cities": [
     {
@@ -3559,6 +4808,7 @@
     -86.888,
     14.795
    ],
+   "landlocked": false,
    "land": [
     "GTM",
     "NIC",
@@ -3572,6 +4822,14 @@
     "JAM",
     "MEX",
     "PAN"
+   ],
+   "air": [
+    "BHS",
+    "COL",
+    "DOM",
+    "HTI",
+    "USA",
+    "VEN"
    ],
    "cities": [
     {
@@ -3594,6 +4852,7 @@
     16.372,
     45.806
    ],
+   "landlocked": false,
    "land": [
     "BIH",
     "HUN",
@@ -3607,6 +4866,40 @@
     "GRC",
     "ITA",
     "MCO"
+   ],
+   "air": [
+    "AND",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BLR",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DZA",
+    "ENG",
+    "ESP",
+    "LBY",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MDA",
+    "MKD",
+    "MLT",
+    "NLD",
+    "POL",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SVK",
+    "SWE",
+    "TUN",
+    "TUR",
+    "UKR",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -3629,6 +4922,7 @@
     -72.224,
     19.264
    ],
+   "landlocked": false,
    "land": [
     "DOM"
    ],
@@ -3639,6 +4933,21 @@
     "ENG",
     "JAM",
     "USA"
+   ],
+   "air": [
+    "ATG",
+    "CRI",
+    "DMA",
+    "FRA",
+    "GRD",
+    "HND",
+    "KNA",
+    "LCA",
+    "NIC",
+    "NLD",
+    "PAN",
+    "VCT",
+    "VEN"
    ],
    "cities": [
     {
@@ -3661,6 +4970,7 @@
     19.448,
     47.087
    ],
+   "landlocked": true,
    "land": [
     "AUT",
     "HRV",
@@ -3671,6 +4981,45 @@
     "UKR"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AND",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DZA",
+    "ENG",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GRC",
+    "ITA",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NLD",
+    "NOR",
+    "POL",
+    "RUS",
+    "SMR",
+    "SWE",
+    "TUN",
+    "TUR",
+    "VAT",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Budapest",
@@ -3692,6 +5041,7 @@
     101.893,
     -0.954
    ],
+   "landlocked": false,
    "land": [
     "MYS",
     "PNG",
@@ -3708,6 +5058,11 @@
     "SGP",
     "THA",
     "VNM"
+   ],
+   "air": [
+    "FSM",
+    "KHM",
+    "LAO"
    ],
    "cities": [
     {
@@ -3796,6 +5151,7 @@
     79.358,
     22.687
    ],
+   "landlocked": false,
    "land": [
     "BGD",
     "BTN",
@@ -3811,6 +5167,22 @@
     "MDV",
     "MYS",
     "THA"
+   ],
+   "air": [
+    "AFG",
+    "ARE",
+    "IRN",
+    "KAZ",
+    "KGZ",
+    "KHM",
+    "LAO",
+    "OMN",
+    "SAU",
+    "SGP",
+    "TJK",
+    "TKM",
+    "UZB",
+    "VNM"
    ],
    "cities": [
     {
@@ -3899,6 +5271,7 @@
     -7.799,
     53.079
    ],
+   "landlocked": false,
    "land": [
     "NIR"
    ],
@@ -3908,6 +5281,24 @@
     "FRA",
     "SCT",
     "WLS"
+   ],
+   "air": [
+    "AND",
+    "AUT",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "FRO",
+    "ISL",
+    "ITA",
+    "LIE",
+    "LUX",
+    "NLD",
+    "NOR",
+    "PRT",
+    "SWE"
    ],
    "cities": [
     {
@@ -3930,6 +5321,7 @@
     54.931,
     32.166
    ],
+   "landlocked": false,
    "land": [
     "AFG",
     "ARM",
@@ -3948,6 +5340,23 @@
     "QAT",
     "RUS",
     "SAU"
+   ],
+   "air": [
+    "CHN",
+    "CYP",
+    "EGY",
+    "GEO",
+    "IND",
+    "ISR",
+    "JOR",
+    "KGZ",
+    "LBN",
+    "PSE",
+    "SYR",
+    "TJK",
+    "UKR",
+    "UZB",
+    "YEM"
    ],
    "cities": [
     {
@@ -4018,6 +5427,7 @@
     43.262,
     33.094
    ],
+   "landlocked": false,
    "land": [
     "IRN",
     "JOR",
@@ -4029,6 +5439,29 @@
    "sea": [
     "BHR",
     "QAT"
+   ],
+   "air": [
+    "AFG",
+    "ARE",
+    "ARM",
+    "AZE",
+    "CYP",
+    "EGY",
+    "GEO",
+    "GRC",
+    "ISR",
+    "KAZ",
+    "LBN",
+    "LBY",
+    "OMN",
+    "PAK",
+    "PSE",
+    "RUS",
+    "SDN",
+    "TKM",
+    "UKR",
+    "UZB",
+    "YEM"
    ],
    "cities": [
     {
@@ -4075,11 +5508,19 @@
     -18.674,
     64.779
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "DNK",
     "FRO",
     "NOR"
+   ],
+   "air": [
+    "ENG",
+    "IRL",
+    "NIR",
+    "SCT",
+    "SWE"
    ],
    "cities": [
     {
@@ -4102,6 +5543,7 @@
     34.848,
     30.911
    ],
+   "landlocked": false,
    "land": [
     "EGY",
     "JOR",
@@ -4113,6 +5555,20 @@
     "CYP",
     "SAU",
     "TUR"
+   ],
+   "air": [
+    "ARM",
+    "AZE",
+    "BGR",
+    "GEO",
+    "GRC",
+    "IRN",
+    "IRQ",
+    "KWT",
+    "LBY",
+    "RUS",
+    "SDN",
+    "UKR"
    ],
    "cities": [
     {
@@ -4141,6 +5597,7 @@
     11.077,
     44.732
    ],
+   "landlocked": false,
    "land": [
     "AUT",
     "CHE",
@@ -4162,6 +5619,40 @@
     "MNE",
     "TUN",
     "TUR"
+   ],
+   "air": [
+    "AND",
+    "BEL",
+    "BGR",
+    "BLR",
+    "CZE",
+    "DEU",
+    "DNK",
+    "EGY",
+    "ENG",
+    "HUN",
+    "IRL",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MAR",
+    "MDA",
+    "MKD",
+    "NIR",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "RUS",
+    "SCT",
+    "SRB",
+    "SVK",
+    "SWE",
+    "UKR",
+    "WLS",
+    "XKX"
    ],
    "cities": [
     {
@@ -4250,6 +5741,7 @@
     -77.319,
     18.137
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "BHS",
@@ -4259,6 +5751,18 @@
     "HND",
     "HTI",
     "NIC"
+   ],
+   "air": [
+    "BLZ",
+    "COL",
+    "CRI",
+    "GTM",
+    "MEX",
+    "NLD",
+    "PAN",
+    "SLV",
+    "USA",
+    "VEN"
    ],
    "cities": [
     {
@@ -4281,6 +5785,7 @@
     36.376,
     30.805
    ],
+   "landlocked": false,
    "land": [
     "IRQ",
     "ISR",
@@ -4292,6 +5797,22 @@
     "CYP",
     "EGY",
     "LBN"
+   ],
+   "air": [
+    "ARM",
+    "AZE",
+    "BGR",
+    "BHR",
+    "ERI",
+    "GEO",
+    "GRC",
+    "IRN",
+    "KWT",
+    "LBY",
+    "RUS",
+    "SDN",
+    "TUR",
+    "UKR"
    ],
    "cities": [
     {
@@ -4314,6 +5835,7 @@
     138.442,
     36.143
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "CHN",
@@ -4323,6 +5845,7 @@
     "RUS",
     "TWN"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Tokyo",
@@ -4410,12 +5933,22 @@
     77.13,
     35.341
    ],
+   "landlocked": true,
    "land": [
     "CHN",
     "IND",
     "PAK"
    ],
    "sea": [],
+   "air": [
+    "AFG",
+    "KAZ",
+    "KGZ",
+    "NPL",
+    "TJK",
+    "TKM",
+    "UZB"
+   ],
    "cities": []
   },
   {
@@ -4430,6 +5963,7 @@
     68.686,
     49.054
    ],
+   "landlocked": true,
    "land": [
     "CHN",
     "KGZ",
@@ -4441,6 +5975,21 @@
     "ARM",
     "AZE",
     "IRN"
+   ],
+   "air": [
+    "AFG",
+    "BLR",
+    "GEO",
+    "IND",
+    "IRQ",
+    "KAS",
+    "MDA",
+    "MNG",
+    "PAK",
+    "SYR",
+    "TJK",
+    "TUR",
+    "UKR"
    ],
    "cities": [
     {
@@ -4529,6 +6078,7 @@
     37.908,
     0.549
    ],
+   "landlocked": false,
    "land": [
     "ETH",
     "SOM",
@@ -4537,6 +6087,21 @@
     "UGA"
    ],
    "sea": [],
+   "air": [
+    "BDI",
+    "CAF",
+    "COD",
+    "COM",
+    "DJI",
+    "ERI",
+    "FRA",
+    "MOZ",
+    "MWI",
+    "RWA",
+    "SDN",
+    "YEM",
+    "ZMB"
+   ],
    "cities": [
     {
      "name": "Nairobi",
@@ -4576,6 +6141,7 @@
     74.533,
     41.669
    ],
+   "landlocked": true,
    "land": [
     "CHN",
     "KAZ",
@@ -4583,6 +6149,17 @@
     "UZB"
    ],
    "sea": [],
+   "air": [
+    "AFG",
+    "IND",
+    "IRN",
+    "KAS",
+    "MNG",
+    "NPL",
+    "PAK",
+    "RUS",
+    "TKM"
+   ],
    "cities": [
     {
      "name": "Bishkek",
@@ -4604,6 +6181,7 @@
     104.505,
     12.648
    ],
+   "landlocked": false,
    "land": [
     "LAO",
     "THA",
@@ -4612,6 +6190,14 @@
    "sea": [
     "MMR",
     "MYS"
+   ],
+   "air": [
+    "BRN",
+    "CHN",
+    "IDN",
+    "IND",
+    "PHL",
+    "SGP"
    ],
    "cities": [
     {
@@ -4646,11 +6232,15 @@
     -157.385,
     1.82
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "MHL",
     "NRU",
     "TUV"
+   ],
+   "air": [
+    "FSM"
    ],
    "cities": [
     {
@@ -4673,6 +6263,7 @@
     -62.758,
     17.337
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ATG",
@@ -4684,6 +6275,17 @@
     "LCA",
     "USA",
     "VCT"
+   ],
+   "air": [
+    "BHS",
+    "COL",
+    "CUB",
+    "ENG",
+    "GUY",
+    "HTI",
+    "NLD",
+    "TTO",
+    "VEN"
    ],
    "cities": [
     {
@@ -4706,12 +6308,18 @@
     128.13,
     36.385
    ],
+   "landlocked": false,
    "land": [
     "PRK"
    ],
    "sea": [
     "CHN",
     "JPN"
+   ],
+   "air": [
+    "MNG",
+    "RUS",
+    "TWN"
    ],
    "cities": [
     {
@@ -4758,6 +6366,7 @@
     47.314,
     29.414
    ],
+   "landlocked": false,
    "land": [
     "IRQ",
     "SAU"
@@ -4767,6 +6376,25 @@
     "BHR",
     "IRN",
     "QAT"
+   ],
+   "air": [
+    "AFG",
+    "ARM",
+    "AZE",
+    "EGY",
+    "GEO",
+    "ISR",
+    "JOR",
+    "LBN",
+    "OMN",
+    "PAK",
+    "PSE",
+    "RUS",
+    "SDN",
+    "SYR",
+    "TKM",
+    "TUR",
+    "YEM"
    ],
    "cities": [
     {
@@ -4789,6 +6417,7 @@
     102.534,
     19.432
    ],
+   "landlocked": true,
    "land": [
     "CHN",
     "KHM",
@@ -4797,6 +6426,14 @@
     "VNM"
    ],
    "sea": [],
+   "air": [
+    "BGD",
+    "BTN",
+    "IDN",
+    "IND",
+    "MYS",
+    "PHL"
+   ],
    "cities": [
     {
      "name": "Vientiane",
@@ -4818,6 +6455,7 @@
     35.993,
     34.133
    ],
+   "landlocked": false,
    "land": [
     "ISR",
     "SYR"
@@ -4829,6 +6467,21 @@
     "PSE",
     "SAU",
     "TUR"
+   ],
+   "air": [
+    "ARM",
+    "AZE",
+    "BGR",
+    "GEO",
+    "GRC",
+    "IRN",
+    "IRQ",
+    "KWT",
+    "LBY",
+    "ROU",
+    "RUS",
+    "SDN",
+    "UKR"
    ],
    "cities": [
     {
@@ -4851,6 +6504,7 @@
     -9.46,
     6.447
    ],
+   "landlocked": false,
    "land": [
     "CIV",
     "GIN",
@@ -4859,6 +6513,17 @@
    "sea": [
     "GHA",
     "GNB"
+   ],
+   "air": [
+    "BEN",
+    "BFA",
+    "GMB",
+    "MLI",
+    "MRT",
+    "NER",
+    "NGA",
+    "SEN",
+    "TGO"
    ],
    "cities": [
     {
@@ -4881,6 +6546,7 @@
     18.011,
     26.639
    ],
+   "landlocked": false,
    "land": [
     "DZA",
     "EGY",
@@ -4894,6 +6560,36 @@
     "ITA",
     "MLT",
     "TUR"
+   ],
+   "air": [
+    "ALB",
+    "BGR",
+    "BIH",
+    "CAF",
+    "CMR",
+    "CYP",
+    "ESP",
+    "FRA",
+    "HRV",
+    "IRQ",
+    "ISR",
+    "JOR",
+    "LBN",
+    "MAR",
+    "MCO",
+    "MKD",
+    "MLI",
+    "MNE",
+    "NGA",
+    "PSE",
+    "ROU",
+    "SAU",
+    "SMR",
+    "SRB",
+    "SSD",
+    "SYR",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -4952,6 +6648,7 @@
     -60.98,
     13.892
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ATG",
@@ -4965,6 +6662,14 @@
     "USA",
     "VCT",
     "VEN"
+   ],
+   "air": [
+    "BRA",
+    "COL",
+    "DOM",
+    "HTI",
+    "NLD",
+    "SUR"
    ],
    "cities": [
     {
@@ -4987,11 +6692,56 @@
     9.559,
     47.111
    ],
+   "landlocked": true,
    "land": [
     "AUT",
     "CHE"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AND",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DZA",
+    "ENG",
+    "ESP",
+    "FRA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NLD",
+    "NOR",
+    "POL",
+    "ROU",
+    "RUS",
+    "SCT",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "TUN",
+    "UKR",
+    "VAT",
+    "WLS",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Vaduz",
@@ -5013,12 +6763,14 @@
     80.705,
     7.581
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "IDN",
     "IND",
     "MDV"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Colombo",
@@ -5046,10 +6798,19 @@
     28.247,
     -29.48
    ],
+   "landlocked": true,
    "land": [
     "ZAF"
    ],
    "sea": [],
+   "air": [
+    "BWA",
+    "MOZ",
+    "NAM",
+    "SWZ",
+    "ZMB",
+    "ZWE"
+   ],
    "cities": [
     {
      "name": "Maseru",
@@ -5071,6 +6832,7 @@
     24.09,
     55.104
    ],
+   "landlocked": false,
    "land": [
     "BLR",
     "LTU",
@@ -5084,6 +6846,33 @@
     "EST",
     "FIN",
     "SWE"
+   ],
+   "air": [
+    "ALB",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "CHE",
+    "CZE",
+    "ENG",
+    "FRA",
+    "HRV",
+    "HUN",
+    "ITA",
+    "LIE",
+    "LUX",
+    "MDA",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "ROU",
+    "SRB",
+    "SVK",
+    "SVN",
+    "UKR",
+    "XKX"
    ],
    "cities": [
     {
@@ -5106,12 +6895,51 @@
     6.078,
     49.734
    ],
+   "landlocked": true,
    "land": [
     "BEL",
     "DEU",
     "FRA"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AND",
+    "AUT",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CZE",
+    "DNK",
+    "ENG",
+    "ESP",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LIE",
+    "LTU",
+    "LVA",
+    "MCO",
+    "MNE",
+    "NIR",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "RUS",
+    "SCT",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "UKR",
+    "VAT",
+    "WLS",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Luxembourg",
@@ -5133,6 +6961,7 @@
     25.459,
     57.067
    ],
+   "landlocked": false,
    "land": [
     "BLR",
     "EST",
@@ -5146,6 +6975,27 @@
     "NOR",
     "POL",
     "SWE"
+   ],
+   "air": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "CHE",
+    "CZE",
+    "FRA",
+    "HRV",
+    "HUN",
+    "ITA",
+    "LIE",
+    "LUX",
+    "MDA",
+    "NLD",
+    "ROU",
+    "SRB",
+    "SVK",
+    "SVN",
+    "UKR"
    ],
    "cities": [
     {
@@ -5168,6 +7018,7 @@
     -7.187,
     31.651
    ],
+   "landlocked": false,
    "land": [
     "DZA",
     "ESH"
@@ -5177,6 +7028,19 @@
     "MRT",
     "PRT",
     "SEN"
+   ],
+   "air": [
+    "AND",
+    "CPV",
+    "FRA",
+    "GIN",
+    "GMB",
+    "GNB",
+    "ITA",
+    "LBY",
+    "MCO",
+    "MLI",
+    "TUN"
    ],
    "cities": [
     {
@@ -5235,6 +7099,7 @@
     7.398,
     43.74
    ],
+   "landlocked": false,
    "land": [
     "FRA"
    ],
@@ -5243,6 +7108,41 @@
     "HRV",
     "ITA",
     "SVN"
+   ],
+   "air": [
+    "ALB",
+    "AND",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DZA",
+    "ENG",
+    "GRC",
+    "HUN",
+    "LBY",
+    "LIE",
+    "LUX",
+    "MAR",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NLD",
+    "POL",
+    "PRT",
+    "ROU",
+    "SMR",
+    "SRB",
+    "SVK",
+    "TUN",
+    "UKR",
+    "VAT",
+    "WLS",
+    "XKX"
    ],
    "cities": [
     {
@@ -5265,11 +7165,48 @@
     28.488,
     47.435
    ],
+   "landlocked": true,
    "land": [
     "ROU",
     "UKR"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "ARM",
+    "AUT",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "EST",
+    "FIN",
+    "GEO",
+    "GRC",
+    "HRV",
+    "HUN",
+    "ITA",
+    "KAZ",
+    "LIE",
+    "LTU",
+    "LVA",
+    "MKD",
+    "MNE",
+    "POL",
+    "RUS",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "SYR",
+    "TUR",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Chișinău",
@@ -5291,6 +7228,7 @@
     46.704,
     -18.628
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "COM",
@@ -5298,6 +7236,14 @@
     "MOZ",
     "MUS",
     "SYC"
+   ],
+   "air": [
+    "MWI",
+    "SWZ",
+    "TZA",
+    "ZAF",
+    "ZMB",
+    "ZWE"
    ],
    "cities": [
     {
@@ -5344,12 +7290,14 @@
     73.508,
     4.174
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ENG",
     "IND",
     "LKA"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Malé",
@@ -5371,6 +7319,7 @@
     -102.289,
     23.92
    ],
+   "landlocked": false,
    "land": [
     "BLZ",
     "GTM",
@@ -5382,6 +7331,12 @@
     "HND",
     "NIC",
     "SLV"
+   ],
+   "air": [
+    "BHS",
+    "CRI",
+    "JAM",
+    "PAN"
    ],
    "cities": [
     {
@@ -5470,12 +7425,14 @@
     171.194,
     7.083
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FSM",
     "KIR",
     "NRU"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Majuro",
@@ -5497,6 +7454,7 @@
     21.556,
     41.558
    ],
+   "landlocked": true,
    "land": [
     "ALB",
     "BGR",
@@ -5505,6 +7463,39 @@
     "XKX"
    ],
    "sea": [],
+   "air": [
+    "AUT",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DZA",
+    "EGY",
+    "FRA",
+    "HRV",
+    "HUN",
+    "ITA",
+    "LBY",
+    "LIE",
+    "LTU",
+    "MCO",
+    "MDA",
+    "MLT",
+    "MNE",
+    "POL",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SVK",
+    "SVN",
+    "SYR",
+    "TUN",
+    "TUR",
+    "UKR",
+    "VAT"
+   ],
    "cities": [
     {
      "name": "Skopje",
@@ -5526,6 +7517,7 @@
     -2.038,
     18.693
    ],
+   "landlocked": true,
    "land": [
     "BFA",
     "CIV",
@@ -5536,6 +7528,23 @@
     "SEN"
    ],
    "sea": [],
+   "air": [
+    "BEN",
+    "CMR",
+    "CPV",
+    "ESH",
+    "ESP",
+    "GHA",
+    "GMB",
+    "GNB",
+    "LBR",
+    "LBY",
+    "MAR",
+    "NGA",
+    "SLE",
+    "TCD",
+    "TGO"
+   ],
    "cities": [
     {
      "name": "Bamako",
@@ -5587,6 +7596,7 @@
     14.433,
     35.893
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ALB",
@@ -5595,6 +7605,30 @@
     "ITA",
     "LBY",
     "TUN"
+   ],
+   "air": [
+    "AND",
+    "AUT",
+    "BGR",
+    "BIH",
+    "CHE",
+    "DEU",
+    "EGY",
+    "ESP",
+    "FRA",
+    "HRV",
+    "HUN",
+    "LIE",
+    "MCO",
+    "MKD",
+    "MNE",
+    "ROU",
+    "SMR",
+    "SRB",
+    "SVN",
+    "TUR",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -5617,6 +7651,7 @@
     95.804,
     21.574
    ],
+   "landlocked": false,
    "land": [
     "BGD",
     "CHN",
@@ -5629,6 +7664,11 @@
     "KHM",
     "MYS",
     "VNM"
+   ],
+   "air": [
+    "BTN",
+    "NPL",
+    "SGP"
    ],
    "cities": [
     {
@@ -5669,6 +7709,7 @@
     19.144,
     42.803
    ],
+   "landlocked": false,
    "land": [
     "ALB",
     "BIH",
@@ -5681,6 +7722,37 @@
     "ITA",
     "SVN",
     "TUR"
+   ],
+   "air": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "BLR",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DZA",
+    "EGY",
+    "ESP",
+    "FRA",
+    "HUN",
+    "LBY",
+    "LIE",
+    "LTU",
+    "LUX",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MLT",
+    "NLD",
+    "POL",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SVK",
+    "TUN",
+    "UKR",
+    "VAT"
    ],
    "cities": [
     {
@@ -5703,11 +7775,18 @@
     104.15,
     45.997
    ],
+   "landlocked": true,
    "land": [
     "CHN",
     "RUS"
    ],
    "sea": [],
+   "air": [
+    "KAZ",
+    "KGZ",
+    "KOR",
+    "PRK"
+   ],
    "cities": [
     {
      "name": "Ulaanbaatar",
@@ -5753,6 +7832,7 @@
     37.838,
     -13.943
    ],
+   "landlocked": false,
    "land": [
     "MWI",
     "SWZ",
@@ -5765,6 +7845,18 @@
     "COM",
     "FRA",
     "MDG"
+   ],
+   "air": [
+    "AGO",
+    "BDI",
+    "BWA",
+    "COD",
+    "KEN",
+    "LSO",
+    "NAM",
+    "RWA",
+    "SOM",
+    "UGA"
    ],
    "cities": [
     {
@@ -5829,6 +7921,7 @@
     -9.74,
     19.587
    ],
+   "landlocked": false,
    "land": [
     "DZA",
     "ESH",
@@ -5841,6 +7934,19 @@
     "GMB",
     "GNB",
     "MAR"
+   ],
+   "air": [
+    "BEN",
+    "BFA",
+    "CIV",
+    "ESP",
+    "GHA",
+    "LBR",
+    "NER",
+    "NGA",
+    "PRT",
+    "SLE",
+    "TGO"
    ],
    "cities": [
     {
@@ -5887,12 +7993,14 @@
     57.566,
     -20.3
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "COM",
     "FRA",
     "MDG"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Port Louis",
@@ -5914,12 +8022,30 @@
     33.608,
     -13.387
    ],
+   "landlocked": true,
    "land": [
     "MOZ",
     "TZA",
     "ZMB"
    ],
    "sea": [],
+   "air": [
+    "AGO",
+    "BDI",
+    "BWA",
+    "COD",
+    "COM",
+    "FRA",
+    "KEN",
+    "MDG",
+    "NAM",
+    "RWA",
+    "SOM",
+    "SWZ",
+    "UGA",
+    "ZAF",
+    "ZWE"
+   ],
    "cities": [
     {
      "name": "Lilongwe",
@@ -5953,6 +8079,7 @@
     113.837,
     2.529
    ],
+   "landlocked": false,
    "land": [
     "BRN",
     "IDN",
@@ -5966,6 +8093,9 @@
     "PHL",
     "SGP",
     "VNM"
+   ],
+   "air": [
+    "LAO"
    ],
    "cities": [
     {
@@ -6006,6 +8136,7 @@
     17.108,
     -20.575
    ],
+   "landlocked": false,
    "land": [
     "AGO",
     "BWA",
@@ -6013,6 +8144,15 @@
     "ZMB"
    ],
    "sea": [],
+   "air": [
+    "COD",
+    "LSO",
+    "MOZ",
+    "MWI",
+    "SWZ",
+    "TZA",
+    "ZWE"
+   ],
    "cities": [
     {
      "name": "Windhoek",
@@ -6070,6 +8210,7 @@
     9.504,
     17.446
    ],
+   "landlocked": true,
    "land": [
     "BEN",
     "BFA",
@@ -6080,6 +8221,26 @@
     "TCD"
    ],
    "sea": [],
+   "air": [
+    "CAF",
+    "CIV",
+    "CMR",
+    "COD",
+    "COG",
+    "EGY",
+    "GAB",
+    "GHA",
+    "GIN",
+    "GNQ",
+    "LBR",
+    "MRT",
+    "SDN",
+    "SEN",
+    "SSD",
+    "STP",
+    "TGO",
+    "TUN"
+   ],
    "cities": [
     {
      "name": "Niamey",
@@ -6125,6 +8286,7 @@
     7.503,
     9.44
    ],
+   "landlocked": false,
    "land": [
     "BEN",
     "CMR",
@@ -6138,6 +8300,21 @@
     "GNQ",
     "STP",
     "TGO"
+   ],
+   "air": [
+    "AGO",
+    "BFA",
+    "CAF",
+    "COD",
+    "COG",
+    "DZA",
+    "GIN",
+    "LBR",
+    "LBY",
+    "MLI",
+    "MRT",
+    "SDN",
+    "SSD"
    ],
    "cities": [
     {
@@ -6226,6 +8403,7 @@
     -85.069,
     12.671
    ],
+   "landlocked": false,
    "land": [
     "CRI",
     "HND"
@@ -6238,6 +8416,16 @@
     "MEX",
     "PAN",
     "SLV"
+   ],
+   "air": [
+    "BHS",
+    "COL",
+    "CUB",
+    "DOM",
+    "ECU",
+    "HTI",
+    "USA",
+    "VEN"
    ],
    "cities": [
     {
@@ -6260,6 +8448,7 @@
     -6.466,
     54.656
    ],
+   "landlocked": false,
    "land": [
     "IRL"
    ],
@@ -6268,6 +8457,23 @@
     "FRA",
     "SCT",
     "WLS"
+   ],
+   "air": [
+    "AUT",
+    "BEL",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "FRO",
+    "ISL",
+    "ITA",
+    "LUX",
+    "NLD",
+    "NOR",
+    "POL",
+    "SWE"
    ],
    "cities": [
     {
@@ -6290,6 +8496,7 @@
     5.611,
     52.422
    ],
+   "landlocked": false,
    "land": [
     "BEL",
     "DEU"
@@ -6307,6 +8514,53 @@
     "USA",
     "VEN",
     "WLS"
+   ],
+   "air": [
+    "AND",
+    "ATG",
+    "AUT",
+    "BHS",
+    "BIH",
+    "BLR",
+    "BRA",
+    "BRB",
+    "CHE",
+    "CUB",
+    "CZE",
+    "DMA",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRO",
+    "GRD",
+    "GUY",
+    "HRV",
+    "HTI",
+    "HUN",
+    "IRL",
+    "ITA",
+    "JAM",
+    "KNA",
+    "LCA",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MNE",
+    "NIR",
+    "PAN",
+    "PRT",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "TTO",
+    "UKR",
+    "VAT",
+    "VCT"
    ],
    "cities": [
     {
@@ -6347,6 +8601,7 @@
     9.68,
     61.357
    ],
+   "landlocked": false,
    "land": [
     "FIN",
     "RUS",
@@ -6363,6 +8618,25 @@
     "NLD",
     "POL",
     "SCT"
+   ],
+   "air": [
+    "AUT",
+    "BEL",
+    "BLR",
+    "CAN",
+    "CHE",
+    "CZE",
+    "FRA",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LIE",
+    "LTU",
+    "LUX",
+    "NIR",
+    "SVK",
+    "UKR",
+    "WLS"
    ],
    "cities": [
     {
@@ -6421,11 +8695,23 @@
     83.64,
     28.298
    ],
+   "landlocked": true,
    "land": [
     "CHN",
     "IND"
    ],
    "sea": [],
+   "air": [
+    "AFG",
+    "BGD",
+    "BTN",
+    "KAS",
+    "KGZ",
+    "MMR",
+    "PAK",
+    "THA",
+    "TJK"
+   ],
    "cities": [
     {
      "name": "Kathmandu",
@@ -6447,11 +8733,15 @@
     166.933,
     -0.52
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FSM",
     "KIR",
     "MHL"
+   ],
+   "air": [
+    "SLB"
    ],
    "cities": [
     {
@@ -6474,12 +8764,16 @@
     169.27,
     -45.189
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "AUS",
     "TON",
     "USA",
     "WSM"
+   ],
+   "air": [
+    "FJI"
    ],
    "cities": [
     {
@@ -6544,6 +8838,7 @@
     57.337,
     22.12
    ],
+   "landlocked": false,
    "land": [
     "ARE",
     "SAU",
@@ -6555,6 +8850,16 @@
     "PAK",
     "QAT",
     "SOM"
+   ],
+   "air": [
+    "AFG",
+    "DJI",
+    "ERI",
+    "ETH",
+    "IND",
+    "IRQ",
+    "KWT",
+    "TKM"
    ],
    "cities": [
     {
@@ -6577,6 +8882,7 @@
     68.546,
     29.328
    ],
+   "landlocked": false,
    "land": [
     "AFG",
     "CHN",
@@ -6587,6 +8893,20 @@
    "sea": [
     "ARE",
     "OMN"
+   ],
+   "air": [
+    "BHR",
+    "IRQ",
+    "KAZ",
+    "KGZ",
+    "KWT",
+    "NPL",
+    "QAT",
+    "SAU",
+    "TJK",
+    "TKM",
+    "UZB",
+    "YEM"
    ],
    "cities": [
     {
@@ -6657,6 +8977,7 @@
     -80.352,
     8.722
    ],
+   "landlocked": false,
    "land": [
     "COL",
     "CRI"
@@ -6665,6 +8986,21 @@
     "HND",
     "NIC",
     "VEN"
+   ],
+   "air": [
+    "BLZ",
+    "BRA",
+    "CUB",
+    "DOM",
+    "ECU",
+    "ENG",
+    "GTM",
+    "HTI",
+    "JAM",
+    "MEX",
+    "NLD",
+    "PER",
+    "SLV"
    ],
    "cities": [
     {
@@ -6693,6 +9029,7 @@
     -72.9,
     -12.977
    ],
+   "landlocked": false,
    "land": [
     "BOL",
     "BRA",
@@ -6701,6 +9038,14 @@
     "ECU"
    ],
    "sea": [],
+   "air": [
+    "ARG",
+    "CRI",
+    "GUY",
+    "PAN",
+    "PRY",
+    "VEN"
+   ],
    "cities": [
     {
      "name": "Lima",
@@ -6782,6 +9127,7 @@
     122.465,
     11.198
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "BRN",
@@ -6791,6 +9137,12 @@
     "MYS",
     "PLW",
     "TWN"
+   ],
+   "air": [
+    "FSM",
+    "KHM",
+    "LAO",
+    "VNM"
    ],
    "cities": [
     {
@@ -6855,11 +9207,16 @@
     134.58,
     7.518
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FSM",
     "IDN",
     "PHL"
+   ],
+   "air": [
+    "PNG",
+    "USA"
    ],
    "cities": [
     {
@@ -6882,12 +9239,17 @@
     143.91,
     -5.695
    ],
+   "landlocked": false,
    "land": [
     "IDN"
    ],
    "sea": [
     "AUS",
     "SLB"
+   ],
+   "air": [
+    "FSM",
+    "PLW"
    ],
    "cities": [
     {
@@ -6934,6 +9296,7 @@
     19.49,
     51.99
    ],
+   "landlocked": false,
    "land": [
     "BLR",
     "CZE",
@@ -6951,6 +9314,37 @@
     "NLD",
     "NOR",
     "SWE"
+   ],
+   "air": [
+    "ALB",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "CHE",
+    "ENG",
+    "ESP",
+    "FRA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "ITA",
+    "LIE",
+    "LUX",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MNE",
+    "NIR",
+    "ROU",
+    "SCT",
+    "SMR",
+    "SRB",
+    "SVN",
+    "TUR",
+    "VAT",
+    "WLS",
+    "XKX"
    ],
    "cities": [
     {
@@ -6985,6 +9379,7 @@
     126.445,
     39.885
    ],
+   "landlocked": false,
    "land": [
     "CHN",
     "KOR",
@@ -6992,6 +9387,9 @@
    ],
    "sea": [
     "JPN"
+   ],
+   "air": [
+    "MNG"
    ],
    "cities": [
     {
@@ -7026,6 +9424,7 @@
     -8.272,
     39.607
    ],
+   "landlocked": false,
    "land": [
     "ESP"
    ],
@@ -7033,6 +9432,21 @@
     "DZA",
     "FRA",
     "MAR"
+   ],
+   "air": [
+    "AND",
+    "BEL",
+    "CHE",
+    "DEU",
+    "ENG",
+    "ESH",
+    "IRL",
+    "ITA",
+    "LUX",
+    "MCO",
+    "MRT",
+    "NLD",
+    "WLS"
    ],
    "cities": [
     {
@@ -7067,12 +9481,18 @@
     -60.146,
     -21.675
    ],
+   "landlocked": true,
    "land": [
     "ARG",
     "BOL",
     "BRA"
    ],
    "sea": [],
+   "air": [
+    "CHL",
+    "PER",
+    "URY"
+   ],
    "cities": [
     {
      "name": "Asunción",
@@ -7100,6 +9520,7 @@
     35.284,
     32.225
    ],
+   "landlocked": false,
    "land": [
     "EGY",
     "ISR",
@@ -7111,6 +9532,19 @@
     "SAU",
     "SYR",
     "TUR"
+   ],
+   "air": [
+    "ARM",
+    "AZE",
+    "BGR",
+    "GEO",
+    "GRC",
+    "IRN",
+    "IRQ",
+    "KWT",
+    "LBY",
+    "RUS",
+    "SDN"
    ],
    "cities": [
     {
@@ -7139,6 +9573,7 @@
     51.144,
     25.237
    ],
+   "landlocked": false,
    "land": [
     "SAU"
    ],
@@ -7149,6 +9584,12 @@
     "IRQ",
     "KWT",
     "OMN"
+   ],
+   "air": [
+    "AFG",
+    "PAK",
+    "TKM",
+    "YEM"
    ],
    "cities": [
     {
@@ -7171,6 +9612,7 @@
     24.973,
     45.733
    ],
+   "landlocked": false,
    "land": [
     "BGR",
     "HUN",
@@ -7182,6 +9624,44 @@
     "GRC",
     "RUS",
     "TUR"
+   ],
+   "air": [
+    "ALB",
+    "ARM",
+    "AUT",
+    "BEL",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "EST",
+    "FRA",
+    "GEO",
+    "HRV",
+    "ITA",
+    "LBN",
+    "LBY",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NLD",
+    "POL",
+    "SMR",
+    "SVK",
+    "SVN",
+    "SWE",
+    "SYR",
+    "TUN",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -7216,6 +9696,7 @@
     112.341,
     61.593
    ],
+   "landlocked": false,
    "land": [
     "AZE",
     "BLR",
@@ -7243,6 +9724,46 @@
     "TKM",
     "TUR",
     "USA"
+   ],
+   "air": [
+    "AFG",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "CAN",
+    "CHE",
+    "CYP",
+    "CZE",
+    "ENG",
+    "FRA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "IRQ",
+    "ISR",
+    "ITA",
+    "JOR",
+    "KGZ",
+    "KOR",
+    "KWT",
+    "LBN",
+    "LIE",
+    "LUX",
+    "MDA",
+    "MKD",
+    "MNE",
+    "NLD",
+    "PSE",
+    "SAU",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SYR",
+    "TJK",
+    "UZB",
+    "XKX"
    ],
    "cities": [
     {
@@ -7331,6 +9852,7 @@
     30.104,
     -1.897
    ],
+   "landlocked": true,
    "land": [
     "BDI",
     "COD",
@@ -7338,6 +9860,19 @@
     "UGA"
    ],
    "sea": [],
+   "air": [
+    "AGO",
+    "CAF",
+    "COG",
+    "ETH",
+    "KEN",
+    "MOZ",
+    "MWI",
+    "SDN",
+    "SOM",
+    "SSD",
+    "ZMB"
+   ],
    "cities": [
     {
      "name": "Kigali",
@@ -7359,6 +9894,7 @@
     44.7,
     23.807
    ],
+   "landlocked": false,
    "land": [
     "ARE",
     "IRQ",
@@ -7381,6 +9917,21 @@
     "SDN",
     "SOM",
     "SYR"
+   ],
+   "air": [
+    "AFG",
+    "ARM",
+    "AZE",
+    "ETH",
+    "GEO",
+    "GRC",
+    "IND",
+    "LBY",
+    "PAK",
+    "RUS",
+    "SSD",
+    "TKM",
+    "TUR"
    ],
    "cities": [
     {
@@ -7427,6 +9978,7 @@
     -4.045,
     56.792
    ],
+   "landlocked": false,
    "land": [
     "ENG"
    ],
@@ -7441,6 +9993,20 @@
     "NLD",
     "NOR",
     "WLS"
+   ],
+   "air": [
+    "AUT",
+    "CHE",
+    "CZE",
+    "ESP",
+    "EST",
+    "FIN",
+    "ISL",
+    "ITA",
+    "LIE",
+    "LUX",
+    "POL",
+    "SWE"
    ],
    "cities": [
     {
@@ -7469,6 +10035,7 @@
     29.261,
     16.331
    ],
+   "landlocked": false,
    "land": [
     "CAF",
     "EGY",
@@ -7481,6 +10048,26 @@
    "sea": [
     "SAU",
     "YEM"
+   ],
+   "air": [
+    "CMR",
+    "COD",
+    "COG",
+    "DJI",
+    "IRQ",
+    "ISR",
+    "JOR",
+    "KEN",
+    "KWT",
+    "LBN",
+    "NER",
+    "NGA",
+    "PSE",
+    "RWA",
+    "SOM",
+    "SYR",
+    "TZA",
+    "UGA"
    ],
    "cities": [
     {
@@ -7545,6 +10132,7 @@
     -14.779,
     15.138
    ],
+   "landlocked": false,
    "land": [
     "GIN",
     "GMB",
@@ -7557,6 +10145,15 @@
     "ESH",
     "MAR",
     "SLE"
+   ],
+   "air": [
+    "BFA",
+    "CIV",
+    "ESP",
+    "GHA",
+    "LBR",
+    "NER",
+    "TGO"
    ],
    "cities": [
     {
@@ -7585,11 +10182,19 @@
     103.817,
     1.367
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "IDN",
     "MYS",
     "THA"
+   ],
+   "air": [
+    "BRN",
+    "IND",
+    "KHM",
+    "MMR",
+    "VNM"
    ],
    "cities": [
     {
@@ -7612,11 +10217,15 @@
     159.17,
     -8.03
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FRA",
     "PNG",
     "VUT"
+   ],
+   "air": [
+    "NRU"
    ],
    "cities": [
     {
@@ -7639,6 +10248,7 @@
     -11.764,
     8.617
    ],
+   "landlocked": false,
    "land": [
     "GIN",
     "LBR"
@@ -7648,6 +10258,16 @@
     "GMB",
     "GNB",
     "SEN"
+   ],
+   "air": [
+    "BEN",
+    "BFA",
+    "CPV",
+    "ESH",
+    "GHA",
+    "MLI",
+    "MRT",
+    "TGO"
    ],
    "cities": [
     {
@@ -7670,6 +10290,7 @@
     -88.89,
     13.685
    ],
+   "landlocked": false,
    "land": [
     "GTM",
     "HND"
@@ -7679,6 +10300,13 @@
     "CRI",
     "MEX",
     "NIC"
+   ],
+   "air": [
+    "COL",
+    "CUB",
+    "ENG",
+    "JAM",
+    "PAN"
    ],
    "cities": [
     {
@@ -7701,10 +10329,52 @@
     12.441,
     43.934
    ],
+   "landlocked": true,
    "land": [
     "ITA"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AND",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DZA",
+    "ENG",
+    "ESP",
+    "FRA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "LBY",
+    "LIE",
+    "LUX",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NLD",
+    "POL",
+    "ROU",
+    "RUS",
+    "SRB",
+    "SVK",
+    "SVN",
+    "SWE",
+    "TUN",
+    "TUR",
+    "UKR",
+    "VAT",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "San Marino",
@@ -7726,6 +10396,7 @@
     45.192,
     3.569
    ],
+   "landlocked": false,
    "land": [
     "DJI",
     "ETH",
@@ -7738,6 +10409,20 @@
     "SYC",
     "TZA",
     "YEM"
+   ],
+   "air": [
+    "ARE",
+    "BDI",
+    "COD",
+    "COM",
+    "FRA",
+    "MOZ",
+    "MWI",
+    "RWA",
+    "SDN",
+    "SSD",
+    "UGA",
+    "ZMB"
    ],
    "cities": [
     {
@@ -7772,6 +10457,7 @@
     21.422,
     43.85
    ],
+   "landlocked": true,
    "land": [
     "BGR",
     "BIH",
@@ -7783,6 +10469,42 @@
     "XKX"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AUT",
+    "BEL",
+    "BLR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DZA",
+    "EGY",
+    "ESP",
+    "FRA",
+    "GRC",
+    "ITA",
+    "LBY",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MLT",
+    "NLD",
+    "POL",
+    "RUS",
+    "SMR",
+    "SVK",
+    "SVN",
+    "SWE",
+    "TUN",
+    "TUR",
+    "UKR",
+    "VAT"
+   ],
    "cities": [
     {
      "name": "Belgrade",
@@ -7810,6 +10532,7 @@
     30.39,
     7.23
    ],
+   "landlocked": true,
    "land": [
     "CAF",
     "COD",
@@ -7819,6 +10542,24 @@
     "UGA"
    ],
    "sea": [],
+   "air": [
+    "BDI",
+    "CMR",
+    "COG",
+    "DJI",
+    "EGY",
+    "ERI",
+    "LBY",
+    "NER",
+    "NGA",
+    "RWA",
+    "SAU",
+    "SOM",
+    "TCD",
+    "TZA",
+    "YEM",
+    "ZMB"
+   ],
    "cities": [
     {
      "name": "Juba",
@@ -7852,12 +10593,26 @@
     6.596,
     0.237
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "CMR",
     "GAB",
     "GNQ",
     "NGA"
+   ],
+   "air": [
+    "AGO",
+    "BEN",
+    "BFA",
+    "CAF",
+    "CIV",
+    "COD",
+    "COG",
+    "GHA",
+    "NER",
+    "TCD",
+    "TGO"
    ],
    "cities": [
     {
@@ -7880,6 +10635,7 @@
     -55.911,
     4.144
    ],
+   "landlocked": false,
    "land": [
     "BRA",
     "FRA",
@@ -7888,6 +10644,14 @@
    "sea": [
     "TTO",
     "VEN"
+   ],
+   "air": [
+    "BRB",
+    "COL",
+    "DMA",
+    "GRD",
+    "LCA",
+    "VCT"
    ],
    "cities": [
     {
@@ -7916,6 +10680,7 @@
     19.05,
     48.734
    ],
+   "landlocked": true,
    "land": [
     "AUT",
     "CZE",
@@ -7924,6 +10689,43 @@
     "UKR"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "BEL",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CHE",
+    "DEU",
+    "DNK",
+    "ENG",
+    "ESP",
+    "EST",
+    "FIN",
+    "FRA",
+    "GRC",
+    "HRV",
+    "ITA",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MDA",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SRB",
+    "SVN",
+    "SWE",
+    "TUR",
+    "VAT",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Bratislava",
@@ -7945,6 +10747,7 @@
     14.915,
     46.061
    ],
+   "landlocked": false,
    "land": [
     "AUT",
     "HRV",
@@ -7957,6 +10760,41 @@
     "FRA",
     "MCO",
     "MNE"
+   ],
+   "air": [
+    "AND",
+    "BEL",
+    "BGR",
+    "BLR",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "DZA",
+    "ENG",
+    "ESP",
+    "EST",
+    "GRC",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MDA",
+    "MKD",
+    "MLT",
+    "NLD",
+    "POL",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SWE",
+    "TUN",
+    "TUR",
+    "UKR",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -7979,6 +10817,7 @@
     19.017,
     65.859
    ],
+   "landlocked": false,
    "land": [
     "FIN",
     "NOR"
@@ -7992,6 +10831,34 @@
     "NLD",
     "POL",
     "RUS"
+   ],
+   "air": [
+    "AUT",
+    "BEL",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CZE",
+    "ENG",
+    "FRA",
+    "FRO",
+    "HRV",
+    "HUN",
+    "IRL",
+    "ISL",
+    "ITA",
+    "LIE",
+    "LUX",
+    "MDA",
+    "NIR",
+    "ROU",
+    "SCT",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "UKR",
+    "WLS"
    ],
    "cities": [
     {
@@ -8032,11 +10899,22 @@
     31.467,
     -26.534
    ],
+   "landlocked": true,
    "land": [
     "MOZ",
     "ZAF"
    ],
    "sea": [],
+   "air": [
+    "AGO",
+    "BWA",
+    "LSO",
+    "MDG",
+    "MWI",
+    "NAM",
+    "ZMB",
+    "ZWE"
+   ],
    "cities": [
     {
      "name": "Mbabane",
@@ -8064,12 +10942,14 @@
     55.48,
     -4.677
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FRA",
     "MDG",
     "SOM"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Victoria",
@@ -8091,6 +10971,7 @@
     38.278,
     35.007
    ],
+   "landlocked": false,
    "land": [
     "IRQ",
     "ISR",
@@ -8103,6 +10984,26 @@
     "EGY",
     "PSE",
     "SAU"
+   ],
+   "air": [
+    "ARM",
+    "AZE",
+    "BGR",
+    "BHR",
+    "GEO",
+    "GRC",
+    "IRN",
+    "KAZ",
+    "KWT",
+    "LBY",
+    "MDA",
+    "MKD",
+    "ROU",
+    "RUS",
+    "SDN",
+    "TKM",
+    "UKR",
+    "UZB"
    ],
    "cities": [
     {
@@ -8131,6 +11032,7 @@
     18.645,
     15.143
    ],
+   "landlocked": true,
    "land": [
     "CAF",
     "CMR",
@@ -8140,6 +11042,22 @@
     "SDN"
    ],
    "sea": [],
+   "air": [
+    "BEN",
+    "BFA",
+    "COD",
+    "COG",
+    "DZA",
+    "EGY",
+    "ETH",
+    "GAB",
+    "GNQ",
+    "MLI",
+    "SSD",
+    "STP",
+    "TUN",
+    "UGA"
+   ],
    "cities": [
     {
      "name": "N'Djamena",
@@ -8173,6 +11091,7 @@
     1.058,
     8.807
    ],
+   "landlocked": false,
    "land": [
     "BEN",
     "BFA",
@@ -8181,6 +11100,20 @@
    "sea": [
     "CIV",
     "NGA"
+   ],
+   "air": [
+    "CMR",
+    "DZA",
+    "GAB",
+    "GIN",
+    "GNQ",
+    "LBR",
+    "MLI",
+    "MRT",
+    "NER",
+    "SEN",
+    "SLE",
+    "STP"
    ],
    "cities": [
     {
@@ -8209,6 +11142,7 @@
     101.073,
     15.46
    ],
+   "landlocked": false,
    "land": [
     "KHM",
     "LAO",
@@ -8220,6 +11154,12 @@
     "IND",
     "SGP",
     "VNM"
+   ],
+   "air": [
+    "BGD",
+    "BTN",
+    "CHN",
+    "NPL"
    ],
    "cities": [
     {
@@ -8260,6 +11200,7 @@
     72.587,
     38.2
    ],
+   "landlocked": true,
    "land": [
     "AFG",
     "CHN",
@@ -8267,6 +11208,16 @@
     "UZB"
    ],
    "sea": [],
+   "air": [
+    "IND",
+    "IRN",
+    "KAS",
+    "KAZ",
+    "NPL",
+    "PAK",
+    "RUS",
+    "TKM"
+   ],
    "cities": [
     {
      "name": "Dushanbe",
@@ -8288,6 +11239,7 @@
     58.677,
     39.855
    ],
+   "landlocked": true,
    "land": [
     "AFG",
     "IRN",
@@ -8298,6 +11250,25 @@
     "ARM",
     "AZE",
     "RUS"
+   ],
+   "air": [
+    "ARE",
+    "BHR",
+    "CHN",
+    "GEO",
+    "IND",
+    "IRQ",
+    "KAS",
+    "KGZ",
+    "KWT",
+    "OMN",
+    "PAK",
+    "QAT",
+    "SAU",
+    "SYR",
+    "TJK",
+    "TUR",
+    "UKR"
    ],
    "cities": [
     {
@@ -8338,12 +11309,14 @@
     125.855,
     -8.804
    ],
+   "landlocked": false,
    "land": [
     "IDN"
    ],
    "sea": [
     "AUS"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Dili",
@@ -8365,6 +11338,7 @@
     -175.163,
     -21.21
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FJI",
@@ -8372,6 +11346,7 @@
     "USA",
     "WSM"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Nuku'alofa",
@@ -8393,6 +11368,7 @@
     -61.259,
     10.417
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "BRB",
@@ -8404,6 +11380,15 @@
     "SUR",
     "VCT",
     "VEN"
+   ],
+   "air": [
+    "ATG",
+    "BRA",
+    "COL",
+    "DOM",
+    "KNA",
+    "NLD",
+    "USA"
    ],
    "cities": [
     {
@@ -8426,6 +11411,7 @@
     9.008,
     33.687
    ],
+   "landlocked": false,
    "land": [
     "DZA",
     "LBY"
@@ -8435,6 +11421,32 @@
     "FRA",
     "ITA",
     "MLT"
+   ],
+   "air": [
+    "ALB",
+    "AND",
+    "AUT",
+    "BGR",
+    "BIH",
+    "CHE",
+    "DEU",
+    "EGY",
+    "GRC",
+    "HRV",
+    "HUN",
+    "LIE",
+    "MAR",
+    "MCO",
+    "MKD",
+    "MNE",
+    "NER",
+    "ROU",
+    "SMR",
+    "SRB",
+    "SVN",
+    "TCD",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -8463,6 +11475,7 @@
     34.508,
     39.345
    ],
+   "landlocked": false,
    "land": [
     "ARM",
     "AZE",
@@ -8486,6 +11499,31 @@
     "ROU",
     "RUS",
     "UKR"
+   ],
+   "air": [
+    "AUT",
+    "BIH",
+    "BLR",
+    "CZE",
+    "DEU",
+    "HRV",
+    "HUN",
+    "JOR",
+    "KAZ",
+    "KWT",
+    "MDA",
+    "MKD",
+    "MLT",
+    "POL",
+    "SAU",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "TKM",
+    "UZB",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -8544,11 +11582,15 @@
     179.21,
     -8.514
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FJI",
     "KIR",
     "WSM"
+   ],
+   "air": [
+    "USA"
    ],
    "cities": [
     {
@@ -8571,11 +11613,16 @@
     120.868,
     23.652
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "CHN",
     "JPN",
     "PHL"
+   ],
+   "air": [
+    "KOR",
+    "VNM"
    ],
    "cities": [
     {
@@ -8610,6 +11657,7 @@
     34.959,
     -6.052
    ],
+   "landlocked": false,
    "land": [
     "BDI",
     "COD",
@@ -8624,6 +11672,18 @@
     "COM",
     "FRA",
     "SOM"
+   ],
+   "air": [
+    "AGO",
+    "BWA",
+    "CAF",
+    "ETH",
+    "MDG",
+    "NAM",
+    "SDN",
+    "SSD",
+    "ZAF",
+    "ZWE"
    ],
    "cities": [
     {
@@ -8682,6 +11742,7 @@
     32.949,
     1.973
    ],
+   "landlocked": true,
    "land": [
     "COD",
     "KEN",
@@ -8690,6 +11751,21 @@
     "TZA"
    ],
    "sea": [],
+   "air": [
+    "AGO",
+    "BDI",
+    "CAF",
+    "COG",
+    "DJI",
+    "ERI",
+    "ETH",
+    "MOZ",
+    "MWI",
+    "SDN",
+    "SOM",
+    "TCD",
+    "ZMB"
+   ],
    "cities": [
     {
      "name": "Kampala",
@@ -8765,6 +11841,7 @@
     32.141,
     49.725
    ],
+   "landlocked": false,
    "land": [
     "BLR",
     "HUN",
@@ -8779,6 +11856,48 @@
     "GEO",
     "GRC",
     "TUR"
+   ],
+   "air": [
+    "ALB",
+    "ARM",
+    "AUT",
+    "AZE",
+    "BEL",
+    "BIH",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "HRV",
+    "IRN",
+    "IRQ",
+    "ISR",
+    "ITA",
+    "JOR",
+    "KAZ",
+    "LBN",
+    "LIE",
+    "LTU",
+    "LUX",
+    "LVA",
+    "MCO",
+    "MKD",
+    "MNE",
+    "NLD",
+    "NOR",
+    "SMR",
+    "SRB",
+    "SVN",
+    "SWE",
+    "SYR",
+    "TKM",
+    "UZB",
+    "VAT",
+    "XKX"
    ],
    "cities": [
     {
@@ -8843,11 +11962,17 @@
     -55.967,
     -32.961
    ],
+   "landlocked": false,
    "land": [
     "ARG",
     "BRA"
    ],
    "sea": [],
+   "air": [
+    "BOL",
+    "CHL",
+    "PRY"
+   ],
    "cities": [
     {
      "name": "Montevideo",
@@ -8875,6 +12000,7 @@
     -97.194,
     39.724
    ],
+   "landlocked": false,
    "land": [
     "CAN",
     "MEX"
@@ -8896,6 +12022,23 @@
     "TON",
     "VCT",
     "WSM"
+   ],
+   "air": [
+    "BLZ",
+    "BRB",
+    "COL",
+    "FJI",
+    "FSM",
+    "GRD",
+    "GTM",
+    "GUY",
+    "HND",
+    "JAM",
+    "NIC",
+    "PLW",
+    "TTO",
+    "TUV",
+    "VEN"
    ],
    "cities": [
     {
@@ -8984,6 +12127,7 @@
     64.005,
     41.694
    ],
+   "landlocked": true,
    "land": [
     "AFG",
     "KAZ",
@@ -8992,6 +12136,21 @@
     "TKM"
    ],
    "sea": [],
+   "air": [
+    "ARM",
+    "AZE",
+    "CHN",
+    "GEO",
+    "IND",
+    "IRN",
+    "IRQ",
+    "KAS",
+    "PAK",
+    "RUS",
+    "SYR",
+    "TUR",
+    "UKR"
+   ],
    "cities": [
     {
      "name": "Tashkent",
@@ -9037,10 +12196,46 @@
     12.453,
     41.903
    ],
+   "landlocked": true,
    "land": [
     "ITA"
    ],
    "sea": [],
+   "air": [
+    "ALB",
+    "AND",
+    "AUT",
+    "BEL",
+    "BGR",
+    "BIH",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DZA",
+    "ESP",
+    "FRA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "LBY",
+    "LIE",
+    "LUX",
+    "MCO",
+    "MKD",
+    "MLT",
+    "MNE",
+    "NLD",
+    "POL",
+    "ROU",
+    "SMR",
+    "SRB",
+    "SVK",
+    "SVN",
+    "TUN",
+    "TUR",
+    "UKR",
+    "XKX"
+   ],
    "cities": [
     {
      "name": "Vatican City",
@@ -9062,6 +12257,7 @@
     -61.336,
     13.088
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "ATG",
@@ -9075,6 +12271,14 @@
     "TTO",
     "USA",
     "VEN"
+   ],
+   "air": [
+    "BRA",
+    "COL",
+    "DOM",
+    "HTI",
+    "NLD",
+    "SUR"
    ],
    "cities": [
     {
@@ -9097,6 +12301,7 @@
     -64.599,
     7.182
    ],
+   "landlocked": false,
    "land": [
     "BRA",
     "COL",
@@ -9114,6 +12319,22 @@
     "SUR",
     "TTO",
     "VCT"
+   ],
+   "air": [
+    "ATG",
+    "BHS",
+    "BOL",
+    "CRI",
+    "CUB",
+    "ECU",
+    "ENG",
+    "HND",
+    "HTI",
+    "JAM",
+    "KNA",
+    "NIC",
+    "PER",
+    "USA"
    ],
    "cities": [
     {
@@ -9172,6 +12393,7 @@
     105.387,
     21.715
    ],
+   "landlocked": false,
    "land": [
     "CHN",
     "KHM",
@@ -9182,6 +12404,15 @@
     "MMR",
     "MYS",
     "THA"
+   ],
+   "air": [
+    "BGD",
+    "BRN",
+    "BTN",
+    "IND",
+    "PHL",
+    "SGP",
+    "TWN"
    ],
    "cities": [
     {
@@ -9222,12 +12453,14 @@
     166.909,
     -15.372
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FJI",
     "FRA",
     "SLB"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Port Vila",
@@ -9249,6 +12482,7 @@
     -3.644,
     52.136
    ],
+   "landlocked": false,
    "land": [
     "ENG"
    ],
@@ -9259,6 +12493,24 @@
     "NIR",
     "NLD",
     "SCT"
+   ],
+   "air": [
+    "AND",
+    "AUT",
+    "CHE",
+    "CZE",
+    "DEU",
+    "DNK",
+    "ESP",
+    "FRO",
+    "ITA",
+    "LIE",
+    "LUX",
+    "MCO",
+    "NOR",
+    "POL",
+    "PRT",
+    "SWE"
    ],
    "cities": [
     {
@@ -9281,6 +12533,7 @@
     -172.438,
     -13.639
    ],
+   "landlocked": false,
    "land": [],
    "sea": [
     "FJI",
@@ -9289,6 +12542,7 @@
     "TUV",
     "USA"
    ],
+   "air": [],
    "cities": [
     {
      "name": "Apia",
@@ -9310,6 +12564,7 @@
     20.861,
     42.594
    ],
+   "landlocked": true,
    "land": [
     "ALB",
     "MKD",
@@ -9317,6 +12572,40 @@
     "SRB"
    ],
    "sea": [],
+   "air": [
+    "AUT",
+    "BGR",
+    "BIH",
+    "BLR",
+    "CHE",
+    "CYP",
+    "CZE",
+    "DEU",
+    "DZA",
+    "EGY",
+    "FRA",
+    "GRC",
+    "HRV",
+    "HUN",
+    "ITA",
+    "LBY",
+    "LIE",
+    "LTU",
+    "LUX",
+    "MCO",
+    "MDA",
+    "MLT",
+    "POL",
+    "ROU",
+    "RUS",
+    "SMR",
+    "SVK",
+    "SVN",
+    "TUN",
+    "TUR",
+    "UKR",
+    "VAT"
+   ],
    "cities": [
     {
      "name": "Pristina",
@@ -9338,6 +12627,7 @@
     45.874,
     15.328
    ],
+   "landlocked": false,
    "land": [
     "OMN",
     "SAU"
@@ -9347,6 +12637,19 @@
     "ERI",
     "SDN",
     "SOM"
+   ],
+   "air": [
+    "ARE",
+    "BHR",
+    "EGY",
+    "ETH",
+    "IRN",
+    "IRQ",
+    "KEN",
+    "KWT",
+    "PAK",
+    "QAT",
+    "SSD"
    ],
    "cities": [
     {
@@ -9381,6 +12684,7 @@
     23.666,
     -29.709
    ],
+   "landlocked": false,
    "land": [
     "BWA",
     "LSO",
@@ -9390,6 +12694,15 @@
     "ZWE"
    ],
    "sea": [],
+   "air": [
+    "AGO",
+    "COD",
+    "FRA",
+    "MDG",
+    "MWI",
+    "TZA",
+    "ZMB"
+   ],
    "cities": [
     {
      "name": "Pretoria",
@@ -9477,6 +12790,7 @@
     26.395,
     -14.661
    ],
+   "landlocked": true,
    "land": [
     "AGO",
     "COD",
@@ -9487,6 +12801,22 @@
     "ZWE"
    ],
    "sea": [],
+   "air": [
+    "BDI",
+    "BWA",
+    "COG",
+    "COM",
+    "FRA",
+    "KEN",
+    "LSO",
+    "MDG",
+    "RWA",
+    "SOM",
+    "SSD",
+    "SWZ",
+    "UGA",
+    "ZAF"
+   ],
    "cities": [
     {
      "name": "Lusaka",
@@ -9538,6 +12868,7 @@
     29.925,
     -18.912
    ],
+   "landlocked": true,
    "land": [
     "BWA",
     "MOZ",
@@ -9545,6 +12876,18 @@
     "ZMB"
    ],
    "sea": [],
+   "air": [
+    "AGO",
+    "BDI",
+    "COD",
+    "COM",
+    "LSO",
+    "MDG",
+    "MWI",
+    "NAM",
+    "SWZ",
+    "TZA"
+   ],
    "cities": [
     {
      "name": "Harare",

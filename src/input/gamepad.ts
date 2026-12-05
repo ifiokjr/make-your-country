@@ -4,6 +4,7 @@
  * tested without a browser or a physical controller.
  */
 import { STRENGTHS, type Strength } from "../game/balance.ts";
+import { UNIT_KINDS, type UnitKind } from "../game/units.ts";
 
 /** Buttons of the W3C "standard" gamepad mapping (what Xbox controllers report). */
 export const PAD_BUTTONS = ["a", "b", "x", "y", "lb", "rb", "lt", "rt", "view", "menu", "ls", "rs", "up", "down", "left", "right"] as const;
@@ -24,7 +25,7 @@ const PRESS_THRESHOLD = 0.5;
 const DIRECTION_THRESHOLD = 0.55;
 export const REPEAT_DELAY = 0.42;
 export const REPEAT_INTERVAL = 0.16;
-/** A held button (Y to recruit) repeats faster than a held direction. */
+/** A held button (Y to buy) repeats faster than a held direction. */
 export const BUTTON_REPEAT_INTERVAL = 0.12;
 
 /** Radial deadzone, rescaled so output still runs smoothly from 0 to 1. */
@@ -70,7 +71,7 @@ export interface PadFrame {
   /** Analog trigger travel, 0..1. */
   leftTrigger: number;
   rightTrigger: number;
-  /** D-pad or right stick, with repeat: picks targets in game. */
+  /** Right stick, with repeat: picks targets in game (the D-pad runs the shop and strength there). */
   aim: Vector | null;
   /** D-pad or left stick, with repeat: moves focus in menus. */
   menu: Vector | null;
@@ -126,7 +127,7 @@ export class PadReader {
     const leftTrigger = pad.buttons[6]?.value ?? 0;
     const rightTrigger = pad.buttons[7]?.value ?? 0;
     const dpad = dpadVector(held);
-    const aim = this.aimRepeat.update(dpad ?? stickDirection(rightStick), dt);
+    const aim = this.aimRepeat.update(stickDirection(rightStick), dt);
     const menu = this.menuRepeat.update(dpad ?? stickDirection(leftStick), dt);
     const active =
       held.size > 0 || leftStick[0] !== 0 || leftStick[1] !== 0 || rightStick[0] !== 0 || rightStick[1] !== 0 || leftTrigger > 0.1 || rightTrigger > 0.1;
@@ -138,6 +139,18 @@ export class PadReader {
 export function cycleStrength(current: Strength): Strength {
   const i = STRENGTHS.indexOf(current);
   return STRENGTHS[(i + 1) % STRENGTHS.length]!;
+}
+
+/** D-pad left/right: one strength down or up, stopping at the ends. */
+export function stepStrength(current: Strength, step: 1 | -1): Strength {
+  const i = STRENGTHS.indexOf(current);
+  return STRENGTHS[Math.min(STRENGTHS.length - 1, Math.max(0, i + step))]!;
+}
+
+/** D-pad up/down: the previous or next unit in shop order, wrapping. */
+export function cycleUnit(current: UnitKind, step: 1 | -1): UnitKind {
+  const i = UNIT_KINDS.indexOf(current);
+  return UNIT_KINDS[(i + step + UNIT_KINDS.length) % UNIT_KINDS.length]!;
 }
 
 export interface Candidate {

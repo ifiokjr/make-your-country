@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { thinkAi } from "../src/game/ai.ts";
-import { AI_GRACE_SECONDS, MORALE_GARRISON_FLOOR, MORALE_LEADER_SHARE, MONEY_PER_CITY, RECRUIT_COST, RECRUIT_TROOPS } from "../src/game/balance.ts";
+import { AI_GRACE_SECONDS, GOLD_PER_CITY, MORALE_GARRISON_FLOOR, MORALE_LEADER_SHARE } from "../src/game/balance.ts";
 import {
   NEUTRAL,
   canReach,
@@ -8,9 +8,6 @@ import {
   defenseOf,
   moraleLeader,
   reachableTargets,
-  recruit,
-  recruitAll,
-  recruitBlock,
   sendArmy,
   tick,
   transferTerritory,
@@ -19,11 +16,12 @@ import {
   type Routing,
 } from "../src/game/game.ts";
 import { empireTitle } from "../src/game/titles.ts";
+import { noUnits } from "../src/game/units.ts";
 import { createWorld, type TerritoryData } from "../src/game/world.ts";
 
 function territory(id: string, areaKm2: number, links: string[], playable = true, cityCount = 1): TerritoryData {
   const cities = Array.from({ length: cityCount }, (_, i) => ({ name: `${id} city ${i + 1}`, lon: 0, lat: 0, isCapital: i === 0 }));
-  return { id, name: id, flag: playable ? id.toLowerCase() : null, continent: "Europe", playable, areaKm2, population: 1e6, label: [0, 0], land: links, sea: [], cities };
+  return { id, name: id, flag: playable ? id.toLowerCase() : null, continent: "Europe", playable, areaKm2, population: 1e6, label: [0, 0], landlocked: false, land: links, sea: [], air: [], cities };
 }
 
 /** A — B — C in a line, plus unclaimed U next to A. B is a three-city land, C a twelve-city one. */
@@ -58,6 +56,11 @@ function newGame(player: number | null = A): GameState {
   return createGame({ world, routing, player, seed: 7 });
 }
 
+/** Give an empire exactly this many infantry and nothing else. */
+function setInfantry(state: GameState, empire: number, infantry: number): void {
+  state.empires[empire]!.army = { ...noUnits(), infantry };
+}
+
 describe("ownership and reach", () => {
   it("starts every playable territory as its own empire and unclaimed land as neutral", () => {
     const state = newGame();
@@ -77,21 +80,22 @@ describe("ownership and reach", () => {
 });
 
 describe("sending armies", () => {
-  it("deducts the chosen share of troops and refuses unreachable targets", () => {
+  it("deducts the chosen share of the army and refuses unreachable targets", () => {
     const state = newGame();
     const player = state.empires[A]!;
-    player.troops = 100;
+    setInfantry(state, A, 100);
     expect(sendArmy(state, A, C, 1)).toBeNull();
     const army = sendArmy(state, A, B, 0.5);
-    expect(army?.troops).toBe(50);
-    expect(player.troops).toBe(50);
+    expect(army?.units.infantry).toBe(50);
+    expect(army?.mode).toBe("land");
+    expect(player.army.infantry).toBe(50);
     expect(state.events.some((e) => e.type === "launch")).toBe(true);
   });
 
   it("captures a territory when the army beats its defence, and the capturer can reach further", () => {
     const state = newGame();
-    state.empires[A]!.troops = 500;
-    state.empires[B]!.troops = 0;
+    setInfantry(state, A, 1e5);
+    setInfantry(state, B, 0);
     sendArmy(state, A, B, 1);
     tick(state, 1.01, passiveAi);
     expect(state.owner[B]).toBe(A);
@@ -102,8 +106,8 @@ describe("sending armies", () => {
 
   it("eliminates an empire that loses its last territory", () => {
     const state = newGame();
-    state.empires[A]!.troops = 500;
-    state.empires[B]!.troops = 0;
+    setInfantry(state, A, 1e5);
+    setInfantry(state, B, 0);
     sendArmy(state, A, B, 1);
     tick(state, 1.01, passiveAi);
     expect(state.empires[B]!.alive).toBe(false);
@@ -112,7 +116,7 @@ describe("sending armies", () => {
 
   it("is repelled by a stronger defence, which is worn down", () => {
     const state = newGame();
-    state.empires[A]!.troops = 10;
+    setInfantry(state, A, 10);
     const before = defenseOf(state, B);
     sendArmy(state, A, B, 1);
     tick(state, 1.01, passiveAi);
@@ -123,7 +127,7 @@ describe("sending armies", () => {
 
   it("can conquer unclaimed land", () => {
     const state = newGame();
-    state.empires[A]!.troops = 500;
+    setInfantry(state, A, 1e5);
     sendArmy(state, A, U, 1);
     tick(state, 1.01, passiveAi);
     expect(state.owner[U]).toBe(A);
@@ -133,8 +137,8 @@ describe("sending armies", () => {
 describe("game status", () => {
   it("is lost when the player's last territory falls", () => {
     const state = newGame();
-    state.empires[B]!.troops = 1000;
-    state.empires[A]!.troops = 0;
+    setInfantry(state, B, 1e5);
+    setInfantry(state, A, 0);
     sendArmy(state, B, A, 1);
     tick(state, 1.01, passiveAi);
     expect(state.status).toEqual({ kind: "lost", by: B });
@@ -143,9 +147,9 @@ describe("game status", () => {
   it("is won by ruling every playable country; unclaimed land is optional", () => {
     const state = newGame();
     const player = state.empires[A]!;
-    player.troops = 2000;
+    setInfantry(state, A, 1e5);
     for (const target of [B, C]) {
-      state.empires[target]!.troops = 0;
+      setInfantry(state, target, 0);
       sendArmy(state, A, target, 1);
       tick(state, 1.01, passiveAi);
       if (target === B) expect(state.status).toEqual({ kind: "playing" });
@@ -184,49 +188,27 @@ describe("game status", () => {
 });
 
 describe("economy", () => {
-  it("earns money in proportion to cities: 12 cities earn 12× what 1 city does", () => {
+  it("earns 1000 gold a second per city: 12 cities earn 12,000", () => {
     const state = newGame();
     const one = state.empires[A]!;
     const twelve = state.empires[C]!;
     expect([one.cities, twelve.cities]).toEqual([1, 12]);
-    expect(twelve.income).toBe(12 * one.income);
-    one.money = 0;
-    twelve.money = 0;
+    expect(one.income).toBe(GOLD_PER_CITY);
+    expect(twelve.income).toBe(12_000);
+    one.gold = 0;
+    twelve.gold = 0;
     tick(state, 10, passiveAi);
-    expect(one.money).toBeCloseTo(10 * MONEY_PER_CITY, 5);
-    expect(twelve.money).toBeCloseTo(12 * one.money, 5);
+    expect(one.gold).toBeCloseTo(10_000, 5);
+    expect(twelve.gold).toBeCloseTo(120_000, 5);
   });
 
-  it("never grows troops on its own: only Recruit does", () => {
+  it("never grows an army on its own: only the shop does", () => {
     const state = newGame();
     const player = state.empires[A]!;
-    player.troops = 0;
+    player.army = noUnits();
     for (let i = 0; i < 100; i++) tick(state, 1, passiveAi);
-    expect(player.troops).toBe(0);
-    expect(player.money).toBeGreaterThan(0);
-  });
-
-  it("recruits a batch for a fixed price, only when it can afford it and has room", () => {
-    const state = newGame();
-    const player = state.empires[A]!;
-    player.troops = 0;
-    player.money = RECRUIT_COST - 0.01;
-    expect(recruitBlock(state, player)).toBe("broke");
-    expect(recruit(state, A)).toBe(false);
-    expect(player.troops).toBe(0);
-
-    player.money = RECRUIT_COST * 2.5;
-    expect(recruitBlock(state, player)).toBeNull();
-    expect(recruit(state, A)).toBe(true);
-    expect(player.troops).toBe(RECRUIT_TROOPS);
-    expect(player.money).toBeCloseTo(RECRUIT_COST * 1.5, 5);
-    expect(recruitAll(state, A)).toBe(1);
-    expect(player.troops).toBe(2 * RECRUIT_TROOPS);
-
-    player.money = 1e6;
-    recruitAll(state, A);
-    expect(player.troops).toBeLessThanOrEqual(player.troopCap);
-    expect(recruitBlock(state, player)).toBe("full");
+    expect(player.army).toEqual(noUnits());
+    expect(player.gold).toBeGreaterThan(0);
   });
 
   it("hands a captured land's cities, and their income, to the capturer", () => {
@@ -234,13 +216,13 @@ describe("economy", () => {
     const player = state.empires[A]!;
     const defender = state.empires[B]!;
     expect([player.cities, defender.cities]).toEqual([1, 3]);
-    player.troops = 500;
-    defender.troops = 0;
+    setInfantry(state, A, 1e5);
+    setInfantry(state, B, 0);
     sendArmy(state, A, B, 1);
     tick(state, 1.01, passiveAi);
     expect(state.owner[B]).toBe(A);
     expect(player.cities).toBe(4);
-    expect(player.income).toBe(4 * MONEY_PER_CITY);
+    expect(player.income).toBe(4 * GOLD_PER_CITY);
     expect(defender.cities).toBe(0);
     expect(defender.income).toBe(0);
   });
@@ -249,7 +231,7 @@ describe("economy", () => {
 describe("AI", () => {
   it("never attacks the player during the grace period", () => {
     const state = newGame(B);
-    for (const e of state.empires) if (e && !e.isPlayer) e.troops = 10_000;
+    for (const e of state.empires) if (e && !e.isPlayer) e.army = { ...noUnits(), infantry: 1e6, tank: 100 };
     for (let t = 0; t < AI_GRACE_SECONDS - 1; t += 0.5) {
       for (const e of state.empires) if (e?.ai) e.ai.aggression = 1;
       tick(state, 0.5, thinkAi);

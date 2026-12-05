@@ -1,7 +1,7 @@
 import { byId, show } from "./dom.ts";
 import { StorageKeys, readStored, writeStored } from "./storage.ts";
 
-/** First-game coach marks: (1) this is you, (2) pick a gold neighbour, (3) choose strength, attack, recruit. */
+/** First-game coach marks: (1) this is you, (2) pick a gold neighbour, (3) choose strength, attack, shop. */
 export type CoachStep = "you" | "target" | "attack" | "done";
 
 export interface CoachSignals {
@@ -40,12 +40,12 @@ const COPY: Record<Exclude<CoachStep, "done">, { step: string; text: string; con
   target: {
     step: "2 of 3",
     text: "Tap a land outlined in gold. Those are neighbours, or a short hop across the sea.",
-    controllerText: "Push the right stick or D-pad towards a land outlined in gold to target it.",
+    controllerText: "Push the right stick towards a land outlined in gold to target it. LB and RB step through them.",
   },
   attack: {
     step: "3 of 3",
-    text: "Pick how many troops to send, then hit Attack to beat its Defence. Short of troops? Recruit buys more with the money your cities earn.",
-    controllerText: "X picks how many troops to send, A attacks to beat its Defence. Short of troops? Hold Y to recruit with your cities' money.",
+    text: "Pick how much of your army to send, then hit Attack to beat its Defence. Your cities earn gold: buy tanks to smash borders, warships to cross the sea, jets to strike far away.",
+    controllerText: "D-pad left and right pick how much to send, A attacks to beat its Defence. D-pad up and down pick a unit, Y buys it: tanks smash borders, warships cross the sea, jets strike far away.",
   },
 };
 

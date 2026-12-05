@@ -41,6 +41,25 @@ const EARTH_RADIUS_KM = 6371;
 const MIN_ISLAND_KM2 = 90;
 /** Territories whose coasts are this close can attack each other across the sea. */
 const SEA_RANGE_KM = 650;
+/** Fighter jets strike anything whose outline is this close to land you hold: twice the sea range. */
+const AIR_RANGE_KM = 2 * SEA_RANGE_KM;
+/**
+ * The 44 landlocked UN members and observers (UN-OHRLLS list), plus Kosovo and the
+ * Siachen Glacier. Warships can't reach them. Coasts on the Caspian Sea, a lake,
+ * don't count: Kazakhstan, Azerbaijan and Turkmenistan stay landlocked.
+ */
+const LANDLOCKED = new Set([
+  // Africa
+  "BWA", "BFA", "BDI", "CAF", "TCD", "ETH", "LSO", "MWI", "MLI", "NER", "RWA", "SSD", "SWZ", "UGA", "ZMB", "ZWE",
+  // Asia
+  "AFG", "ARM", "AZE", "BTN", "KAZ", "KGZ", "LAO", "MNG", "NPL", "TJK", "TKM", "UZB",
+  // Europe
+  "AND", "AUT", "BLR", "CZE", "HUN", "LIE", "LUX", "MKD", "MDA", "SMR", "SRB", "SVK", "CHE", "VAT", "XKX",
+  // South America
+  "BOL", "PRY",
+  // Unclaimed
+  "KAS",
+]);
 /** Islands with no land border get at least this many sea links, so remote islands are never stranded. */
 const MIN_LINKS = 3;
 /** Keep this fraction of the most significant points after topology simplification. */
@@ -165,8 +184,12 @@ interface TerritoryRecord {
   areaKm2: number;
   population: number;
   label: [number, number];
+  /** No sea coast: warships can't attack it, and it launches no fleets. */
+  landlocked: boolean;
   land: string[];
   sea: string[];
+  /** Within `AIR_RANGE_KM` but not a land or sea neighbour: only jets reach these. */
+  air: string[];
   cities: CityRecord[];
 }
 
@@ -290,8 +313,10 @@ async function main(): Promise<void> {
       areaKm2: Math.round(areaKm2 * 10) / 10,
       population: populationOf(features),
       label: [round(main.properties.LABEL_X, 3), round(main.properties.LABEL_Y, 3)],
+      landlocked: LANDLOCKED.has(id),
       land: [],
       sea: [],
+      air: [],
       cities: [],
     });
   }
@@ -312,14 +337,17 @@ async function main(): Promise<void> {
   // Adjacency: shared borders on land, plus short hops across the sea.
   const order = collection.geometries.map((g) => String(g.id));
   const landNeighbors = neighbors(collection.geometries);
-  const coastPoints = sampleCoastPoints(world);
+  const coastPoints = sampleOutlinePoints(world, true);
   const byId = new Map(records.map((r) => [r.id, r]));
   order.forEach((id, index) => {
     const record = byId.get(id)!;
     record.land = (landNeighbors[index] ?? []).map((n) => order[n]!).sort();
   });
   linkSeaNeighbors(order, coastPoints, byId);
+  linkAirNeighbors(order, sampleOutlinePoints(world, false), byId);
   assertConnected(records);
+  const unknownLandlocked = [...LANDLOCKED].filter((id) => !byId.has(id));
+  if (unknownLandlocked.length > 0) throw new Error(`Unknown landlocked ids: ${unknownLandlocked.join(", ")}`);
 
   // Flags are copied separately (scripts/copy-flags.ts); just make sure each one exists.
   for (const record of records) {
@@ -328,7 +356,7 @@ async function main(): Promise<void> {
 
   mkdirSync(dirname(OUT_TOPO), { recursive: true });
   writeFileSync(OUT_TOPO, JSON.stringify(world));
-  writeFileSync(OUT_META, JSON.stringify({ seaRangeKm: SEA_RANGE_KM, territories: records }, null, 1) + "\n");
+  writeFileSync(OUT_META, JSON.stringify({ seaRangeKm: SEA_RANGE_KM, airRangeKm: AIR_RANGE_KM, territories: records }, null, 1) + "\n");
 
   const playableCount = records.filter((r) => r.playable).length;
   console.log(`territories: ${records.length} (playable ${playableCount}, unclaimed ${records.length - playableCount})`);
@@ -377,11 +405,13 @@ interface CoastSample {
   bounds: [number, number, number, number, number, number];
 }
 
-/** Down-sampled outline points per territory for sea-distance checks. */
-function sampleCoastPoints(world: Topology): Map<string, CoastSample> {
+/**
+ * Down-sampled outline points per territory, for distance checks. With `coastOnly`, just
+ * the coastline (arcs used by a single geometry): land borders never launch a sea crossing.
+ */
+function sampleOutlinePoints(world: Topology, coastOnly: boolean): Map<string, CoastSample> {
   const samples = new Map<string, CoastSample>();
   const collection = world.objects.territories as GeometryCollection;
-  // Arcs used by a single geometry are coastline; land borders never launch a sea crossing.
   const coastline = new Set(meshArcs(world, collection, (a, b) => a === b).arcs.flat());
   for (const geometry of collection.geometries) {
     const xyz: number[] = [];
@@ -389,7 +419,7 @@ function sampleCoastPoints(world: Topology): Map<string, CoastSample> {
     for (const ring of rings) {
       for (const arcIndex of ring) {
         const index = arcIndex < 0 ? ~arcIndex : arcIndex;
-        if (!coastline.has(index)) continue;
+        if (coastOnly && !coastline.has(index)) continue;
         const line = feature(world, { type: "LineString", arcs: [index] }).geometry.coordinates;
         const step = Math.max(1, Math.floor(line.length / 60));
         for (let i = 0; i < line.length; i += step) {
@@ -462,6 +492,24 @@ function linkSeaNeighbors(order: string[], coast: Map<string, CoastSample>, byId
     }
   }
   for (const id of order) byId.get(id)!.sea = [...sea.get(id)!].sort();
+}
+
+/** Everything within `AIR_RANGE_KM` that isn't already a land or sea neighbour. */
+function linkAirNeighbors(order: string[], outline: Map<string, CoastSample>, byId: Map<string, TerritoryRecord>): void {
+  const air = new Map<string, Set<string>>(order.map((id) => [id, new Set<string>()]));
+  for (let i = 0; i < order.length; i++) {
+    for (let j = i + 1; j < order.length; j++) {
+      const a = byId.get(order[i]!)!;
+      const b = byId.get(order[j]!)!;
+      if (a.land.includes(b.id) || a.sea.includes(b.id)) continue;
+      const pa = outline.get(a.id)!;
+      const pb = outline.get(b.id)!;
+      if (!boundsMayBeWithin(pa, pb, AIR_RANGE_KM) || minDistanceKm(pa, pb) > AIR_RANGE_KM) continue;
+      air.get(a.id)!.add(b.id);
+      air.get(b.id)!.add(a.id);
+    }
+  }
+  for (const id of order) byId.get(id)!.air = [...air.get(id)!].sort();
 }
 
 function assertConnected(records: TerritoryRecord[]): void {

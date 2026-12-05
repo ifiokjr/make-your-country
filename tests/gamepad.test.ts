@@ -1,6 +1,22 @@
 import { describe, expect, it } from "vitest";
 import { createGame, reachableTargets } from "../src/game/game.ts";
-import { BUTTON_REPEAT_INTERVAL, PAD_BUTTONS, PadReader, REPEAT_DELAY, REPEAT_INTERVAL, applyDeadzone, cycleByDistance, cycleStrength, pickBoxInDirection, pickInDirection, type Box, type PadButton, type PadSnapshot } from "../src/input/gamepad.ts";
+import {
+  BUTTON_REPEAT_INTERVAL,
+  PAD_BUTTONS,
+  PadReader,
+  REPEAT_DELAY,
+  REPEAT_INTERVAL,
+  applyDeadzone,
+  cycleByDistance,
+  cycleStrength,
+  cycleUnit,
+  pickBoxInDirection,
+  pickInDirection,
+  stepStrength,
+  type Box,
+  type PadButton,
+  type PadSnapshot,
+} from "../src/input/gamepad.ts";
 import { loadRealWorld } from "./support/real-world.ts";
 
 function pad(held: PadButton[] = [], axes: number[] = [0, 0, 0, 0], triggers: [number, number] = [0, 0]): PadSnapshot {
@@ -45,14 +61,14 @@ describe("buttons", () => {
     expect(reader.read(pad([], [0, 0, 0, 0], [0.8, 0]), 0.016).pressed.has("lt")).toBe(true);
   });
 
-  it("repeats a held direction only after a delay, then steadily", () => {
+  it("repeats a held stick direction only after a delay, then steadily", () => {
     const reader = new PadReader();
     const dt = 0.02;
     let fires = 0;
     let time = 0;
     const fireTimes: number[] = [];
     while (time < REPEAT_DELAY + REPEAT_INTERVAL * 3 + 0.001) {
-      if (reader.read(pad(["right"]), dt).aim) {
+      if (reader.read(pad([], [0, 0, 0.9, 0]), dt).aim) {
         fires++;
         fireTimes.push(time);
       }
@@ -88,13 +104,35 @@ describe("buttons", () => {
     expect(frame.aim?.[1]).toBeGreaterThan(0);
     expect(frame.menu?.[0]).toBeLessThan(0);
   });
+
+  it("leaves the D-pad to the shop and strength in game: it moves menu focus, never the aim", () => {
+    const reader = new PadReader();
+    const frame = reader.read(pad(["up"]), 0.016);
+    expect(frame.aim).toBeNull();
+    expect(frame.menu).toEqual([0, -1]);
+    expect(frame.repeated.has("up")).toBe(true);
+  });
 });
 
-describe("strength", () => {
-  it("cycles 25 → 50 → 100 → 25", () => {
+describe("strength and shop", () => {
+  it("cycles 25 → 50 → 100 → 25 with X", () => {
     expect(cycleStrength(0.25)).toBe(0.5);
     expect(cycleStrength(0.5)).toBe(1);
     expect(cycleStrength(1)).toBe(0.25);
+  });
+
+  it("steps strength with D-pad left and right, stopping at the ends", () => {
+    expect(stepStrength(0.5, 1)).toBe(1);
+    expect(stepStrength(1, 1)).toBe(1);
+    expect(stepStrength(0.5, -1)).toBe(0.25);
+    expect(stepStrength(0.25, -1)).toBe(0.25);
+  });
+
+  it("cycles the unit Y buys with D-pad up and down, wrapping", () => {
+    expect(cycleUnit("infantry", 1)).toBe("tank");
+    expect(cycleUnit("tank", 1)).toBe("ship");
+    expect(cycleUnit("jet", 1)).toBe("infantry");
+    expect(cycleUnit("infantry", -1)).toBe("jet");
   });
 });
 
