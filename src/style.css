@@ -1815,6 +1815,11 @@ body[data-input="gamepad"] .unit.is-selected {
   animation: coach-in 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
 
+/* Tips belong to live play: keep them off the pause menu and end card. */
+body:not([data-screen="playing"]) .coach {
+  display: none;
+}
+
 /* Step 3 points at the action panel instead of the map. */
 .coach[data-step="attack"] {
   top: auto;

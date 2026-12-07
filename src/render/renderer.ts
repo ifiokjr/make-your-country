@@ -21,6 +21,12 @@ const MARKER_FADE_END = 3.2;
 const CAPITAL_FADE: readonly [number, number] = [1.15, 1.9];
 const CITY_FADE: readonly [number, number] = [1.9, 3];
 const CITY_LABEL_FADE: readonly [number, number] = [4.4, 6.2];
+/**
+ * Names are a fixed 11px, so how crowded they get depends on pixels per world
+ * unit, not on how much of the world fits. Small screens measure label zoom
+ * against this desktop viewport, so a phone shows names no earlier than a laptop.
+ */
+const LABEL_REFERENCE_VIEWPORT = { width: 1280, height: 800 } as const;
 /** Largest on-screen radius (CSS px) of the gold capture ring. */
 const RIPPLE_RING_MAX = 140;
 /** World units (≈40 km each) a territory may sit from an empire's heartland and still share its flag. */
@@ -756,7 +762,7 @@ export class MapRenderer {
     const capitalAlpha = smoothstep(CAPITAL_FADE[0], CAPITAL_FADE[1], relativeZoom);
     if (capitalAlpha <= 0.02) return;
     const cityAlpha = smoothstep(CITY_FADE[0], CITY_FADE[1], relativeZoom);
-    const labelAlpha = smoothstep(CITY_LABEL_FADE[0], CITY_LABEL_FADE[1], relativeZoom);
+    const labelAlpha = smoothstep(CITY_LABEL_FADE[0], CITY_LABEL_FADE[1], this.labelZoom(camera));
     const ctx = this.ctx;
     ctx.save();
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
@@ -809,6 +815,14 @@ export class MapRenderer {
       ctx.fillText(label.name, label.x + 7, label.y);
     }
     ctx.restore();
+  }
+
+  /** Zoom relative to the whole-world view, but never measured against a view smaller than the reference desktop. */
+  private labelZoom(camera: Camera): number {
+    const land = this.model.landBounds;
+    const referenceFit =
+      Math.min(LABEL_REFERENCE_VIEWPORT.width / (land.maxX - land.minX), LABEL_REFERENCE_VIEWPORT.height / (land.maxY - land.minY)) * 0.92;
+    return camera.zoom / Math.max(camera.fitZoom(land), referenceFit);
   }
 
   private drawMarkers(input: RenderInput, camera: Camera): void {
